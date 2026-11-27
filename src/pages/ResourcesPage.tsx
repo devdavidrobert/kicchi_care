@@ -9,7 +9,7 @@ import { Button } from '../components/Button';
 export function ResourcesPage() {
   usePageMeta(
     'Resources & Documents',
-    'Access downloadable Kicchi-Care governance documents, annual report templates, safeguarding policy, and volunteer code of conduct.'
+    'Access downloadable KICCHI-Care governance documents, annual report templates, safeguarding policy, and volunteer code of conduct.'
   );
 
   return (

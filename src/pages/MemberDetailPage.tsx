@@ -77,7 +77,7 @@ export function MemberDetailPage() {
           <div className="mt-6 rounded-xl bg-sun-100 border border-sun-500/30 p-4 flex items-start gap-3 text-sm text-ink-900">
             <ShieldAlert className="w-5 h-5 text-sun-600 shrink-0 mt-0.5" aria-hidden="true" />
             <p>
-              <strong>Safeguarding rule:</strong> Visits, interviews, and photography are strictly subject to prior appointment and Kicchi-Care Article 9 safeguarding approval. No resident child counts or identifying child details are published.
+              <strong>Safeguarding rule:</strong> Visits, interviews, and photography are strictly subject to prior appointment and KICCHI-Care Article 9 safeguarding approval. No resident child counts or identifying child details are published.
             </p>
           </div>
 

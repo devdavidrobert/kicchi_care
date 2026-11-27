@@ -2,7 +2,7 @@ export type Language = 'en' | 'sw';
 
 export const siteConfig = {
   organizationName: 'KICCHI-CARE REFORM AND REINTEGRATION KISII',
-  shortName: 'Kicchi-Care',
+  shortName: 'KICCHI-Care',
   tagline: 'A community-based, non-profit coalition in Kisii County',
   location: 'Kisii Central, Kisii County, Kenya',
   address: '[ADD PHYSICAL OFFICE ADDRESS, KISII CENTRAL, KISII COUNTY]',
@@ -27,7 +27,7 @@ export const siteConfig = {
     mpesaTill: '[ADD MPESA TILL NUMBER]',
     bankName: '[ADD BANK NAME]',
     bankBranch: '[ADD BANK BRANCH, KISII]',
-    accountName: 'Kicchi-Care Reform and Reintegration Kisii [CONFIRM]',
+    accountName: 'KICCHI-Care Reform and Reintegration Kisii [CONFIRM]',
     accountNumber: '[ADD BANK ACCOUNT NUMBER]',
     swiftCode: '[ADD SWIFT CODE]',
     currencyNote: 'Kenyan Shillings (KES) and international bank transfers accepted once verified.',
@@ -37,7 +37,7 @@ export const siteConfig = {
   vision:
     'A safe, caring and inclusive community where every child has an opportunity to grow, learn and thrive.',
   coalitionSummary:
-    'Kicchi-Care is a coalition of registered Kisii County Children Charitable Institutions (CCIs) that provide care and protection to orphaned and vulnerable children, and facilitate alternative care and the reintegration of children back into family settings.',
+    'KICCHI-Care is a coalition of registered Kisii County Children Charitable Institutions (CCIs) that provide care and protection to orphaned and vulnerable children, and facilitate alternative care and the reintegration of children back into family settings.',
   coreValues: [
     {
       title: 'Child Safety',
@@ -197,7 +197,7 @@ export const translations: Record<
       stories: 'Simulizi za malezi na matumaini',
       getInvolved: 'Saidia watoto na familia katika Kaunti ya Kisii',
       partners: 'Tunashirikiana na wadau wa serikali na jamii',
-      newsletterTitle: 'Pata taarifa za kazi ya Kicchi-Care',
+      newsletterTitle: 'Pata taarifa za kazi ya KICCHI-Care',
       newsletterSubtitle:
         'Pokea habari za muungano, mafunzo ya ulinzi wa mtoto, na ripoti za kila mwaka. (Tafsiri ya Kiswahili itaongezwa kikamilifu kabla ya uzinduzi).',
     },

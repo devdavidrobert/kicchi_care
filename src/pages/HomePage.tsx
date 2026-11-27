@@ -286,7 +286,7 @@ export function HomePage() {
               description="Support school supplies, caregiver workshops, and safe family reintegration follow-up."
               footer={
                 <Button to="/get-involved#donate" variant="donate" className="w-full">
-                  Give to Kicchi-Care
+                  Give to KICCHI-Care
                 </Button>
               }
             />

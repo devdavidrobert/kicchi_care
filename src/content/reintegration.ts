@@ -85,7 +85,7 @@ export const familySupportAreas = [
 
 export const reintegrationFaqs = [
   {
-    question: 'Why does Kicchi-Care prioritise family-based care over long-term institutional stay?',
+    question: 'Why does KICCHI-Care prioritise family-based care over long-term institutional stay?',
     answer:
       'Research and Kenya’s National Care Reform Strategy consistently show that children thrive best in safe, loving family environments. Registered Charitable Children’s Institutions play an important protective role during emergencies or transitions, but residential care should remain temporary and a last resort.',
   },

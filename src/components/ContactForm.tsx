@@ -61,7 +61,7 @@ export function ContactForm() {
           <div>
             <h3 className="text-xl font-semibold">Thank you for reaching out</h3>
             <p className="mt-1 text-sm text-ink-700 leading-relaxed">
-              Your inquiry has been received by the Kicchi-Care office in Kisii Central. We aim to respond within two working days.
+              Your inquiry has been received by the KICCHI-Care office in Kisii Central. We aim to respond within two working days.
             </p>
             <Button
               type="button"

@@ -17,7 +17,7 @@ import { Button } from '../components/Button';
 export function ReintegrationPage() {
   usePageMeta(
     'Reintegration & Alternative Care',
-    'How Kicchi-Care prioritises family-first care, safe reunification, alternative family care options under Kenyan law, and caregiver support.'
+    'How KICCHI-Care prioritises family-first care, safe reunification, alternative family care options under Kenyan law, and caregiver support.'
   );
 
   return (

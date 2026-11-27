@@ -2,7 +2,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { Button } from '../components/Button';
 
 export function NotFoundPage() {
-  usePageMeta('Page Not Found', 'The page you requested could not be found on Kicchi-Care.');
+  usePageMeta('Page Not Found', 'The page you requested could not be found on KICCHI-Care.');
 
   return (
     <section className="bg-cream py-20 md:py-28">

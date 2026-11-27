@@ -6,7 +6,7 @@ import { Card } from '../components/Card';
 export function PrivacyPage() {
   usePageMeta(
     'Privacy & Data Protection',
-    'Kicchi-Care privacy notice and cookie statement aligned to the Kenya Data Protection Act, 2019.'
+    'KICCHI-Care privacy notice and cookie statement aligned to the Kenya Data Protection Act, 2019.'
   );
 
   return (
@@ -27,7 +27,7 @@ export function PrivacyPage() {
           <div className="space-y-4 text-sm md:text-base text-ink-700 leading-relaxed">
             <h2 className="text-xl font-semibold text-ink-900 pt-2">1. Who we are</h2>
             <p>
-              {siteConfig.organizationName} (“Kicchi-Care”), located in {siteConfig.location}, acts as data controller for personal data submitted through this website.
+              {siteConfig.organizationName} (“KICCHI-Care”), located in {siteConfig.location}, acts as data controller for personal data submitted through this website.
             </p>
 
             <h2 className="text-xl font-semibold text-ink-900 pt-2">2. What information we collect</h2>

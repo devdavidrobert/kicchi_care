@@ -73,7 +73,7 @@ export function DonationPanel() {
     <div className="bg-white rounded-2xl border border-brand-900/10 shadow-sm p-6 md:p-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-brand-900/10">
         <div>
-          <h3 className="text-2xl font-semibold text-ink-900">Support Kicchi-Care</h3>
+          <h3 className="text-2xl font-semibold text-ink-900">Support KICCHI-Care</h3>
           <p className="text-sm text-ink-700 mt-1">
             Lawful resource mobilisation supporting family strengthening, schooling, and reintegration follow-up.
           </p>
@@ -193,7 +193,7 @@ export function DonationPanel() {
             <div>
               <p className="font-semibold">Receipt request recorded</p>
               <p className="mt-0.5 text-ink-700">
-                Thank you for supporting Kicchi-Care. Our Treasurer will verify and reply via email.
+                Thank you for supporting KICCHI-Care. Our Treasurer will verify and reply via email.
               </p>
             </div>
           </div>

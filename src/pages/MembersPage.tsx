@@ -10,7 +10,7 @@ import { Button } from '../components/Button';
 export function MembersPage() {
   usePageMeta(
     'Member Institutions Directory',
-    'Browse registered Kisii County Charitable Children’s Institutions in the Kicchi-Care coalition by sub-county, service, or age group.'
+    'Browse registered Kisii County Charitable Children’s Institutions in the KICCHI-Care coalition by sub-county, service, or age group.'
   );
 
   const [search, setSearch] = useState('');

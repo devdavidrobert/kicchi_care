@@ -23,7 +23,7 @@ export function GetInvolvedPage() {
           <div className="max-w-3xl">
             <p className="text-sm font-medium text-brand-700 mb-2">Stand with children and families</p>
             <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
-              Ways to support Kicchi-Care in Kisii County
+              Ways to support KICCHI-Care in Kisii County
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
               Whether through financial stewardship, vetted volunteering, institutional partnership, or referring a family in need of support, your involvement helps children grow up safely.

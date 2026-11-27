@@ -49,7 +49,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     >
       <div className="flex items-center justify-between px-5 py-4 border-b border-white/15">
         <span className="font-[var(--font-display)] text-lg font-semibold tracking-tight">
-          Kicchi-Care
+          KICCHI-Care
         </span>
         <div className="flex items-center gap-3">
           <LanguageSwitcher />

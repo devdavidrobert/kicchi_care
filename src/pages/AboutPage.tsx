@@ -28,8 +28,8 @@ const valueIcons = [ShieldCheck, Heart, Users, Scale, Award, HandHeart, Lock, Ha
 
 export function AboutPage() {
   usePageMeta(
-    'About Kicchi-Care',
-    'Learn about Kicchi-Care Reform and Reintegration Kisii: our coalition story, vision, mission, core values, governance, and constitutional objectives.'
+    'About KICCHI-Care',
+    'Learn about KICCHI-Care Reform and Reintegration Kisii: our coalition story, vision, mission, core values, governance, and constitutional objectives.'
   );
 
   return (

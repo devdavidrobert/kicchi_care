@@ -1,6 +1,6 @@
-# Kicchi-Care Reform and Reintegration Kisii — Website (Version 1)
+# KICCHI-Care Reform and Reintegration Kisii — Website (Version 1)
 
-Website for **KICCHI-CARE REFORM AND REINTEGRATION KISII** ("Kicchi-Care"), a community-based, non-profit coalition of registered Children Charitable Institutions (CCIs) in Kisii Central, Kisii County, Kenya.
+Website for **KICCHI-CARE REFORM AND REINTEGRATION KISII** ("KICCHI-Care"), a community-based, non-profit coalition of registered Children Charitable Institutions (CCIs) in Kisii Central, Kisii County, Kenya.
 
 ## Tech Stack
 

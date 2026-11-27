@@ -12,7 +12,7 @@ export interface ResourceDocument {
 export const resourceDocuments: ResourceDocument[] = [
   {
     id: 'constitution-summary',
-    title: 'Kicchi-Care Constitution (Summary & Governance Framework)',
+    title: 'KICCHI-Care Constitution (Summary & Governance Framework)',
     category: 'Governance',
     format: 'TXT / Printable Summary (Replace with signed PDF)',
     updatedLabel: 'Draft placeholder · Confirm final PDF before launch',
@@ -22,7 +22,7 @@ export const resourceDocuments: ResourceDocument[] = [
       'KICCHI-CARE REFORM AND REINTEGRATION KISII',
       'CONSTITUTION SUMMARY (PLACEHOLDER — REPLACE WITH SIGNED CONSTITUTION PDF)',
       '',
-      '1. Name & Location: Kicchi-Care Reform and Reintegration Kisii, based in Kisii Central, Kisii County, Kenya.',
+      '1. Name & Location: KICCHI-Care Reform and Reintegration Kisii, based in Kisii Central, Kisii County, Kenya.',
       '2. Vision: A safe, caring and inclusive community where every child has an opportunity to grow, learn and thrive.',
       '3. Mission: To support the care, protection, reform, reintegration and wellbeing of vulnerable children through community-led services, family support and partnerships.',
       '4. Governance: The General Meeting is the highest governing body. Day-to-day oversight is entrusted to the elected Executive Committee (Chairperson, Vice-Chairperson, Secretary, Assistant Secretary, Treasurer, Committee Members).',

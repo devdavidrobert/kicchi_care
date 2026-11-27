@@ -47,7 +47,7 @@ export function NewsletterForm() {
   if (subscribed) {
     return (
       <p className="inline-block rounded-full bg-white/15 px-5 py-3 text-sm font-medium text-white">
-        Thank you for subscribing to Kicchi-Care updates.
+        Thank you for subscribing to KICCHI-Care updates.
       </p>
     );
   }

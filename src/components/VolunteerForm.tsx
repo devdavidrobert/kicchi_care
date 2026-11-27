@@ -188,7 +188,7 @@ export function VolunteerForm() {
 
       <div>
         <label htmlFor="vol-motivation" className="block text-xs font-semibold text-ink-700 mb-1.5">
-          Why would you like to volunteer with Kicchi-Care?
+          Why would you like to volunteer with KICCHI-Care?
         </label>
         <textarea
           id="vol-motivation"

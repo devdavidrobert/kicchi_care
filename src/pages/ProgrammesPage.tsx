@@ -27,7 +27,7 @@ const iconMap = {
 export function ProgrammesPage() {
   usePageMeta(
     'What We Do',
-    'Explore Kicchi-Care programmes across Kisii County: community outreach, family assessment, educational referrals, mentorship, reintegration follow-up, and safeguarding training.'
+    'Explore KICCHI-Care programmes across Kisii County: community outreach, family assessment, educational referrals, mentorship, reintegration follow-up, and safeguarding training.'
   );
 
   return (

@@ -66,7 +66,7 @@ async function startServer() {
       const result = await dispatchEmail({
         to: contactTo,
         replyTo: parsed.data.email,
-        subject: `[Kicchi-Care Contact] ${parsed.data.subject}`,
+        subject: `[KICCHI-Care Contact] ${parsed.data.subject}`,
         text: [
           `Name: ${parsed.data.name}`,
           `Email: ${parsed.data.email}`,
@@ -79,7 +79,7 @@ async function startServer() {
       return res.status(200).json({
         ok: true,
         mode: result.mode,
-        message: 'Thank you. Your message has been received by the Kicchi-Care office.',
+        message: 'Thank you. Your message has been received by the KICCHI-Care office.',
       });
     } catch {
       return res.status(500).json({ ok: false, error: 'Unable to process your message right now. Please try again shortly.' });
@@ -99,7 +99,7 @@ async function startServer() {
       const result = await dispatchEmail({
         to: contactTo,
         replyTo: parsed.data.email,
-        subject: `[Kicchi-Care Volunteer Application] ${parsed.data.name}`,
+        subject: `[KICCHI-Care Volunteer Application] ${parsed.data.name}`,
         text: [
           `Applicant: ${parsed.data.name}`,
           `Phone: ${parsed.data.phone}`,
@@ -137,7 +137,7 @@ async function startServer() {
       const result = await dispatchEmail({
         to: contactTo,
         replyTo: parsed.data.email,
-        subject: `[Kicchi-Care Partnership] ${parsed.data.organisationName}`,
+        subject: `[KICCHI-Care Partnership] ${parsed.data.organisationName}`,
         text: [
           `Organisation: ${parsed.data.organisationName}`,
           `Type: ${parsed.data.organisationType}`,
@@ -210,13 +210,13 @@ async function startServer() {
     try {
       const result = await dispatchEmail({
         to: contactTo,
-        subject: `[Kicchi-Care Newsletter Signup]`,
+        subject: `[KICCHI-Care Newsletter Signup]`,
         text: `New newsletter subscription request: ${parsed.data.email}`,
       });
       return res.status(200).json({
         ok: true,
         mode: result.mode,
-        message: 'Thank you for subscribing to Kicchi-Care coalition updates.',
+        message: 'Thank you for subscribing to KICCHI-Care coalition updates.',
       });
     } catch {
       return res.status(500).json({ ok: false, error: 'Unable to subscribe right now. Please try again.' });
@@ -236,7 +236,7 @@ async function startServer() {
       const result = await dispatchEmail({
         to: contactTo,
         replyTo: parsed.data.email,
-        subject: `[Kicchi-Care Donation Receipt Request] ${parsed.data.donorName}`,
+        subject: `[KICCHI-Care Donation Receipt Request] ${parsed.data.donorName}`,
         text: [
           `Donor Name: ${parsed.data.donorName}`,
           `Email: ${parsed.data.email}`,
@@ -272,7 +272,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Kicchi-Care server listening on http://localhost:${PORT}`);
+    console.log(`KICCHI-Care server listening on http://localhost:${PORT}`);
   });
 }
 

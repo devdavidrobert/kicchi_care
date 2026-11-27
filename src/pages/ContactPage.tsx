@@ -9,7 +9,7 @@ import { KisiiCountyMapSvg } from '../components/illustrations/EditorialIllustra
 export function ContactPage() {
   usePageMeta(
     'Contact Us',
-    'Get in touch with Kicchi-Care Reform and Reintegration Kisii in Kisii Central, Kisii County.'
+    'Get in touch with KICCHI-Care Reform and Reintegration Kisii in Kisii Central, Kisii County.'
   );
 
   return (
@@ -20,7 +20,7 @@ export function ContactPage() {
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-brand-700 mb-2">Kisii Central office</p>
             <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
-              Contact Kicchi-Care
+              Contact KICCHI-Care
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
               Reach out with general questions, media or donor inquiries, or partnership proposals. For urgent child protection matters, please use our Report a Concern page.

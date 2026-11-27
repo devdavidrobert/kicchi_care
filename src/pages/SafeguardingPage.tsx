@@ -8,7 +8,7 @@ const pillars = [
   {
     icon: ShieldCheck,
     title: 'Best interests and zero tolerance',
-    body: 'Every activity, placement, and partnership is guided by the best interests of the child. Kicchi-Care enforces zero tolerance for physical, emotional, or sexual abuse, exploitation, neglect, discrimination, threats, or improper discipline.',
+    body: 'Every activity, placement, and partnership is guided by the best interests of the child. KICCHI-Care enforces zero tolerance for physical, emotional, or sexual abuse, exploitation, neglect, discrimination, threats, or improper discipline.',
   },
   {
     icon: PhoneCall,
@@ -30,7 +30,7 @@ const pillars = [
 export function SafeguardingPage() {
   usePageMeta(
     'Child Safeguarding Policy (Article 9)',
-    'Summary of Article 9 of the Kicchi-Care Constitution: zero tolerance for abuse, prompt referral, media consent, and volunteer vetting.'
+    'Summary of Article 9 of the KICCHI-Care Constitution: zero tolerance for abuse, prompt referral, media consent, and volunteer vetting.'
   );
 
   return (
@@ -43,7 +43,7 @@ export function SafeguardingPage() {
             Child Safeguarding Commitment
           </h1>
           <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
-            Child safety is foundational to every member institution in Kicchi-Care Reform and Reintegration Kisii. Below is a plain-language summary of Article 9 of our Constitution.
+            Child safety is foundational to every member institution in KICCHI-Care Reform and Reintegration Kisii. Below is a plain-language summary of Article 9 of our Constitution.
           </p>
         </div>
       </section>
