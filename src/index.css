@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #effaf7;
+  --color-brand-100: #d7f2ea;
+  --color-brand-500: #1f9d82;
+  --color-brand-600: #157f69;
+  --color-brand-700: #126655;
+  --color-brand-900: #0b3d34;
+
+  --color-sun-100: #fff1cc;
+  --color-sun-400: #f6b93b;
+  --color-sun-500: #e8a317;
+  --color-sun-600: #c68507;
+
+  --color-clay-100: #fbe9e2;
+  --color-clay-500: #d9734e;
+
+  --color-cream: #fffaf2;
+
+  --color-ink-900: #14211f;
+  --color-ink-700: #34423f;
+  --color-ink-500: #5f6e6a;
+
+  --color-success: #1f9d82;
+  --color-warning: #e8a317;
+  --color-danger: #c2410c;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink-900);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

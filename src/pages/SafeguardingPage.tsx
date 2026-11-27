@@ -1,0 +1,83 @@
+import { ShieldCheck, CameraOff, UserCheck, PhoneCall } from 'lucide-react';
+import { usePageMeta } from '../lib/usePageMeta';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { Card } from '../components/Card';
+import { Button } from '../components/Button';
+
+const pillars = [
+  {
+    icon: ShieldCheck,
+    title: 'Best interests and zero tolerance',
+    body: 'Every activity, placement, and partnership is guided by the best interests of the child. Kicchi-Care enforces zero tolerance for physical, emotional, or sexual abuse, exploitation, neglect, discrimination, threats, or improper discipline.',
+  },
+  {
+    icon: PhoneCall,
+    title: 'Prompt referral of concerns',
+    body: 'All staff, volunteers, and member institutions must immediately refer suspected or disclosed abuse concerns to the designated Safeguarding Lead, the Department of Children’s Services, or emergency authorities.',
+  },
+  {
+    icon: CameraOff,
+    title: 'Confidentiality, consent, and assent',
+    body: 'Children’s names, schools, case histories, and identifiable images are strictly protected. Photographs, interviews, or publications require documented parental/guardian consent, child assent, and safeguarding review, with EXIF metadata stripped.',
+  },
+  {
+    icon: UserCheck,
+    title: 'Mandatory vetting and orientation',
+    body: 'Anyone working or volunteering directly with children undergoes background vetting, reference verification, safeguarding orientation, and signs the Coalition Code of Conduct before engagement.',
+  },
+];
+
+export function SafeguardingPage() {
+  usePageMeta(
+    'Child Safeguarding Policy (Article 9)',
+    'Summary of Article 9 of the Kicchi-Care Constitution: zero tolerance for abuse, prompt referral, media consent, and volunteer vetting.'
+  );
+
+  return (
+    <>
+      <section className="bg-cream pt-10 pb-12 md:py-16">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Safeguarding' }]} />
+          <p className="text-sm font-medium text-brand-700 mb-2">Article 9 of the Constitution</p>
+          <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
+            Child Safeguarding Commitment
+          </h1>
+          <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
+            Child safety is foundational to every member institution in Kicchi-Care Reform and Reintegration Kisii. Below is a plain-language summary of Article 9 of our Constitution.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-white py-12 md:py-16 border-t border-brand-900/10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {pillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <Card key={pillar.title} className="p-6">
+                  <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h2 className="text-xl font-semibold text-ink-900 mb-2">{pillar.title}</h2>
+                  <p className="text-sm md:text-base text-ink-700 leading-relaxed">{pillar.body}</p>
+                </Card>
+              );
+            })}
+          </div>
+
+          <div className="mt-10 rounded-2xl bg-brand-50 border border-brand-900/10 p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="text-xl font-semibold text-ink-900">Need to report a safeguarding concern?</h2>
+              <p className="text-sm text-ink-700 mt-1">
+                Use our calm, confidential reporting form or call Childline Kenya on 116 if a child is in immediate danger.
+              </p>
+            </div>
+            <Button to="/report" variant="primary" className="shrink-0">
+              Report a concern
+            </Button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
