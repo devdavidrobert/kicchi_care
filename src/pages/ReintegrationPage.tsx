@@ -13,6 +13,7 @@ import { Card } from '../components/Card';
 import { Accordion } from '../components/Accordion';
 import { WaveDivider } from '../components/WaveDivider';
 import { Button } from '../components/Button';
+import { PageBackdrop } from '../components/PageBackdrop';
 
 export function ReintegrationPage() {
   usePageMeta(
@@ -22,8 +23,9 @@ export function ReintegrationPage() {
 
   return (
     <>
-      <section className="bg-cream pt-10 pb-14 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="relative bg-cream overflow-hidden pt-12 pb-16 md:py-20">
+        <PageBackdrop src="/src/assets/images/kisii_pathway_home_1796001331292.jpg" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Reintegration & Alternative Care' }]} />
           <div className="max-w-3xl">
             <p className="text-sm font-medium text-brand-700 mb-2">

@@ -4,6 +4,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Card } from '../components/Card';
 import { ContactForm } from '../components/ContactForm';
+import { PageBackdrop } from '../components/PageBackdrop';
 import { KisiiCountyMapSvg } from '../components/illustrations/EditorialIllustrations';
 
 export function ContactPage() {
@@ -14,8 +15,9 @@ export function ContactPage() {
 
   return (
     <>
-      <section className="bg-cream pt-10 pb-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="relative bg-cream overflow-hidden pt-12 pb-14 md:py-18">
+        <PageBackdrop src="/src/assets/images/kisii_hero_backdrop_1796001023078.jpg" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact' }]} />
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-brand-700 mb-2">Kisii Central office</p>

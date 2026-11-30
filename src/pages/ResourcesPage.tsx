@@ -5,6 +5,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
+import { PageBackdrop } from '../components/PageBackdrop';
 
 export function ResourcesPage() {
   usePageMeta(
@@ -16,8 +17,9 @@ export function ResourcesPage() {
 
   return (
     <>
-      <section className="bg-cream pt-10 pb-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="relative bg-cream overflow-hidden pt-12 pb-14 md:py-18">
+        <PageBackdrop src="/src/assets/images/kisii_education_desk_1796001330956.jpg" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Governance & Resources' }]} />
           <div className="max-w-3xl">
             <p className="text-sm font-medium text-brand-700 mb-2">Transparency &amp; registration</p>

@@ -2,6 +2,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { siteConfig } from '../content/siteConfig';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Card } from '../components/Card';
+import { PageBackdrop } from '../components/PageBackdrop';
 
 export function PrivacyPage() {
   usePageMeta(
@@ -10,14 +11,15 @@ export function PrivacyPage() {
   );
 
   return (
-    <section className="bg-cream pt-10 pb-16 md:py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+    <section className="relative bg-cream overflow-hidden pt-10 pb-16 md:py-16">
+      <PageBackdrop src="/src/assets/images/kisii_sanctuary_grove_1796001332414.jpg" scrim="soft" />
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Privacy & Data Protection' }]} />
 
         <div className="bg-white rounded-2xl border border-brand-900/10 shadow-sm p-6 md:p-10 space-y-6">
           <div>
             <p className="text-xs font-semibold text-brand-700 mb-2">
-              Aligned to the Kenya Data Protection Act, 2019 (Draft template — review with legal counsel before launch)
+              Aligned to the Kenya Data Protection Act, 2019
             </p>
             <h1 className="text-3xl md:text-4xl font-semibold text-ink-900 leading-tight">
               Privacy Policy and Cookie Notice

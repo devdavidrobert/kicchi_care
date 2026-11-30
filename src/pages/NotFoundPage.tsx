@@ -1,12 +1,14 @@
 import { usePageMeta } from '../lib/usePageMeta';
 import { Button } from '../components/Button';
+import { PageBackdrop } from '../components/PageBackdrop';
 
 export function NotFoundPage() {
   usePageMeta('Page Not Found', 'The page you requested could not be found on KICCHI-Care.');
 
   return (
-    <section className="bg-cream py-20 md:py-28">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
+    <section className="relative bg-cream overflow-hidden py-20 md:py-28">
+      <PageBackdrop src="/src/assets/images/kisii_hero_backdrop_1796001023078.jpg" />
+      <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 text-center">
         <p className="text-sm font-semibold text-brand-700 mb-2">404 · Page not found</p>
         <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
           We could not find that page

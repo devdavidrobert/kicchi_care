@@ -3,6 +3,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
+import { PageBackdrop } from '../components/PageBackdrop';
 
 const pillars = [
   {
@@ -35,8 +36,9 @@ export function SafeguardingPage() {
 
   return (
     <>
-      <section className="bg-cream pt-10 pb-12 md:py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <section className="relative bg-cream overflow-hidden pt-12 pb-14 md:py-18">
+        <PageBackdrop src="/src/assets/images/kisii_sanctuary_grove_1796001332414.jpg" />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Safeguarding' }]} />
           <p className="text-sm font-medium text-brand-700 mb-2">Article 9 of the Constitution</p>
           <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">

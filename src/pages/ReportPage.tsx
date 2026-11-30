@@ -4,6 +4,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Card } from '../components/Card';
 import { ReportForm } from '../components/ReportForm';
+import { PageBackdrop } from '../components/PageBackdrop';
 
 export function ReportPage() {
   usePageMeta(
@@ -12,8 +13,9 @@ export function ReportPage() {
   );
 
   return (
-    <section className="bg-cream pt-10 pb-16 md:py-16">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+    <section className="relative bg-cream overflow-hidden pt-10 pb-16 md:py-16">
+      <PageBackdrop src="/src/assets/images/kisii_sanctuary_grove_1796001332414.jpg" scrim="soft" />
+      <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Report a Concern' }]} />
 
         {/* Urgent-help box at the top */}

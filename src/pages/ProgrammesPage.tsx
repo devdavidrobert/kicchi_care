@@ -13,6 +13,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
 import { CTASection } from '../components/CTASection';
+import { PageBackdrop } from '../components/PageBackdrop';
 
 const iconMap = {
   Compass,
@@ -32,8 +33,9 @@ export function ProgrammesPage() {
 
   return (
     <>
-      <section className="bg-cream pt-10 pb-14 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="relative bg-cream overflow-hidden pt-12 pb-16 md:py-20">
+        <PageBackdrop src="/src/assets/images/kisii_education_desk_1796001330956.jpg" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'What We Do' }]} />
           <div className="max-w-3xl">
             <p className="text-sm font-medium text-brand-700 mb-2">Coalition programmes</p>

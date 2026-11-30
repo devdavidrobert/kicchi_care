@@ -5,6 +5,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
+import { PageBackdrop } from '../components/PageBackdrop';
 
 export function MemberDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -39,8 +40,9 @@ export function MemberDetailPage() {
   }
 
   return (
-    <section className="bg-cream pt-10 pb-16 md:py-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+    <section className="relative bg-cream overflow-hidden pt-10 pb-16 md:py-16">
+      <PageBackdrop src="/src/assets/images/kisii_hills_panorama_1796001332527.jpg" scrim="soft" />
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
         <Breadcrumbs
           items={[
             { label: 'Home', to: '/' },
