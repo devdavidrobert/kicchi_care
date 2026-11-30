@@ -1,18 +1,32 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 import { Button } from './Button';
-import { AmbientCTACanvas } from './three/AmbientCTACanvas';
 
 export function Hero() {
   const { t } = useLanguage();
   const prefersReduced = useReducedMotion();
 
   return (
-    <section className="relative bg-cream overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24">
-      <AmbientCTACanvas />
+    <section className="relative bg-cream overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
+      {/* Generated Kisii highlands editorial backdrop */}
+      <img
+        src="/src/assets/images/kisii_hero_backdrop_1796001023078.jpg"
+        alt=""
+        aria-hidden="true"
+        referrerPolicy="no-referrer"
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-cream/95 via-cream/82 to-cream/40 pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-cream/65 via-transparent to-cream/25 pointer-events-none"
+      />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
-          className="max-w-3xl"
+          className="max-w-2xl"
           initial={prefersReduced ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}

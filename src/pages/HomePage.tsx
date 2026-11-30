@@ -231,8 +231,19 @@ export function HomePage() {
       <WaveDivider from="white" to="cream" flip />
 
       {/* 7. Get Involved Band */}
-      <section className="bg-cream py-16 md:py-20">
-        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="relative bg-cream py-16 md:py-20 overflow-hidden">
+        <img
+          src="/src/assets/images/home_care_community_1796001023741.jpg"
+          alt=""
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cream/88 pointer-events-none"
+        />
+        <MotionSection className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             align="center"
             eyebrow="Join the coalition’s work"
