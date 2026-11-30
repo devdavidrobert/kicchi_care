@@ -17,9 +17,6 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="text-sm font-medium text-brand-700 mb-3">
-            {t.hero.eyebrow}
-          </p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-ink-900 leading-[1.08] tracking-tight">
             {t.hero.headline}
           </h1>

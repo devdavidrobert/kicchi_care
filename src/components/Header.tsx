@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, Phone, Mail, MapPin } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { siteConfig } from '../content/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { Button } from './Button';
@@ -30,29 +30,6 @@ export function Header() {
       >
         Skip to content
       </a>
-
-      {/* Desktop Utility Top Bar */}
-      <div className="hidden lg:block bg-brand-900 text-brand-50 text-xs border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-6">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-sun-400" aria-hidden="true" />
-              <span>{siteConfig.location}</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-sun-400" aria-hidden="true" />
-              <span>{siteConfig.phone}</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-sun-400" aria-hidden="true" />
-              <span>{siteConfig.email}</span>
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <LanguageSwitcher />
-          </div>
-        </div>
-      </div>
 
       {/* Sticky Main Header */}
       <header className="sticky top-0 z-40 bg-cream border-b border-brand-900/10">
@@ -114,6 +91,7 @@ export function Header() {
 
           {/* Primary Action & Mobile Menu Button */}
           <div className="flex items-center gap-2.5 shrink-0">
+            <LanguageSwitcher className="hidden sm:inline-flex" />
             <Button
               to="/get-involved#donate"
               variant="donate"
