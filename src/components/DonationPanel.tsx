@@ -119,8 +119,8 @@ export function DonationPanel() {
           <p className="font-semibold">{donationConfig.note}</p>
           <p className="text-ink-700 mt-0.5">
             {frequency === 'monthly'
-              ? 'For recurring monthly support, please configure a standing order with your bank or M-Pesa once official coalition account details are verified.'
-              : 'Online card/STK push checkout is intentionally disabled until verified coalition payment accounts are published.'}
+              ? 'For recurring monthly support, please configure a standing order with your bank or M-Pesa using Paybill 522522 and Account 1357654036.'
+              : 'Direct M-Pesa Paybill (522522) and KCB Bank Kisii Branch transfers go straight to the KICCHI-CARE REFORM account.'}
           </p>
         </div>
       </div>
@@ -132,7 +132,7 @@ export function DonationPanel() {
             <div className="w-9 h-9 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center">
               <Smartphone className="w-5 h-5" aria-hidden="true" />
             </div>
-            <h4 className="text-lg font-semibold text-ink-900">M-Pesa (Kenya)</h4>
+            <h4 className="text-lg font-semibold text-ink-900">M-Pesa Paybill (KCB)</h4>
           </div>
           <dl className="space-y-2.5 text-sm">
             <div className="flex justify-between gap-2 pb-2 border-b border-brand-900/10">
@@ -140,12 +140,12 @@ export function DonationPanel() {
               <dd className="font-semibold text-ink-900 tabular-nums">{donationConfig.mpesaPaybill}</dd>
             </div>
             <div className="flex justify-between gap-2 pb-2 border-b border-brand-900/10">
-              <dt className="text-ink-500">Account Name</dt>
-              <dd className="font-semibold text-ink-900">{donationConfig.mpesaAccount}</dd>
+              <dt className="text-ink-500">Account Number</dt>
+              <dd className="font-semibold text-ink-900 tabular-nums">{donationConfig.mpesaAccount}</dd>
             </div>
             <div className="flex justify-between gap-2">
-              <dt className="text-ink-500">Buy Goods Till</dt>
-              <dd className="font-semibold text-ink-900 tabular-nums">{donationConfig.mpesaTill}</dd>
+              <dt className="text-ink-500">Account Name</dt>
+              <dd className="font-semibold text-ink-900">{donationConfig.accountName}</dd>
             </div>
           </dl>
         </div>
@@ -165,16 +165,12 @@ export function DonationPanel() {
               </dd>
             </div>
             <div className="flex justify-between gap-2 pb-2 border-b border-brand-900/10">
-              <dt className="text-ink-500">Account Name</dt>
+              <dt className="text-ink-500">Account Title</dt>
               <dd className="font-semibold text-ink-900 text-right">{donationConfig.accountName}</dd>
             </div>
-            <div className="flex justify-between gap-2 pb-2 border-b border-brand-900/10">
+            <div className="flex justify-between gap-2">
               <dt className="text-ink-500">Account Number</dt>
               <dd className="font-semibold text-ink-900 tabular-nums">{donationConfig.accountNumber}</dd>
-            </div>
-            <div className="flex justify-between gap-2">
-              <dt className="text-ink-500">SWIFT Code</dt>
-              <dd className="font-semibold text-ink-900 tabular-nums">{donationConfig.swiftCode}</dd>
             </div>
           </dl>
         </div>

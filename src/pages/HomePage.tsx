@@ -17,20 +17,15 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { usePageMeta } from '../lib/usePageMeta';
 import { siteConfig } from '../content/siteConfig';
-import { impactStats } from '../content/stats';
 import { approachSteps } from '../content/reintegration';
 import { memberInstitutions } from '../content/members';
-import { anonymisedStories } from '../content/stories';
 import { Hero } from '../components/Hero';
 import { WaveDivider } from '../components/WaveDivider';
 import { SectionHeading } from '../components/SectionHeading';
 import { Button } from '../components/Button';
 import { IconCard } from '../components/IconCard';
 import { Timeline } from '../components/Timeline';
-import { StatCounter } from '../components/StatCounter';
 import { InstitutionCard } from '../components/InstitutionCard';
-import { StoryCarousel } from '../components/StoryCarousel';
-import { PartnersStrip } from '../components/PartnersStrip';
 import { CTASection } from '../components/CTASection';
 import { NewsletterForm } from '../components/NewsletterForm';
 import { MotionSection } from '../components/MotionSection';
@@ -82,10 +77,10 @@ export function HomePage() {
   );
 
   const trustItems = [
-    { label: t.trustStrip.registered, detail: 'County CCI coalition', icon: FileCheck2 },
+    { label: t.trustStrip.registered, detail: 'CBO Reg. DSD/45/267/02/261519', icon: FileCheck2 },
     { label: t.trustStrip.safeguarding, detail: 'Article 9 zero tolerance', icon: ShieldCheck },
-    { label: t.trustStrip.reporting, detail: 'Annual transparency', icon: Eye },
-    { label: t.trustStrip.community, detail: 'Kisii Central rooted', icon: Users },
+    { label: t.trustStrip.reporting, detail: 'Accountable governance', icon: Eye },
+    { label: t.trustStrip.community, detail: 'Taracha · Kisii Central', icon: Users },
   ];
 
   return (
@@ -126,7 +121,7 @@ export function HomePage() {
                 description={siteConfig.coalitionSummary}
               />
               <p className="mt-4 text-base text-ink-700 leading-relaxed max-w-2xl">
-                Based in Kisii Central, we bring member institutions, statutory Children’s Services, families, schools, and local partners together around one shared goal: a safe, caring, and inclusive community where every child can grow, learn, and thrive.
+                Founded by Bishop Robert Nyamwange and registered under the Community Group Registration Act ({siteConfig.registrationDetails.registrationNo}), KICCHI-Care brings member institutions, statutory Children’s Services, families, schools, and local partners in Taracha, Kisii Central together so every child can grow, learn, and thrive.
               </p>
               <div className="mt-7 flex flex-wrap gap-4">
                 <Button to="/about" variant="primary">
@@ -205,32 +200,14 @@ export function HomePage() {
         </MotionSection>
       </section>
 
-      <WaveDivider from="brand" to="cream" />
+      <WaveDivider from="brand" to="white" />
 
-      {/* 6. Impact Counters */}
-      <section className="bg-cream py-16 md:py-20">
-        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="Transparent tracking"
-            title={t.sections.impact}
-            description="Figures below are configurable in /src/content/stats.ts and marked clearly until verified coalition records are published."
-          />
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {impactStats.map((stat) => (
-              <StatCounter key={stat.id} stat={stat} />
-            ))}
-          </div>
-        </MotionSection>
-      </section>
-
-      <WaveDivider from="cream" to="white" flip />
-
-      {/* 7. Member Institutions Preview */}
+      {/* 6. Member Institutions */}
       <section className="bg-white py-16 md:py-20">
         <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <SectionHeading
-              eyebrow="Registered directory (Sample placeholders)"
+              eyebrow="Registered directory · Kisii County"
               title={t.sections.membersPreview}
               description="Explore registered Kisii County Charitable Children’s Institutions collaborating under shared safeguarding standards."
             />
@@ -244,32 +221,16 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {memberInstitutions.slice(0, 3).map((inst) => (
+            {memberInstitutions.map((inst) => (
               <InstitutionCard key={inst.slug} institution={inst} />
             ))}
           </div>
         </MotionSection>
       </section>
 
-      <WaveDivider from="white" to="brand" />
+      <WaveDivider from="white" to="cream" flip />
 
-      {/* 8. Stories */}
-      <section className="bg-brand-50 py-16 md:py-20">
-        <MotionSection className="max-w-5xl mx-auto px-4 sm:px-6">
-          <SectionHeading
-            align="center"
-            eyebrow="Anonymised & consent-led"
-            title={t.sections.stories}
-            description="To protect children’s privacy and dignity, no names, schools, or identifying details are ever published."
-            className="mb-10"
-          />
-          <StoryCarousel stories={anonymisedStories} />
-        </MotionSection>
-      </section>
-
-      <WaveDivider from="brand" to="cream" flip />
-
-      {/* 9. Get Involved Band */}
+      {/* 7. Get Involved Band */}
       <section className="bg-cream py-16 md:py-20">
         <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
@@ -314,22 +275,7 @@ export function HomePage() {
         </MotionSection>
       </section>
 
-      <WaveDivider from="cream" to="white" />
-
-      {/* 10. Partners Strip */}
-      <section className="bg-white py-16 md:py-20">
-        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
-          <SectionHeading
-            align="center"
-            eyebrow="Collaborative network (Placeholders)"
-            title={t.sections.partners}
-            className="mb-10"
-          />
-          <PartnersStrip />
-        </MotionSection>
-      </section>
-
-      {/* 12. Final CTA Band with Newsletter */}
+      {/* 8. Final CTA Band with Newsletter */}
       <CTASection
         title={t.sections.newsletterTitle}
         description={t.sections.newsletterSubtitle}

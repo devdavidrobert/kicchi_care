@@ -23,7 +23,7 @@ export function ContactPage() {
               Contact KICCHI-Care
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
-              Reach out with general questions, media or donor inquiries, or partnership proposals. For urgent child protection matters, please use our Report a Concern page.
+              Reach out with general questions, referrals, media or donor inquiries, or partnership proposals. If a child is in immediate danger, please call emergency services or Childline Kenya on 116.
             </p>
           </div>
         </div>
@@ -40,7 +40,12 @@ export function ContactPage() {
 
           <div className="lg:col-span-5 space-y-6">
             <Card className="bg-cream p-6 space-y-4">
-              <h2 className="text-xl font-semibold text-ink-900">Office details (Placeholders)</h2>
+              <div>
+                <h2 className="text-xl font-semibold text-ink-900">Office &amp; Founder contact</h2>
+                <p className="mt-1 text-xs text-ink-500 leading-relaxed">
+                  Interested in learning more about Bishop Robert Nyamwange’s work or connecting with KICCHI-Care Reform and Reintegration CBO? Reach us directly below.
+                </p>
+              </div>
               <ul className="space-y-3.5 text-sm text-ink-700">
                 <li className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
@@ -48,11 +53,29 @@ export function ContactPage() {
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{siteConfig.phone}</span>
+                  <a
+                    href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}
+                    className="font-medium text-ink-900 hover:text-brand-700 hover:underline underline-offset-4"
+                  >
+                    {siteConfig.phone}
+                  </a>
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{siteConfig.email}</span>
+                  <div className="space-y-1">
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="block font-medium text-ink-900 hover:text-brand-700 hover:underline underline-offset-4 break-all"
+                    >
+                      {siteConfig.email}
+                    </a>
+                    <a
+                      href={`mailto:${siteConfig.secondaryEmail}`}
+                      className="block text-ink-700 hover:text-brand-700 hover:underline underline-offset-4 break-all"
+                    >
+                      {siteConfig.secondaryEmail}
+                    </a>
+                  </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Clock className="w-4 h-4 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
@@ -61,9 +84,9 @@ export function ContactPage() {
               </ul>
 
               <div className="pt-4 border-t border-brand-900/10">
-                <p className="text-xs font-semibold text-ink-900 mb-1.5">Social channels (placeholders)</p>
-                <p className="text-xs text-ink-500">
-                  Facebook: {siteConfig.socialLinks.facebook} · X: {siteConfig.socialLinks.x}
+                <p className="text-xs text-ink-700">
+                  <span className="font-semibold text-ink-900">CBO Reg. No.:</span>{' '}
+                  {siteConfig.registrationDetails.registrationNo} ({siteConfig.registrationDetails.dateOfRegistration})
                 </p>
               </div>
             </Card>
@@ -71,7 +94,7 @@ export function ContactPage() {
             <div className="rounded-2xl border border-brand-900/10 bg-brand-50 p-3">
               <KisiiCountyMapSvg className="w-full h-auto" />
               <p className="mt-2 text-xs text-ink-500 text-center">
-                Map placeholder: Kisii Central, Kisii County, Kenya
+                Taracha, Bosongo Division · Kisii Central, Kisii County
               </p>
             </div>
           </div>

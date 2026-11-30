@@ -8,14 +8,23 @@ import {
   HandHeart,
   Lock,
   Handshake,
-  Download,
   MapPin,
+  GraduationCap,
+  Briefcase,
+  Phone,
+  Mail,
+  FileBadge2,
 } from 'lucide-react';
 import { usePageMeta } from '../lib/usePageMeta';
 import { siteConfig } from '../content/siteConfig';
-import { constitutionalObjectives, governanceOverview, leadershipTeam } from '../content/leadership';
-import { resourceDocuments } from '../content/resources';
-import { downloadTextDocument } from '../lib/utils';
+import {
+  benterBiography,
+  constitutionalObjectives,
+  founderBiography,
+  governanceOverview,
+  leadershipTeam,
+  marySamuelBiography,
+} from '../content/leadership';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SectionHeading } from '../components/SectionHeading';
 import { Card } from '../components/Card';
@@ -48,7 +57,7 @@ export function AboutPage() {
               {siteConfig.coalitionSummary}
             </p>
             <p className="mt-3 text-base text-ink-700 leading-relaxed">
-              We are a community-based, non-profit initiative rooted in Kisii Central, working collaboratively so every vulnerable child experiences protection, dignity, and the opportunity to belong in a safe family environment.
+              We are a community-based, non-profit initiative rooted in Taracha, Kisii Central, working collaboratively so every vulnerable child experiences protection, dignity, and the opportunity to belong in a safe family environment.
             </p>
           </div>
         </div>
@@ -56,8 +65,377 @@ export function AboutPage() {
 
       <WaveDivider from="cream" to="white" />
 
-      {/* Vision, Mission, Core Values */}
+      {/* Founder & Coalition Leader Biography */}
       <section className="bg-white py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-4 space-y-6">
+              <Card className="bg-cream p-6">
+                <div className="flex flex-col sm:flex-row lg:flex-col items-start gap-5">
+                  <div className="w-28 aspect-[3/4] rounded-2xl overflow-hidden border border-brand-900/15 bg-white shrink-0 shadow-sm">
+                    <img
+                      src={founderBiography.photo}
+                      alt={`${founderBiography.name} portrait`}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-brand-700 mb-1">Founder &amp; Chairperson</p>
+                    <h2 className="text-2xl font-semibold text-ink-900 leading-snug">
+                      {founderBiography.name}
+                    </h2>
+                    <p className="mt-1.5 text-sm text-ink-700 leading-relaxed">
+                      {founderBiography.title}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-5 border-t border-brand-900/10 space-y-2.5 text-sm text-ink-700">
+                  <p className="text-xs font-semibold text-ink-900">
+                    Connect with Bishop Robert
+                  </p>
+                  <p className="text-xs text-ink-500 leading-relaxed">
+                    Interested in learning more about Bishop Robert’s work or connecting with KICCHI-Care Reform and Reintegration CBO?
+                  </p>
+                  <div className="pt-1 space-y-2">
+                    <a
+                      href={`tel:${founderBiography.contact.phone.replace(/\s+/g, '')}`}
+                      className="flex items-center gap-2 text-sm font-medium text-brand-700 hover:underline underline-offset-4"
+                    >
+                      <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{founderBiography.contact.phone}</span>
+                    </a>
+                    {founderBiography.contact.emails.map((email) => (
+                      <a
+                        key={email}
+                        href={`mailto:${email}`}
+                        className="flex items-center gap-2 text-sm font-medium text-brand-700 hover:underline underline-offset-4 break-all"
+                      >
+                        <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>{email}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </Card>
+
+              {/* Official CBO Registration Card */}
+              <Card className="bg-brand-50/70 p-6">
+                <div className="flex items-center gap-2.5 mb-3">
+                  <FileBadge2 className="w-5 h-5 text-brand-700 shrink-0" aria-hidden="true" />
+                  <h3 className="text-base font-semibold text-ink-900">
+                    Official CBO Registration
+                  </h3>
+                </div>
+                <p className="text-xs text-ink-500 leading-relaxed mb-4">
+                  {siteConfig.registrationDetails.certificateType} · {siteConfig.registrationDetails.act}
+                </p>
+                <dl className="space-y-2 text-xs">
+                  <div className="flex justify-between gap-3 pb-1.5 border-b border-brand-900/10">
+                    <dt className="text-ink-500">Group Name</dt>
+                    <dd className="font-semibold text-ink-900 text-right">
+                      {siteConfig.registrationDetails.groupName}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-3 pb-1.5 border-b border-brand-900/10">
+                    <dt className="text-ink-500">Registration No.</dt>
+                    <dd className="font-semibold text-ink-900 tabular-nums">
+                      {siteConfig.registrationDetails.registrationNo}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-3 pb-1.5 border-b border-brand-900/10">
+                    <dt className="text-ink-500">Serial No.</dt>
+                    <dd className="font-semibold text-ink-900 tabular-nums">
+                      {siteConfig.registrationDetails.serialNo}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-3 pb-1.5 border-b border-brand-900/10">
+                    <dt className="text-ink-500">Date Registered</dt>
+                    <dd className="font-semibold text-ink-900 tabular-nums">
+                      {siteConfig.registrationDetails.dateOfRegistration}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-ink-500">Jurisdiction</dt>
+                    <dd className="font-medium text-ink-700 text-right">
+                      {siteConfig.registrationDetails.subLocation} · {siteConfig.registrationDetails.division} · {siteConfig.registrationDetails.constituency} · {siteConfig.registrationDetails.county} County
+                    </dd>
+                  </div>
+                </dl>
+              </Card>
+            </div>
+
+            <div className="lg:col-span-8 space-y-8">
+              <div>
+                <SectionHeading
+                  eyebrow="Founder’s biography · 25+ years of service"
+                  title="Leadership rooted in ministry, sociology, and child welfare"
+                />
+                <p className="mt-5 text-base md:text-lg text-ink-700 leading-relaxed">
+                  {founderBiography.summary}
+                </p>
+                <p className="mt-4 text-base text-ink-700 leading-relaxed">
+                  {founderBiography.closingNote}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="p-6">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <div className="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                      <Briefcase className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-ink-900">Organizations &amp; Leadership</h3>
+                  </div>
+                  <ul className="space-y-3 text-sm text-ink-700 leading-relaxed">
+                    {founderBiography.roles.map((role) => (
+                      <li key={role} className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand-600 mt-2 shrink-0" aria-hidden="true" />
+                        <span>{role}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+
+                <Card className="p-6">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <div className="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                      <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-ink-900">Educational Qualifications</h3>
+                  </div>
+                  <ul className="space-y-3 text-sm text-ink-700 leading-relaxed">
+                    {founderBiography.qualifications.map((qual) => (
+                      <li key={qual} className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-sun-500 mt-2 shrink-0" aria-hidden="true" />
+                        <span>{qual}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </div>
+            </div>
+          </div>
+
+          {/* Institution Administrator & Social Worker Biography */}
+          <div className="mt-16 pt-14 border-t border-brand-900/10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-4 space-y-6">
+              <Card className="bg-cream p-6">
+                <div className="flex flex-col sm:flex-row lg:flex-col items-start gap-5">
+                  <div className="w-28 aspect-[3/4] rounded-2xl overflow-hidden border border-brand-900/15 bg-white shrink-0 shadow-sm">
+                    <img
+                      src={benterBiography.photo}
+                      alt={`${benterBiography.name} passport portrait`}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-brand-700 mb-1">
+                      Institution Administrator &amp; Social Worker
+                    </p>
+                    <h2 className="text-2xl font-semibold text-ink-900 leading-snug">
+                      {benterBiography.name}
+                    </h2>
+                    <p className="mt-1.5 text-sm text-ink-700 leading-relaxed">
+                      Home of Grace Care Centre · Kiogoro, Kisii
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-5 border-t border-brand-900/10 space-y-2.5 text-sm text-ink-700">
+                  <p className="text-xs font-semibold text-ink-900">
+                    Connect with Benter
+                  </p>
+                  <p className="text-xs text-ink-500 leading-relaxed">
+                    Interested in learning more about Benter’s work or connecting with KICCHI-Care Reform and Reintegration CBO?
+                  </p>
+                  <div className="pt-1 space-y-2">
+                    <a
+                      href={`tel:${benterBiography.contact.phone.replace(/\s+/g, '')}`}
+                      className="flex items-center gap-2 text-sm font-medium text-brand-700 hover:underline underline-offset-4"
+                    >
+                      <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{benterBiography.contact.phone}</span>
+                    </a>
+                    <a
+                      href={`mailto:${benterBiography.contact.email}`}
+                      className="flex items-center gap-2 text-sm font-medium text-brand-700 hover:underline underline-offset-4 break-all"
+                    >
+                      <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{benterBiography.contact.email}</span>
+                    </a>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            <div className="lg:col-span-8 space-y-8">
+              <div>
+                <SectionHeading
+                  eyebrow="Care reform & case management · 17 years of service"
+                  title={benterBiography.title}
+                />
+                <p className="mt-5 text-base md:text-lg text-ink-700 leading-relaxed">
+                  {benterBiography.summary}
+                </p>
+                <p className="mt-4 text-base text-ink-700 leading-relaxed">
+                  {benterBiography.details}
+                </p>
+                <p className="mt-4 text-base text-ink-700 leading-relaxed">
+                  {benterBiography.closingNote}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="p-6">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <div className="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                      <Briefcase className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-ink-900">Roles &amp; Practice</h3>
+                  </div>
+                  <ul className="space-y-3 text-sm text-ink-700 leading-relaxed">
+                    {benterBiography.roles.map((role) => (
+                      <li key={role} className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand-600 mt-2 shrink-0" aria-hidden="true" />
+                        <span>{role}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+
+                <Card className="p-6">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <div className="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                      <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-ink-900">Education Background</h3>
+                  </div>
+                  <ul className="space-y-3 text-sm text-ink-700 leading-relaxed">
+                    {benterBiography.qualifications.map((qual) => (
+                      <li key={qual} className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-sun-500 mt-2 shrink-0" aria-hidden="true" />
+                        <span>{qual}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </div>
+            </div>
+          </div>
+
+          {/* Coalition Secretary Biography */}
+          <div className="mt-16 pt-14 border-t border-brand-900/10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-4 space-y-6">
+              <Card className="bg-cream p-6">
+                <div className="flex flex-col sm:flex-row lg:flex-col items-start gap-5">
+                  <div className="w-28 aspect-[3/4] rounded-2xl overflow-hidden border border-brand-900/15 bg-white shrink-0 shadow-sm">
+                    <img
+                      src={marySamuelBiography.photo}
+                      alt={`${marySamuelBiography.name} portrait`}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-brand-700 mb-1">
+                      {marySamuelBiography.role}
+                    </p>
+                    <h2 className="text-2xl font-semibold text-ink-900 leading-snug">
+                      {marySamuelBiography.name}
+                    </h2>
+                    <p className="mt-1.5 text-sm text-ink-700 leading-relaxed">
+                      Hope Center Kiamokama · Kisii, Kenya
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-5 border-t border-brand-900/10 space-y-2.5 text-sm text-ink-700">
+                  <p className="text-xs font-semibold text-ink-900">
+                    Connect with Mary Samuel
+                  </p>
+                  <p className="text-xs text-ink-500 leading-relaxed">
+                    Interested in learning more about Mary’s work or connecting with KICCHI-Care Reform and Reintegration CBO?
+                  </p>
+                  <div className="pt-1 space-y-2">
+                    <a
+                      href={`tel:${marySamuelBiography.contact.phone.replace(/\s+/g, '')}`}
+                      className="flex items-center gap-2 text-sm font-medium text-brand-700 hover:underline underline-offset-4"
+                    >
+                      <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{marySamuelBiography.contact.phone}</span>
+                    </a>
+                    <a
+                      href={`mailto:${marySamuelBiography.contact.email}`}
+                      className="flex items-center gap-2 text-sm font-medium text-brand-700 hover:underline underline-offset-4 break-all"
+                    >
+                      <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{marySamuelBiography.contact.email}</span>
+                    </a>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            <div className="lg:col-span-8 space-y-8">
+              <div>
+                <SectionHeading
+                  eyebrow="Coalition Secretary · 26 years of service"
+                  title={marySamuelBiography.title}
+                />
+                <p className="mt-5 text-base md:text-lg text-ink-700 leading-relaxed">
+                  {marySamuelBiography.summary}
+                </p>
+                <p className="mt-4 text-base text-ink-700 leading-relaxed">
+                  {marySamuelBiography.details}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="p-6">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <div className="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                      <Briefcase className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-ink-900">
+                      {marySamuelBiography.institutionHeading}
+                    </h3>
+                  </div>
+                  <ul className="space-y-3 text-sm text-ink-700 leading-relaxed">
+                    {marySamuelBiography.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand-600 mt-2 shrink-0" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+
+                <Card className="p-6">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <div className="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                      <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-ink-900">Education Qualification</h3>
+                  </div>
+                  <ul className="space-y-3 text-sm text-ink-700 leading-relaxed">
+                    {marySamuelBiography.qualifications.map((qual) => (
+                      <li key={qual} className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-sun-500 mt-2 shrink-0" aria-hidden="true" />
+                        <span>{qual}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <WaveDivider from="white" to="cream" flip />
+
+      {/* Vision, Mission, Core Values */}
+      <section className="bg-cream py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
             <Card className="bg-brand-50/60">
@@ -93,7 +471,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <WaveDivider from="white" to="brand" flip />
+      <WaveDivider from="cream" to="brand" flip />
 
       {/* Constitutional Objectives */}
       <section className="bg-brand-50 py-16 md:py-20">
@@ -128,7 +506,7 @@ export function AboutPage() {
           <SectionHeading
             eyebrow="Coalition governance"
             title="General Meeting & Executive Committee"
-            description="Leadership placeholders below are editable in /src/content/leadership.ts."
+            description="Representing registered Charitable Children’s Institutions across Kisii County under shared accountability and child safeguarding standards."
             className="mb-8"
           />
 
@@ -159,51 +537,10 @@ export function AboutPage() {
 
       <WaveDivider from="cream" to="white" flip />
 
-      {/* Accountability & Area of Operation */}
+      {/* Area of Operation */}
       <section className="bg-white py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
-          <div>
-            <SectionHeading
-              eyebrow="Accountability & transparency"
-              title="Annual summaries & downloadable governance documents"
-              description="Replace these draft summaries with signed, audited PDFs prior to public launch."
-              className="mb-8"
-            />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {resourceDocuments.map((doc) => (
-                <Card key={doc.id} className="flex flex-col justify-between gap-4">
-                  <div>
-                    <p className="text-xs text-ink-500 mb-1.5">
-                      <span className="font-semibold text-brand-700">{doc.category}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span>{doc.format}</span>
-                    </p>
-                    <h3 className="text-lg font-semibold text-ink-900">{doc.title}</h3>
-                    <p className="mt-2 text-sm text-ink-700 leading-relaxed">{doc.description}</p>
-                  </div>
-                  <div className="pt-3 border-t border-brand-900/10 flex items-center justify-between gap-3">
-                    <span className="text-xs text-ink-500">{doc.updatedLabel}</span>
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => downloadTextDocument(`${doc.id}.txt`, doc.summaryText)}
-                    >
-                      <Download className="w-4 h-4" aria-hidden="true" />
-                      Download summary
-                    </Button>
-                  </div>
-                </Card>
-              ))}
-            </div>
-            <div className="mt-6">
-              <Link to="/resources" className="text-sm font-semibold text-brand-700 hover:underline underline-offset-4">
-                Visit full Resources &amp; Policies page →
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-8 border-t border-brand-900/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6">
               <SectionHeading
                 eyebrow="Area of operation"

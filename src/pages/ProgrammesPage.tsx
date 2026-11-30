@@ -96,8 +96,8 @@ export function ProgrammesPage() {
           <Button to="/get-involved" variant="donate" size="lg">
             Get involved
           </Button>
-          <Button to="/report" variant="secondary" size="lg" className="border-white text-white hover:bg-white/10">
-            Refer or report a concern
+          <Button to="/contact" variant="secondary" size="lg" className="border-white text-white hover:bg-white/10">
+            Contact our office
           </Button>
         </div>
       </CTASection>

@@ -120,8 +120,8 @@ export function GetInvolvedPage() {
                   If you are a teacher, pastor, local leader, neighbour, or caregiver concerned about a child’s safety or a family in crisis in Kisii County, please submit a confidential referral. If a child is in immediate danger, contact emergency services or Childline Kenya on 116 first.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <Button to="/report" variant="primary">
-                    Open confidential referral &amp; report form
+                  <Button to="/contact" variant="primary">
+                    Contact our team
                   </Button>
                   <Button to="/safeguarding" variant="secondary">
                     Read Article 9 safeguarding rules

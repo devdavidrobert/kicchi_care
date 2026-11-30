@@ -48,20 +48,20 @@ export function MembersPage() {
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Our Members' }]} />
           <div className="max-w-3xl">
             <p className="text-sm font-medium text-brand-700 mb-2">
-              Coalition directory (Sample placeholders)
+              Coalition directory · Kisii County
             </p>
             <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
               Registered member institutions across Kisii County
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
-              Filter by sub-county, care service, or age group. In accordance with child safeguarding standards, we never publish resident child counts or identifying child information.
+              Filter by sub-county, care service, or age group to connect with participating Charitable Children’s Institutions.
             </p>
           </div>
 
           <div className="mt-6 rounded-xl bg-white border border-brand-900/10 p-4 flex items-start gap-3 text-xs sm:text-sm text-ink-700 max-w-3xl">
             <ShieldCheck className="w-5 h-5 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
             <p>
-              Entries below are seeded sample placeholders in <code className="font-mono">/src/content/members.ts</code>. Confirm registration numbers and verified contact details for each member CCI prior to launch.
+              In accordance with KICCHI-Care Article 9 child safeguarding standards, resident child counts and identifying child details are never published.
             </p>
           </div>
         </div>

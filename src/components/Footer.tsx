@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, ShieldAlert } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 import { siteConfig } from '../content/siteConfig';
 import { KitengePatternOverlay } from './illustrations/EditorialIllustrations';
 
@@ -76,15 +76,6 @@ export function Footer() {
             </h2>
             <ul className="space-y-2.5 text-sm text-brand-50/90">
               <li>
-                <Link
-                  to="/report"
-                  className="inline-flex items-center gap-1.5 text-sun-400 font-medium hover:underline underline-offset-4"
-                >
-                  <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  Report a child protection concern
-                </Link>
-              </li>
-              <li>
                 <Link to="/safeguarding" className="hover:text-sun-400 transition-colors">
                   Child Safeguarding Policy (Article 9)
                 </Link>
@@ -97,11 +88,11 @@ export function Footer() {
             </ul>
             <p className="mt-5 text-xs text-brand-100/80 leading-relaxed">
               Immediate danger? Call emergency services or Childline Kenya on{' '}
-              <span className="font-semibold text-white">{siteConfig.childlineNumber}</span> (verify before launch).
+              <span className="font-semibold text-white">{siteConfig.childlineNumber}</span>.
             </p>
           </div>
 
-          {/* Contact & Socials */}
+          {/* Contact */}
           <div>
             <h2 className="text-sm font-semibold text-white mb-4 font-[var(--font-sans)]">
               Kisii Central Office
@@ -113,26 +104,25 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-sun-400 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{siteConfig.phone}</span>
+                <a href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`} className="hover:text-sun-400 transition-colors">
+                  {siteConfig.phone}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-sun-400 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{siteConfig.email}</span>
+                <div className="space-y-1">
+                  <a href={`mailto:${siteConfig.email}`} className="block hover:text-sun-400 transition-colors break-all">
+                    {siteConfig.email}
+                  </a>
+                  <a
+                    href={`mailto:${siteConfig.secondaryEmail}`}
+                    className="block text-xs text-brand-100/80 hover:text-sun-400 transition-colors break-all"
+                  >
+                    {siteConfig.secondaryEmail}
+                  </a>
+                </div>
               </li>
             </ul>
-
-            <div className="mt-5">
-              <p className="text-xs text-brand-100/80 mb-2">Social Channels (Placeholders)</p>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-brand-50/85">
-                <span>Facebook</span>
-                <span aria-hidden="true">·</span>
-                <span>X</span>
-                <span aria-hidden="true">·</span>
-                <span>Instagram</span>
-                <span aria-hidden="true">·</span>
-                <span>YouTube</span>
-              </div>
-            </div>
           </div>
         </div>
 

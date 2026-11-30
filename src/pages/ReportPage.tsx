@@ -29,11 +29,11 @@ export function ReportPage() {
               <span className="underline underline-offset-4">{siteConfig.childlineNumber}</span>
             </h2>
             <p className="mt-1.5 text-sm text-ink-700 leading-relaxed">
-              Do not wait for an email reply if someone is at immediate risk of harm. Contact the nearest Police Child Protection Desk, Sub-County Children’s Office, or Childline Kenya 116 ({siteConfig.childlineVerificationNote}).
+              Do not wait for an email reply if someone is at immediate risk of harm. Contact the nearest Police Child Protection Desk, Sub-County Children’s Office, or Childline Kenya {siteConfig.childlineNumber}.
             </p>
             <div className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-danger">
               <PhoneCall className="w-4 h-4" aria-hidden="true" />
-              <span>Childline Kenya: {siteConfig.childlineNumber} · Verify number before launch</span>
+              <span>Childline Kenya: {siteConfig.childlineNumber}</span>
             </div>
           </div>
         </div>

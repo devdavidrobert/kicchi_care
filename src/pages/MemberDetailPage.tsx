@@ -53,13 +53,7 @@ export function MemberDetailPage() {
           <div className="text-xs text-ink-500 mb-3">
             <span className="font-semibold text-brand-700">{institution.registrationStatus}</span>
             <span aria-hidden="true"> · </span>
-            <span>Reg. {institution.registrationNumber}</span>
-            {institution.isSamplePlaceholder && (
-              <>
-                <span aria-hidden="true"> · </span>
-                <span>Sample placeholder profile</span>
-              </>
-            )}
+            <span>{institution.registrationNumber}</span>
           </div>
 
           <h1 className="text-3xl md:text-4xl font-semibold text-ink-900 leading-tight">
@@ -123,8 +117,8 @@ export function MemberDetailPage() {
                   </p>
                 </div>
                 <div className="pt-2 flex flex-col gap-2.5">
-                  <Button to="/report" variant="primary" size="sm" className="w-full">
-                    Submit a referral or concern
+                  <Button to="/contact" variant="primary" size="sm" className="w-full">
+                    Contact coalition office
                   </Button>
                   <Button to="/get-involved#donate" variant="donate" size="sm" className="w-full">
                     Support coalition work

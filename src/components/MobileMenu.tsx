@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { X, ShieldAlert } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Button } from './Button';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { useLanguage } from '../context/LanguageContext';
@@ -86,14 +86,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         <Button to="/get-involved#donate" variant="donate" size="lg" className="w-full" onClick={onClose}>
           {t.nav.donate}
         </Button>
-        <Link
-          to="/report"
-          onClick={onClose}
-          className="w-full min-h-[48px] rounded-full border border-white/30 text-white font-medium flex items-center justify-center gap-2 hover:bg-white/10 transition-colors"
-        >
-          <ShieldAlert className="w-5 h-5 text-sun-400" aria-hidden="true" />
-          {t.nav.reportConcern}
-        </Link>
       </div>
     </div>
   );

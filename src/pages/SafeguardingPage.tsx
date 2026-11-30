@@ -67,13 +67,13 @@ export function SafeguardingPage() {
 
           <div className="mt-10 rounded-2xl bg-brand-50 border border-brand-900/10 p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-xl font-semibold text-ink-900">Need to report a safeguarding concern?</h2>
+              <h2 className="text-xl font-semibold text-ink-900">Need safeguarding guidance or support?</h2>
               <p className="text-sm text-ink-700 mt-1">
-                Use our calm, confidential reporting form or call Childline Kenya on 116 if a child is in immediate danger.
+                Reach out to our Kisii Central office, or call Childline Kenya on 116 if a child is in immediate danger.
               </p>
             </div>
-            <Button to="/report" variant="primary" className="shrink-0">
-              Report a concern
+            <Button to="/contact" variant="primary" className="shrink-0">
+              Contact our team
             </Button>
           </div>
         </div>

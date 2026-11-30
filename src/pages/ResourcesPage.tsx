@@ -1,6 +1,6 @@
-import { Download, FileText } from 'lucide-react';
-import { resourceDocuments } from '../content/resources';
-import { downloadTextDocument } from '../lib/utils';
+import { FileBadge2, ShieldCheck, Scale, Users } from 'lucide-react';
+import { siteConfig } from '../content/siteConfig';
+import { constitutionalObjectives, governanceOverview } from '../content/leadership';
 import { usePageMeta } from '../lib/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Card } from '../components/Card';
@@ -8,63 +8,107 @@ import { Button } from '../components/Button';
 
 export function ResourcesPage() {
   usePageMeta(
-    'Resources & Documents',
-    'Access downloadable KICCHI-Care governance documents, annual report templates, safeguarding policy, and volunteer code of conduct.'
+    'Governance & Resources',
+    'Official KICCHI-Care CBO registration details, governance framework, constitutional objectives, and safeguarding standards.'
   );
+
+  const { registrationDetails } = siteConfig;
 
   return (
     <>
       <section className="bg-cream pt-10 pb-12 md:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Resources' }]} />
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Governance & Resources' }]} />
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-brand-700 mb-2">Transparency &amp; guidance</p>
+            <p className="text-sm font-medium text-brand-700 mb-2">Transparency &amp; registration</p>
             <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
-              Coalition documents and policies
+              Coalition governance &amp; official registration
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
-              These downloadable summaries serve as pre-launch placeholders. Replace each file in <code className="font-mono text-sm">/public/documents/</code> with signed, audited PDFs prior to public release.
+              KICCHI-Care operates under the Community Group Registration Act (No. 30 of 2022) with clear accountability, Article 9 child safeguarding rules, and cooperative oversight across Kisii County.
             </p>
           </div>
         </div>
       </section>
 
       <section className="bg-white py-12 md:py-16 border-t border-brand-900/10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-5">
-          {resourceDocuments.map((doc) => (
-            <Card key={doc.id} className="p-6">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
-                    <FileText className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-ink-500 mb-1">
-                      <span className="font-semibold text-brand-700">{doc.category}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span>{doc.format}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span>{doc.updatedLabel}</span>
-                    </p>
-                    <h2 className="text-xl font-semibold text-ink-900">{doc.title}</h2>
-                    <p className="mt-1.5 text-sm text-ink-700 leading-relaxed max-w-2xl">
-                      {doc.description}
-                    </p>
-                  </div>
-                </div>
-                <Button
-                  type="button"
-                  variant="primary"
-                  size="sm"
-                  className="self-start md:self-center shrink-0"
-                  onClick={() => downloadTextDocument(`${doc.id}.txt`, doc.summaryText)}
-                >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  Download
-                </Button>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+          {/* Official CBO Registration Card */}
+          <Card className="bg-brand-50/70 p-6 md:p-8">
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
+                <FileBadge2 className="w-5 h-5" aria-hidden="true" />
               </div>
+              <div className="flex-1">
+                <h2 className="text-2xl font-semibold text-ink-900">
+                  {registrationDetails.certificateType}
+                </h2>
+                <p className="mt-1 text-sm text-ink-700">{registrationDetails.act}</p>
+                <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                  <div className="bg-white rounded-xl border border-brand-900/10 p-3.5">
+                    <dt className="text-xs text-ink-500">Registered Group Name</dt>
+                    <dd className="mt-1 font-semibold text-ink-900">{registrationDetails.groupName}</dd>
+                  </div>
+                  <div className="bg-white rounded-xl border border-brand-900/10 p-3.5">
+                    <dt className="text-xs text-ink-500">Registration No.</dt>
+                    <dd className="mt-1 font-semibold text-ink-900 tabular-nums">
+                      {registrationDetails.registrationNo}
+                    </dd>
+                  </div>
+                  <div className="bg-white rounded-xl border border-brand-900/10 p-3.5">
+                    <dt className="text-xs text-ink-500">Serial No. &amp; Date</dt>
+                    <dd className="mt-1 font-semibold text-ink-900 tabular-nums">
+                      {registrationDetails.serialNo} · {registrationDetails.dateOfRegistration}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </Card>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="p-6">
+              <div className="flex items-center gap-2.5 mb-3">
+                <Users className="w-5 h-5 text-brand-700" aria-hidden="true" />
+                <h2 className="text-xl font-semibold text-ink-900">{governanceOverview.highestBody}</h2>
+              </div>
+              <p className="text-sm text-ink-700 leading-relaxed">
+                {governanceOverview.highestBodyDescription}
+              </p>
             </Card>
-          ))}
+            <Card className="p-6">
+              <div className="flex items-center gap-2.5 mb-3">
+                <Scale className="w-5 h-5 text-brand-700" aria-hidden="true" />
+                <h2 className="text-xl font-semibold text-ink-900">Executive Committee</h2>
+              </div>
+              <p className="text-sm text-ink-700 leading-relaxed">
+                {governanceOverview.executiveDescription}
+              </p>
+            </Card>
+          </div>
+
+          <Card className="p-6 md:p-8">
+            <div className="flex items-center gap-2.5 mb-4">
+              <ShieldCheck className="w-5 h-5 text-brand-700" aria-hidden="true" />
+              <h2 className="text-xl font-semibold text-ink-900">Constitutional Objectives</h2>
+            </div>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-ink-700 leading-relaxed">
+              {constitutionalObjectives.map((obj) => (
+                <li key={obj} className="flex items-start gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-600 mt-2 shrink-0" aria-hidden="true" />
+                  <span>{obj}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 pt-5 border-t border-brand-900/10 flex flex-wrap gap-3">
+              <Button to="/safeguarding" variant="primary" size="sm">
+                Read Article 9 Safeguarding Policy
+              </Button>
+              <Button to="/contact" variant="secondary" size="sm">
+                Request official coalition documents
+              </Button>
+            </div>
+          </Card>
         </div>
       </section>
     </>

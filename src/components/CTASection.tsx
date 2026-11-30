@@ -1,5 +1,6 @@
 import React from 'react';
 import { KitengePatternOverlay } from './illustrations/EditorialIllustrations';
+import { AmbientCTACanvas } from './three/AmbientCTACanvas';
 
 interface CTASectionProps {
   title: string;
@@ -13,7 +14,8 @@ export function CTASection({ title, description, children }: CTASectionProps) {
       <div className="absolute inset-0 opacity-[0.07] pointer-events-none text-white">
         <KitengePatternOverlay />
       </div>
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <AmbientCTACanvas />
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
         <h2 className="text-3xl md:text-4xl font-semibold text-white leading-tight">
           {title}
         </h2>

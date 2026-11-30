@@ -19,7 +19,7 @@ export const programmes: ProgrammeItem[] = [
     fullDescription:
       'Member institutions collaborate with chiefs, Nyumba Kumi elders, teachers, and parish leaders across Kisii County to identify children experiencing neglect, bereavement, or risk of separation—ensuring timely referrals to statutory Children’s Services.',
     howToGetHelp:
-      'If you know a child or household in crisis, contact our referral desk or submit a confidential concern via our Report a Concern page.',
+      'If you know a child or household in crisis, contact our referral desk in Kisii Central or statutory Children’s Services.',
     howToSupport:
       'Partner with us to host community child-protection sensitisation dialogues in your ward or congregation.',
     iconName: 'Compass',

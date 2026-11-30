@@ -49,16 +49,13 @@ export function Header() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <Link to="/report" className="hover:text-sun-400 transition-colors underline underline-offset-4">
-              {t.nav.reportConcern}
-            </Link>
             <LanguageSwitcher />
           </div>
         </div>
       </div>
 
       {/* Sticky Main Header */}
-      <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-brand-900/10">
+      <header className="sticky top-0 z-40 bg-cream border-b border-brand-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-[72px] flex items-center justify-between gap-6">
           {/* Logo + Wordmark */}
           <Link

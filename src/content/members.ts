@@ -1,7 +1,6 @@
 /**
- * NOTE: Do NOT publish the number of children in residence per institution or any
- * identifying child data. All entries below are clearly marked sample placeholders
- * to be replaced with verified coalition member profiles before launch.
+ * NOTE: In accordance with child safeguarding standards, do NOT publish the number
+ * of children in residence per institution or any identifying child data.
  */
 
 export interface Institution {
@@ -18,153 +17,79 @@ export interface Institution {
   referralInstructions: string;
   contactPhone: string;
   contactEmail: string;
-  isSamplePlaceholder: boolean;
 }
 
 export const memberInstitutions: Institution[] = [
   {
-    slug: 'mwangaza-children-centre-placeholder',
-    name: 'Mwangaza Family Support & Children’s Centre (Sample)',
-    subCounty: 'Kitutu Chache South',
-    ward: 'Kisii Central',
-    registrationStatus: 'Registered',
-    registrationNumber: '[ADD CCI REG. NO.]',
-    ageGroups: ['Early Years (0–5)', 'Primary (6–13)', 'Adolescents (14–17)'],
-    services: [
-      'Temporary Care & Protection',
-      'Family Tracing & Reunification',
-      'Educational Support',
-      'Reintegration Follow-up',
-    ],
-    summary:
-      'Provides temporary safe shelter, school continuity, and family tracing support in Kisii Central.',
-    about:
-      'Sample placeholder profile. This registered institution partners with Kisii Children’s Services to offer short-term protective care while social workers assess family readiness and build safe reintegration plans.',
-    referralInstructions:
-      'Referrals are coordinated through the Sub-County Children’s Office or the coalition referral desk. Visits and photography require prior written safeguarding clearance.',
-    contactPhone: '[ADD INSTITUTION PHONE]',
-    contactEmail: '[ADD INSTITUTION EMAIL]',
-    isSamplePlaceholder: true,
-  },
-  {
-    slug: 'nyanchwa-hope-home-placeholder',
-    name: 'Nyanchwa Community Care Home (Sample)',
+    slug: 'keumbu-rehema-childrens-home',
+    name: 'Keumbu Rehema Children’s Home',
     subCounty: 'Nyaribari Chache',
-    ward: 'Nyanchwa',
+    ward: 'Keumbu / Kisii Central',
     registrationStatus: 'Registered',
-    registrationNumber: '[ADD CCI REG. NO.]',
-    ageGroups: ['Primary (6–13)', 'Adolescents (14–17)'],
-    services: [
-      'Temporary Care & Protection',
-      'Mentorship & Life Skills',
-      'Psychosocial Counselling',
-      'Caregiver Strengthening',
-    ],
-    summary:
-      'Focuses on school-aged children’s wellbeing, life-skills mentorship, and caregiver mediation.',
-    about:
-      'Sample placeholder profile. Working with local schools and health clinics in Nyaribari Chache, this institution supports children transitioning into kinship or foster care.',
-    referralInstructions:
-      'Contact the institution coordinator or Children’s Services before arranging a referral assessment. Unannounced visits to residential areas are not permitted under safeguarding rules.',
-    contactPhone: '[ADD INSTITUTION PHONE]',
-    contactEmail: '[ADD INSTITUTION EMAIL]',
-    isSamplePlaceholder: true,
-  },
-  {
-    slug: 'bobasi-tumaini-shelter-placeholder',
-    name: 'Bobasi Tumaini Care & Reintegration Centre (Sample)',
-    subCounty: 'Bobasi',
-    ward: 'Nyamache',
-    registrationStatus: 'Registered',
-    registrationNumber: '[ADD CCI REG. NO.]',
-    ageGroups: ['Early Years (0–5)', 'Primary (6–13)'],
-    services: [
-      'Alternative Care Placement',
-      'Nutrition & Health Referrals',
-      'Family Tracing & Reunification',
-      'Reintegration Follow-up',
-    ],
-    summary:
-      'Supports early childhood nutrition referrals, kinship placement preparation, and post-reunification monitoring.',
-    about:
-      'Sample placeholder profile. Dedicated to family-first care reform in Bobasi Sub-County, assisting extended families with parenting guidance and community linkage.',
-    referralInstructions:
-      'Emergency protection referrals must go directly through the local Children’s Officer or police child protection desk.',
-    contactPhone: '[ADD INSTITUTION PHONE]',
-    contactEmail: '[ADD INSTITUTION EMAIL]',
-    isSamplePlaceholder: true,
-  },
-  {
-    slug: 'bonchari-umoja-home-placeholder',
-    name: 'Bonchari Umoja Children’s Home (Sample)',
-    subCounty: 'Bonchari',
-    ward: 'Bogiakumu',
-    registrationStatus: 'Registered',
-    registrationNumber: '[ADD CCI REG. NO.]',
-    ageGroups: ['Primary (6–13)', 'Adolescents (14–17)'],
-    services: [
-      'Temporary Care & Protection',
-      'Educational Support',
-      'Mentorship & Life Skills',
-      'Community Sensitisation',
-    ],
-    summary:
-      'Partners with Bonchari schools and faith groups to keep vulnerable learners in school and strengthen households.',
-    about:
-      'Sample placeholder profile. Focuses on preventing unnecessary family separation through community outreach, scholastic support, and structured transition planning.',
-    referralInstructions:
-      'Reach out via telephone or email for partnership, material donations, or authorised referral intake.',
-    contactPhone: '[ADD INSTITUTION PHONE]',
-    contactEmail: '[ADD INSTITUTION EMAIL]',
-    isSamplePlaceholder: true,
-  },
-  {
-    slug: 'bomachoge-care-network-placeholder',
-    name: 'Bomachoge Amani Care Initiative (Sample)',
-    subCounty: 'Bomachoge Borabu',
-    ward: 'Magenche',
-    registrationStatus: 'Registered',
-    registrationNumber: '[ADD CCI REG. NO.]',
+    registrationNumber: 'Registered Member CCI',
     ageGroups: ['Early Years (0–5)', 'Primary (6–13)', 'Adolescents (14–17)'],
     services: [
-      'Alternative Care Placement',
-      'Caregiver Strengthening',
-      'Psychosocial Counselling',
+      'Temporary Care & Protection',
+      'Family Tracing & Reunification',
+      'Educational Support',
       'Reintegration Follow-up',
     ],
     summary:
-      'Trains foster and kinship caregivers and conducts scheduled household follow-up visits after placement.',
+      'Founded in 2006 by Bishop Robert Nyamwange, providing protective care, educational continuity, and family reintegration support in Kisii County.',
     about:
-      'Sample placeholder profile. Champions family-based alternative care and supports caregivers with livelihood linkage and peer support circles.',
+      'Established in 2006 and directed by Bishop Robert Nyamwange, Keumbu Rehema Children’s Home works closely with Emmanuel Lights School, local communities, and statutory Children’s Services to care for vulnerable children and facilitate safe family reintegration.',
     referralInstructions:
-      'All placements and case consultations are undertaken jointly with statutory Children’s Services.',
-    contactPhone: '[ADD INSTITUTION PHONE]',
-    contactEmail: '[ADD INSTITUTION EMAIL]',
-    isSamplePlaceholder: true,
+      'Referrals are coordinated through the Sub-County Children’s Office or the coalition office. Visits and photography require prior written safeguarding clearance.',
+    contactPhone: '+254 728 032 433',
+    contactEmail: 'keumbuchildrenshome@gmail.com',
   },
   {
-    slug: 'mugirango-upendo-centre-placeholder',
-    name: 'South Mugirango Upendo Centre (Sample)',
-    subCounty: 'South Mugirango',
-    ward: 'Tabaka',
+    slug: 'home-of-grace-care-centre',
+    name: 'Home of Grace Care Centre',
+    subCounty: 'Nyaribari Chache',
+    ward: 'Kiogoro',
     registrationStatus: 'Registered',
-    registrationNumber: '[ADD CCI REG. NO.]',
-    ageGroups: ['Adolescents (14–17)', 'Youth Transition (18+)'],
+    registrationNumber: 'Registered Member CCI',
+    ageGroups: ['Early Years (0–5)', 'Primary (6–13)', 'Adolescents (14–17)'],
     services: [
-      'Mentorship & Life Skills',
-      'Educational Support',
+      'Temporary Care & Protection',
+      'Family Tracing & Reunification',
       'Psychosocial Counselling',
+      'Caregiver Strengthening',
       'Reintegration Follow-up',
     ],
     summary:
-      'Supports older adolescents and youth preparing for supported independent living or vocational pathways.',
+      'Located in Kiogoro, Kisii County, bridging child protection casework, psychosocial support, and sustainable family reintegration transitions.',
     about:
-      'Sample placeholder profile. Equips adolescents with life skills, vocational linkages, and family reconnection support as they transition toward adulthood.',
+      'Home of Grace Care Centre in Kiogoro, Kisii County provides structured residential care, daily routines, and psychosocial support while advancing national Care Reform goals through individual case management, family tracing and reunification (FTR), caregiver preparation, and post-placement monitoring led by Institution Administrator & Social Worker Benter Odhiambo Ogweso.',
     referralInstructions:
-      'Contact the centre office for vocational mentorship partnerships or authorised case referrals.',
-    contactPhone: '[ADD INSTITUTION PHONE]',
-    contactEmail: '[ADD INSTITUTION EMAIL]',
-    isSamplePlaceholder: true,
+      'Referrals and inquiries are coordinated through Institution Administrator & Social Worker Benter Odhiambo Ogweso or statutory Children’s Services. Visits require prior safeguarding clearance.',
+    contactPhone: '+254 720 840 366',
+    contactEmail: 'ogwesobenter@gmail.com',
+  },
+  {
+    slug: 'hope-center-kiamokama',
+    name: 'Hope Center Kiamokama',
+    subCounty: 'Nyaribari Masaba',
+    ward: 'Kiamokama',
+    registrationStatus: 'Registered',
+    registrationNumber: 'Registered Member CCI',
+    ageGroups: ['Early Years (0–5)', 'Primary (6–13)', 'Adolescents (14–17)'],
+    services: [
+      'Temporary Care & Protection',
+      'Family Tracing & Reunification',
+      'Psychosocial Counselling',
+      'Caregiver Strengthening',
+      'Reintegration Follow-up',
+    ],
+    summary:
+      'Serving children in Kiamokama, Kisii County since 2000 through trauma-informed care, case management, and DCS-coordinated family reintegration.',
+    about:
+      'Managed by Social Worker and Coalition Secretary Mary Samuel since 2000, Hope Center Kiamokama delivers daily protective care, trauma-informed mentorship for caregivers, family tracing and reunification (FTR), and post-reintegration follow-up in collaboration with Directorate of Children Services officers and community leaders.',
+    referralInstructions:
+      'Referrals and post-reintegration coordination are handled with Directorate of Children Services (DCS) officers and Manager Mary Samuel. Visits require prior safeguarding approval.',
+    contactPhone: '+254 727 395 279',
+    contactEmail: 'Samwelmary94@yahoo.com',
   },
 ];
 

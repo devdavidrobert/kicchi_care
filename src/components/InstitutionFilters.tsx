@@ -42,7 +42,7 @@ export function InstitutionFilters({
               type="search"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="e.g. Kisii Central, Nyanchwa"
+              placeholder="e.g. Keumbu, Kiogoro, Kiamokama"
               className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 placeholder:text-ink-500 min-h-[44px]"
             />
           </div>
