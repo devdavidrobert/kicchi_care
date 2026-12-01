@@ -96,7 +96,7 @@ export function ContactPage() {
             <div className="rounded-2xl border border-brand-900/10 bg-brand-50 p-3">
               <KisiiCountyMapSvg className="w-full h-auto" />
               <p className="mt-2 text-xs text-ink-500 text-center">
-                Taracha, Bosongo Division · Kisii Central, Kisii County
+                Kisii Town · Kisii Central, Kisii County
               </p>
             </div>
           </div>

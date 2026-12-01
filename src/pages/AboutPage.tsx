@@ -61,7 +61,7 @@ export function AboutPage() {
               {siteConfig.coalitionSummary}
             </p>
             <p className="mt-3 text-base text-ink-700 leading-relaxed">
-              We are a community-based, non-profit initiative rooted in Taracha, Kisii Central, working collaboratively so every vulnerable child experiences protection, dignity, and the opportunity to belong in a safe family environment.
+              We are a community-based, non-profit initiative located in Kisii Town, Kisii County, working collaboratively so every vulnerable child experiences protection, dignity, and the opportunity to belong in a safe family environment.
             </p>
           </div>
         </div>

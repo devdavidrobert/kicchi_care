@@ -80,7 +80,7 @@ export function HomePage() {
     { label: t.trustStrip.registered, detail: 'CBO Reg. DSD/45/267/02/261519', icon: FileCheck2 },
     { label: t.trustStrip.safeguarding, detail: 'Article 9 zero tolerance', icon: ShieldCheck },
     { label: t.trustStrip.reporting, detail: 'Accountable governance', icon: Eye },
-    { label: t.trustStrip.community, detail: 'Taracha · Kisii Central', icon: Users },
+    { label: t.trustStrip.community, detail: 'Kisii Town · Kisii County', icon: Users },
   ];
 
   return (
