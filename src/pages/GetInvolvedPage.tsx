@@ -77,12 +77,16 @@ export function GetInvolvedPage() {
       {/* Volunteer */}
       <section id="volunteer" className="bg-brand-50 py-14 md:py-20 scroll-mt-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="Give your skills"
-            title="Apply to volunteer"
-            description="We welcome teachers, counsellors, social workers, mentors, and community organisers ready to complete safeguarding orientation and vetting."
-            className="mb-8"
-          />
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <SectionHeading
+              eyebrow="Give your skills"
+              title="Apply to volunteer"
+              description="We welcome teachers, counsellors, social workers, mentors, and community organisers ready to complete safeguarding orientation and vetting."
+            />
+            <Button to="/volunteer" variant="secondary" className="self-start md:self-auto shrink-0">
+              View volunteer work &amp; vetting
+            </Button>
+          </div>
           <Card className="p-6 md:p-8">
             <VolunteerForm />
           </Card>

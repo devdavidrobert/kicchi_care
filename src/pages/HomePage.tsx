@@ -15,7 +15,6 @@ import {
   Handshake,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { useVolunteerModal } from '../context/VolunteerModalContext';
 import { usePageMeta } from '../lib/usePageMeta';
 import { siteConfig } from '../content/siteConfig';
 import { approachSteps } from '../content/reintegration';
@@ -72,7 +71,6 @@ const homeCapabilities = [
 
 export function HomePage() {
   const { t } = useLanguage();
-  const { openVolunteerModal } = useVolunteerModal();
   usePageMeta(
     'Care, Reform and Family Reintegration in Kisii',
     'A coalition of registered Kisii County Children Charitable Institutions supporting care, protection, alternative care, and family reintegration.'
@@ -269,7 +267,7 @@ export function HomePage() {
               title="Volunteer"
               description="Offer vetted professional, mentoring, educational, or administrative support."
               footer={
-                <Button type="button" onClick={openVolunteerModal} variant="primary" className="w-full">
+                <Button to="/volunteer" variant="primary" className="w-full">
                   Apply to volunteer
                 </Button>
               }

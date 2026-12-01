@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { siteConfig } from '../content/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
-import { useVolunteerModal } from '../context/VolunteerModalContext';
 import { Button } from './Button';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { MobileMenu } from './MobileMenu';
@@ -12,13 +11,12 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
   const { t } = useLanguage();
-  const { isOpen: volunteerModalOpen, openVolunteerModal } = useVolunteerModal();
 
-  const navItems: Array<{ to?: string; label: string; isVolunteerTrigger?: boolean }> = [
+  const navItems = [
     { to: '/', label: t.nav.home },
     { to: '/about', label: t.nav.about },
     { to: '/programmes', label: t.nav.programmes },
-    { label: t.nav.volunteer, isVolunteerTrigger: true },
+    { to: '/volunteer', label: t.nav.volunteer },
     { to: '/members', label: t.nav.members },
     { to: '/reintegration', label: t.nav.reintegration },
     { to: '/get-involved', label: t.nav.getInvolved },
@@ -74,28 +72,11 @@ export function Header() {
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center gap-5" aria-label="Primary navigation">
             {navItems.map((item) => {
-              if (item.isVolunteerTrigger) {
-                return (
-                  <button
-                    key="volunteer-trigger"
-                    type="button"
-                    onClick={openVolunteerModal}
-                    className={`text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
-                      volunteerModalOpen
-                        ? 'text-brand-700 border-brand-600'
-                        : 'text-ink-700 border-transparent hover:text-brand-700 hover:border-brand-500/40'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              }
-              const to = item.to!;
-              const isActive = to === '/' ? pathname === '/' : pathname.startsWith(to);
+              const isActive = item.to === '/' ? pathname === '/' : pathname.startsWith(item.to);
               return (
                 <Link
-                  key={to}
-                  to={to}
+                  key={item.to}
+                  to={item.to}
                   className={`text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
                     isActive
                       ? 'text-brand-700 border-brand-600'

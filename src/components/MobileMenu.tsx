@@ -4,7 +4,6 @@ import { X } from 'lucide-react';
 import { Button } from './Button';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { useLanguage } from '../context/LanguageContext';
-import { useVolunteerModal } from '../context/VolunteerModalContext';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -14,7 +13,6 @@ interface MobileMenuProps {
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const { pathname } = useLocation();
   const { t } = useLanguage();
-  const { openVolunteerModal } = useVolunteerModal();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -31,11 +29,11 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
   if (!isOpen) return null;
 
-  const navLinks: Array<{ to?: string; label: string; isVolunteerTrigger?: boolean }> = [
+  const navLinks = [
     { to: '/', label: t.nav.home },
     { to: '/about', label: t.nav.about },
     { to: '/programmes', label: t.nav.programmes },
-    { label: t.nav.volunteer, isVolunteerTrigger: true },
+    { to: '/volunteer', label: t.nav.volunteer },
     { to: '/members', label: t.nav.members },
     { to: '/reintegration', label: t.nav.reintegration },
     { to: '/get-involved', label: t.nav.getInvolved },
@@ -69,27 +67,11 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
       <nav className="flex-1 px-5 py-6 flex flex-col gap-1" aria-label="Mobile primary navigation">
         {navLinks.map((item) => {
-          if (item.isVolunteerTrigger) {
-            return (
-              <button
-                key="mobile-volunteer"
-                type="button"
-                onClick={() => {
-                  onClose();
-                  openVolunteerModal();
-                }}
-                className="px-4 py-3.5 rounded-xl text-lg font-medium min-h-[48px] flex items-center text-left text-brand-50 hover:bg-white/10 transition-colors cursor-pointer"
-              >
-                {item.label}
-              </button>
-            );
-          }
-          const to = item.to!;
-          const active = pathname === to;
+          const active = pathname === item.to;
           return (
             <Link
-              key={to}
-              to={to}
+              key={item.to}
+              to={item.to}
               onClick={onClose}
               className={`px-4 py-3.5 rounded-xl text-lg font-medium min-h-[48px] flex items-center transition-colors ${
                 active ? 'bg-brand-700 text-white' : 'text-brand-50 hover:bg-white/10'

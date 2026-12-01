@@ -8,15 +8,14 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { LanguageProvider } from './context/LanguageContext';
 import { ToastProvider } from './context/ToastContext';
-import { VolunteerModalProvider } from './context/VolunteerModalContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingReportButton } from './components/FloatingReportButton';
 import { ToastViewport } from './components/Toast';
-import { VolunteerModal } from './components/VolunteerModal';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ProgrammesPage } from './pages/ProgrammesPage';
+import { VolunteerPage } from './pages/VolunteerPage';
 import { MembersPage } from './pages/MembersPage';
 import { MemberDetailPage } from './pages/MemberDetailPage';
 import { ReintegrationPage } from './pages/ReintegrationPage';
@@ -50,35 +49,33 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <LanguageProvider>
         <ToastProvider>
-          <VolunteerModalProvider>
-            <BrowserRouter>
-              <ScrollToTop />
-              <div className="min-h-screen flex flex-col bg-cream text-ink-900">
-                <Header />
-                <main id="main-content" className="flex-1">
-                  <Routes>
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/about" element={<AboutPage />} />
-                    <Route path="/programmes" element={<ProgrammesPage />} />
-                    <Route path="/members" element={<MembersPage />} />
-                    <Route path="/members/:slug" element={<MemberDetailPage />} />
-                    <Route path="/reintegration" element={<ReintegrationPage />} />
-                    <Route path="/get-involved" element={<GetInvolvedPage />} />
-                    <Route path="/resources" element={<ResourcesPage />} />
-                    <Route path="/safeguarding" element={<SafeguardingPage />} />
-                    <Route path="/privacy" element={<PrivacyPage />} />
-                    <Route path="/report" element={<ReportPage />} />
-                    <Route path="/contact" element={<ContactPage />} />
-                    <Route path="*" element={<NotFoundPage />} />
-                  </Routes>
-                </main>
-                <Footer />
-                <FloatingReportButton />
-                <VolunteerModal />
-                <ToastViewport />
-              </div>
-            </BrowserRouter>
-          </VolunteerModalProvider>
+          <BrowserRouter>
+            <ScrollToTop />
+            <div className="min-h-screen flex flex-col bg-cream text-ink-900">
+              <Header />
+              <main id="main-content" className="flex-1">
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/about" element={<AboutPage />} />
+                  <Route path="/programmes" element={<ProgrammesPage />} />
+                  <Route path="/volunteer" element={<VolunteerPage />} />
+                  <Route path="/members" element={<MembersPage />} />
+                  <Route path="/members/:slug" element={<MemberDetailPage />} />
+                  <Route path="/reintegration" element={<ReintegrationPage />} />
+                  <Route path="/get-involved" element={<GetInvolvedPage />} />
+                  <Route path="/resources" element={<ResourcesPage />} />
+                  <Route path="/safeguarding" element={<SafeguardingPage />} />
+                  <Route path="/privacy" element={<PrivacyPage />} />
+                  <Route path="/report" element={<ReportPage />} />
+                  <Route path="/contact" element={<ContactPage />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+              </main>
+              <Footer />
+              <FloatingReportButton />
+              <ToastViewport />
+            </div>
+          </BrowserRouter>
         </ToastProvider>
       </LanguageProvider>
     </MotionConfig>

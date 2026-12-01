@@ -57,6 +57,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/volunteer" className="hover:text-sun-400 transition-colors">
+                  Volunteer With Us
+                </Link>
+              </li>
+              <li>
                 <Link to="/get-involved" className="hover:text-sun-400 transition-colors">
                   Get Involved &amp; Donate
                 </Link>
