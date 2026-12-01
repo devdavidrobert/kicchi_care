@@ -15,6 +15,7 @@ import {
   Handshake,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useVolunteerModal } from '../context/VolunteerModalContext';
 import { usePageMeta } from '../lib/usePageMeta';
 import { siteConfig } from '../content/siteConfig';
 import { approachSteps } from '../content/reintegration';
@@ -71,6 +72,7 @@ const homeCapabilities = [
 
 export function HomePage() {
   const { t } = useLanguage();
+  const { openVolunteerModal } = useVolunteerModal();
   usePageMeta(
     'Care, Reform and Family Reintegration in Kisii',
     'A coalition of registered Kisii County Children Charitable Institutions supporting care, protection, alternative care, and family reintegration.'
@@ -121,7 +123,7 @@ export function HomePage() {
                 description={siteConfig.coalitionSummary}
               />
               <p className="mt-4 text-base text-ink-700 leading-relaxed max-w-2xl">
-                Founded by Bishop Robert Nyamwange and registered under the Community Group Registration Act ({siteConfig.registrationDetails.registrationNo}), KICCHI-Care brings member institutions, statutory Children’s Services, families, schools, and local partners in Taracha, Kisii Central together so every child can grow, learn, and thrive.
+                Co-founded by Kisii County Charitable Children’s Institutions (CCIs) Managers and registered under the Community Group Registration Act ({siteConfig.registrationDetails.registrationNo}), KICCHI-Care brings member institutions, statutory Children’s Services, families, schools, and local partners across Kisii County together so every child can grow, learn, and thrive.
               </p>
               <div className="mt-7 flex flex-wrap gap-4">
                 <Button to="/about" variant="primary">
@@ -220,7 +222,7 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {memberInstitutions.map((inst) => (
               <InstitutionCard key={inst.slug} institution={inst} />
             ))}
@@ -267,7 +269,7 @@ export function HomePage() {
               title="Volunteer"
               description="Offer vetted professional, mentoring, educational, or administrative support."
               footer={
-                <Button to="/get-involved#volunteer" variant="primary" className="w-full">
+                <Button type="button" onClick={openVolunteerModal} variant="primary" className="w-full">
                   Apply to volunteer
                 </Button>
               }

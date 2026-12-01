@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { siteConfig } from '../content/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
+import { useVolunteerModal } from '../context/VolunteerModalContext';
 import { Button } from './Button';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { MobileMenu } from './MobileMenu';
@@ -11,11 +12,13 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
   const { t } = useLanguage();
+  const { isOpen: volunteerModalOpen, openVolunteerModal } = useVolunteerModal();
 
-  const navItems = [
+  const navItems: Array<{ to?: string; label: string; isVolunteerTrigger?: boolean }> = [
     { to: '/', label: t.nav.home },
     { to: '/about', label: t.nav.about },
     { to: '/programmes', label: t.nav.programmes },
+    { label: t.nav.volunteer, isVolunteerTrigger: true },
     { to: '/members', label: t.nav.members },
     { to: '/reintegration', label: t.nav.reintegration },
     { to: '/get-involved', label: t.nav.getInvolved },
@@ -33,7 +36,7 @@ export function Header() {
 
       {/* Sticky Main Header */}
       <header className="sticky top-0 z-40 bg-cream border-b border-brand-900/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-[72px] flex items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-[72px] flex items-center justify-between gap-4">
           {/* Logo + Wordmark */}
           <Link
             to="/"
@@ -69,14 +72,30 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-6" aria-label="Primary navigation">
+          <nav className="hidden xl:flex items-center gap-5" aria-label="Primary navigation">
             {navItems.map((item) => {
-              const isActive =
-                item.to === '/' ? pathname === '/' : pathname.startsWith(item.to);
+              if (item.isVolunteerTrigger) {
+                return (
+                  <button
+                    key="volunteer-trigger"
+                    type="button"
+                    onClick={openVolunteerModal}
+                    className={`text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
+                      volunteerModalOpen
+                        ? 'text-brand-700 border-brand-600'
+                        : 'text-ink-700 border-transparent hover:text-brand-700 hover:border-brand-500/40'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              }
+              const to = item.to!;
+              const isActive = to === '/' ? pathname === '/' : pathname.startsWith(to);
               return (
                 <Link
-                  key={item.to}
-                  to={item.to}
+                  key={to}
+                  to={to}
                   className={`text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
                     isActive
                       ? 'text-brand-700 border-brand-600'

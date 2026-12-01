@@ -19,7 +19,7 @@ export function TeamCard({ member }: { member: LeadershipMember }) {
         )}
         <div className="min-w-0">
           <p className="text-xs font-semibold text-brand-700">{member.role}</p>
-          <h3 className="text-lg font-semibold text-ink-900 truncate">{member.name}</h3>
+          <h3 className="text-lg font-semibold text-ink-900 leading-snug">{member.name}</h3>
         </div>
       </div>
       <p className="text-xs text-ink-500 mb-2">{member.affiliation}</p>

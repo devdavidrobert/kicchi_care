@@ -19,11 +19,13 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { siteConfig } from '../content/siteConfig';
 import {
   benterBiography,
+  coalitionFoundingStatement,
   constitutionalObjectives,
   founderBiography,
   governanceOverview,
   leadershipTeam,
   marySamuelBiography,
+  richardAndHylineBiography,
 } from '../content/leadership';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SectionHeading } from '../components/SectionHeading';
@@ -67,9 +69,21 @@ export function AboutPage() {
 
       <WaveDivider from="cream" to="white" />
 
-      {/* Founder & Coalition Leader Biography */}
+      {/* Co-Founders & Coalition Leadership Biographies */}
       <section className="bg-white py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="mb-12 rounded-2xl bg-brand-50/70 border border-brand-900/10 p-6 md:p-8">
+            <p className="text-xs font-semibold text-brand-700 mb-1.5">
+              {coalitionFoundingStatement.eyebrow}
+            </p>
+            <h2 className="text-2xl md:text-3xl font-semibold text-ink-900 leading-snug">
+              {coalitionFoundingStatement.title}
+            </h2>
+            <p className="mt-3 text-base text-ink-700 leading-relaxed max-w-4xl">
+              {coalitionFoundingStatement.description}
+            </p>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-4 space-y-6">
               <Card className="bg-cream p-6">
@@ -82,7 +96,9 @@ export function AboutPage() {
                     />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-brand-700 mb-1">Founder &amp; Chairperson</p>
+                    <p className="text-xs font-semibold text-brand-700 mb-1">
+                      {founderBiography.role}
+                    </p>
                     <h2 className="text-2xl font-semibold text-ink-900 leading-snug">
                       {founderBiography.name}
                     </h2>
@@ -170,7 +186,7 @@ export function AboutPage() {
             <div className="lg:col-span-8 space-y-8">
               <div>
                 <SectionHeading
-                  eyebrow="Founder’s biography · 25+ years of service"
+                  eyebrow="Co-Founder biography · 25+ years of service"
                   title="Leadership rooted in ministry, sociology, and child welfare"
                 />
                 <p className="mt-5 text-base md:text-lg text-ink-700 leading-relaxed">
@@ -233,7 +249,7 @@ export function AboutPage() {
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-brand-700 mb-1">
-                      Institution Administrator &amp; Social Worker
+                      {benterBiography.role}
                     </p>
                     <h2 className="text-2xl font-semibold text-ink-900 leading-snug">
                       {benterBiography.name}
@@ -431,6 +447,82 @@ export function AboutPage() {
               </div>
             </div>
           </div>
+
+          {/* Faithful Children Home Co-Founders Biography */}
+          <div className="mt-16 pt-14 border-t border-brand-900/10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-4 space-y-6">
+              <Card className="bg-cream p-6">
+                <div className="flex flex-col sm:flex-row lg:flex-col items-start gap-5">
+                  <div
+                    className="w-28 aspect-[3/4] rounded-2xl border border-brand-900/15 bg-brand-50 text-brand-700 flex flex-col items-center justify-center shrink-0 shadow-sm"
+                    aria-label="Pastor Richard Mogendi and Hyline Mogendi monogram"
+                  >
+                    <span className="text-xl font-semibold tracking-tight">RM / HM</span>
+                    <span className="mt-1 text-[11px] font-medium text-brand-700/80">Since 2000</span>
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-brand-700 mb-1">
+                      {richardAndHylineBiography.role}
+                    </p>
+                    <h2 className="text-2xl font-semibold text-ink-900 leading-snug">
+                      {richardAndHylineBiography.name}
+                    </h2>
+                    <p className="mt-1.5 text-sm text-ink-700 leading-relaxed">
+                      {richardAndHylineBiography.institution}
+                    </p>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            <div className="lg:col-span-8 space-y-8">
+              <div>
+                <SectionHeading
+                  eyebrow="Co-Founders · Faithful Children Home (Since 2000)"
+                  title={richardAndHylineBiography.title}
+                />
+                <p className="mt-5 text-base md:text-lg text-ink-700 leading-relaxed">
+                  {richardAndHylineBiography.summary}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="p-6">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <div className="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                      <Briefcase className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-ink-900">Coalition &amp; Home Leadership</h3>
+                  </div>
+                  <ul className="space-y-3 text-sm text-ink-700 leading-relaxed">
+                    {richardAndHylineBiography.roles.map((role) => (
+                      <li key={role} className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand-600 mt-2 shrink-0" aria-hidden="true" />
+                        <span>{role}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+
+                <Card className="p-6">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <div className="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                      <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-ink-900">Disciplines &amp; Expertise</h3>
+                  </div>
+                  <ul className="space-y-3 text-sm text-ink-700 leading-relaxed">
+                    {richardAndHylineBiography.disciplines.map((discipline) => (
+                      <li key={discipline} className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-sun-500 mt-2 shrink-0" aria-hidden="true" />
+                        <span>{discipline}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -529,7 +621,7 @@ export function AboutPage() {
             </Card>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {leadershipTeam.map((member) => (
               <TeamCard key={member.id} member={member} />
             ))}

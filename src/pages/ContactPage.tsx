@@ -43,9 +43,9 @@ export function ContactPage() {
           <div className="lg:col-span-5 space-y-6">
             <Card className="bg-cream p-6 space-y-4">
               <div>
-                <h2 className="text-xl font-semibold text-ink-900">Office &amp; Founder contact</h2>
+                <h2 className="text-xl font-semibold text-ink-900">Office &amp; Chairperson contact</h2>
                 <p className="mt-1 text-xs text-ink-500 leading-relaxed">
-                  Interested in learning more about Bishop Robert Nyamwange’s work or connecting with KICCHI-Care Reform and Reintegration CBO? Reach us directly below.
+                  Connect with KICCHI-Care Reform and Reintegration CBO or reach Co-Founder &amp; Chairperson Bishop Robert Nyamwange directly below.
                 </p>
               </div>
               <ul className="space-y-3.5 text-sm text-ink-700">

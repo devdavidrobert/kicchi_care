@@ -43,7 +43,7 @@ export const siteConfig = {
   vision:
     'A safe, caring and inclusive community where every child has an opportunity to grow, learn and thrive.',
   coalitionSummary:
-    'KICCHI-Care is a coalition of registered Kisii County Children Charitable Institutions (CCIs) that provide care and protection to orphaned and vulnerable children, and facilitate alternative care and the reintegration of children back into family settings.',
+    'KICCHI-Care is a coalition co-founded by Kisii County Children Charitable Institutions (CCIs) Managers that provide care and protection to orphaned and vulnerable children, and facilitate alternative care and the reintegration of children back into family settings.',
   coreValues: [
     {
       title: 'Child Safety',
@@ -87,6 +87,7 @@ export const translations: Record<
       home: string;
       about: string;
       programmes: string;
+      volunteer: string;
       members: string;
       reintegration: string;
       getInvolved: string;
@@ -126,6 +127,7 @@ export const translations: Record<
       home: 'Home',
       about: 'About',
       programmes: 'What We Do',
+      volunteer: 'Volunteer',
       members: 'Our Members',
       reintegration: 'Reintegration',
       getInvolved: 'Get Involved',
@@ -166,6 +168,7 @@ export const translations: Record<
       home: 'Mwanzo',
       about: 'Kuhusu Sisi',
       programmes: 'Tunachofanya',
+      volunteer: 'Jitolee',
       members: 'Wanachama',
       reintegration: 'Urejeshaji Jamii',
       getInvolved: 'Shiriki Nasi',
