@@ -113,7 +113,7 @@ export const memberInstitutions: Institution[] = [
     referralInstructions:
       'Referrals and safeguarding inquiries are coordinated through Faithful Children Home leadership, the Sub-County Children’s Office, or the coalition office. Visits require prior safeguarding approval.',
     contactPhone: '+254 728 032 433',
-    contactEmail: 'pstrobertnyamwange@yahoo.com',
+    contactEmail: 'info@kicchi.org',
   },
 ];
 

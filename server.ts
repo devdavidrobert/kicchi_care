@@ -50,7 +50,7 @@ async function startServer() {
   const standardLimiter = createRateLimiter('forms', 12, 10 * 60 * 1000);
   const safeguardingLimiter = createRateLimiter('report', 6, 15 * 60 * 1000);
 
-  const contactTo = process.env.CONTACT_TO_EMAIL || 'info@example.org';
+  const contactTo = process.env.CONTACT_TO_EMAIL || 'info@kicchi.org';
   const safeguardingTo = process.env.SAFEGUARDING_TO_EMAIL || contactTo;
 
   app.post('/api/contact', standardLimiter, async (req: Request, res: Response) => {

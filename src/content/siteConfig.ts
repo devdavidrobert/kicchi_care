@@ -7,9 +7,9 @@ export const siteConfig = {
   location: 'Kisii Central, Kisii County, Kenya',
   address: 'Kisii Town, Kisii Central Sub-County, Kisii County',
   phone: '+254 728 032 433',
-  email: 'pstrobertnyamwange@yahoo.com',
-  secondaryEmail: 'keumbuchildrenshome@gmail.com',
-  safeguardingEmail: 'pstrobertnyamwange@yahoo.com',
+  email: 'info@kicchi.org',
+  secondaryEmail: 'kicchicare@gmail.com',
+  safeguardingEmail: 'info@kicchi.org',
   officeHours: 'Monday – Friday, 8:00 AM – 5:00 PM EAT',
   registrationNumber: 'DSD/45/267/02/261519 (CBO · Reg. 15/10/2026)',
   registrationDetails: {

@@ -19,7 +19,11 @@ export interface EmailDispatchResult {
  * or sensitive safeguarding payloads to console/public logs.
  */
 export async function dispatchEmail(options: EmailDispatchOptions): Promise<EmailDispatchResult> {
-  const from = process.env.MAIL_FROM || 'KICCHI-Care Website <noreply@example.org>';
+  const from =
+    process.env.MAIL_FROM ||
+    (process.env.SMTP_USER?.trim()
+      ? `KICCHI-Care Website <${process.env.SMTP_USER.trim()}>`
+      : 'KICCHI-Care Website <noreply@kicchi.org>');
   const resendKey = process.env.RESEND_API_KEY?.trim();
 
   if (resendKey) {
