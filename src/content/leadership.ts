@@ -91,17 +91,27 @@ export const marySamuelBiography = {
 };
 
 export const richardAndHylineBiography = {
-  name: 'Pastor Richard Mogendi & Hyline Mogendi',
-  role: 'Co-Founders · Faithful Children Home (Since 2000)',
-  title: 'Co-Founders · Leaders of Faithful Children Home, Kisii County · Theologian, Administrator & Social Scientist',
-  institution: 'Faithful Children Home · Kisii County (Since 2000)',
+  name: 'Pastor Richard Mogendi',
+  role: 'Co-Founder · Founder, Faithful Children’s Home',
+  title: 'Pastor since 2002 · Founder of Faithful Children’s Home (Est. 2005)',
+  institution: 'Faithful Children’s Home · Kisii County (Est. 2005)',
+  photo: '/assets/aistudio/PHOTO-2026-12-02-06-48-49_b56cb26b.jpg',
   summary:
-    'Pastor Richard Mogendi and his wife Hyline have faithfully led Faithful Children Home in Kisii County since 2000, providing sanctuary, daily care, and family-centred guidance for vulnerable children. As Co-Founders of KICCHI-Care alongside fellow Kisii County Charitable Children’s Institutions Managers, they unite theological grounding, institutional administration, and social science expertise to advance child protection and safe family reintegration.',
+    'Richard Mogendi is the founder of Faithful Children’s Home, where he has dedicated over two decades to nurturing and supporting children since establishing the home in 2005 alongside his wife Hyline Mogendi (theologian, administrator, and social scientist). As a Co-Founder of KICCHI-Care alongside fellow Kisii County Charitable Children’s Institutions Managers, he brings compassion, practical problem-solving, and family-centred care to the coalition.',
+  details:
+    'Alongside his work in child care, he has served as a pastor since 2002, bringing a strong foundation of compassion, guidance, and community leadership to everything he does. Before stepping into full-time ministry and child welfare, he earned a trade certificate in motor vehicle mechanics—a practical background that reflects his hands-on, problem-solving approach to care and leadership. Above all, he is a proud father of four, a role that deeply shapes his commitment to creating a safe, loving, and supportive environment for every child.',
   roles: [
-    'Co-Founders – KICCHI-Care (Kisii County CCI Managers Coalition)',
-    'Leaders – Faithful Children Home, Kisii County (Since 2000)',
+    'Co-Founder – KICCHI-Care (Kisii County CCI Managers Coalition)',
+    'Founder – Faithful Children’s Home, Kisii County (Established 2005; co-led with Hyline Mogendi)',
+    'Pastor – Community Ministry & Spiritual Leadership (since 2002)',
+    'Proud Father of Four · Child Welfare Advocate',
   ],
-  disciplines: ['Theologian', 'Institution Administrator', 'Social Scientist'],
+  disciplines: [
+    'Trade Certificate in Motor Vehicle Mechanics',
+    'Pastoral Ministry & Community Guidance (since 2002)',
+    'Over 20 Years in Child Care & Residential Welfare (since 2005)',
+    'Co-leadership with Hyline Mogendi (Theologian, Administrator & Social Scientist)',
+  ],
 };
 
 export const governanceOverview = {
@@ -139,10 +149,11 @@ export const leadershipTeam: LeadershipMember[] = [
   },
   {
     id: 'faithful-children-home-leaders',
-    role: 'Co-Founders · Faithful Children Home',
-    name: 'Pastor Richard Mogendi & Hyline Mogendi',
-    affiliation: 'Faithful Children Home · Kisii County (Since 2000)',
-    bio: 'Co-Founders leading Faithful Children Home in Kisii County since 2000, bringing together theology, institutional administration, and social science practice for vulnerable children.',
+    role: 'Co-Founder · Faithful Children’s Home',
+    name: 'Pastor Richard Mogendi',
+    affiliation: 'Faithful Children’s Home · Kisii County (Est. 2005)',
+    photo: '/assets/aistudio/PHOTO-2026-12-02-06-48-49_b56cb26b.jpg',
+    bio: 'Founder of Faithful Children’s Home (est. 2005) and pastor since 2002, bringing a motor vehicle mechanics background, hands-on leadership, and over two decades caring for children alongside his wife Hyline.',
   },
 ];
 

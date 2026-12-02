@@ -93,7 +93,7 @@ export const memberInstitutions: Institution[] = [
   },
   {
     slug: 'faithful-children-home',
-    name: 'Faithful Children Home',
+    name: 'Faithful Children’s Home',
     subCounty: 'Kisii County',
     ward: 'Kisii County',
     registrationStatus: 'Registered',
@@ -107,9 +107,9 @@ export const memberInstitutions: Institution[] = [
       'Reintegration Follow-up',
     ],
     summary:
-      'Serving vulnerable children in Kisii County since 2000 under the leadership of Pastor Richard Mogendi and his wife Hyline—combining theology, administration, and social science.',
+      'Founded in 2005 by Pastor Richard Mogendi and led alongside his wife Hyline, dedicating over two decades to nurturing and supporting children in Kisii County.',
     about:
-      'Operating in Kisii County since 2000 and led by Pastor Richard Mogendi and his wife Hyline (theologian, administrator, and social scientist), Faithful Children Home is one of the co-founding institutions of KICCHI-Care established by Kisii County Charitable Children’s Institutions Managers to strengthen family-based care and child safeguarding.',
+      'Established in 2005 by Pastor Richard Mogendi (serving in pastoral ministry since 2002) and co-led with his wife Hyline Mogendi (theologian, administrator, and social scientist), Faithful Children’s Home is one of the co-founding institutions of KICCHI-Care established by Kisii County Charitable Children’s Institutions Managers to provide safe, loving residential care and family reintegration support.',
     referralInstructions:
       'Referrals and safeguarding inquiries are coordinated through Faithful Children Home leadership, the Sub-County Children’s Office, or the coalition office. Visits require prior safeguarding approval.',
     contactPhone: '+254 728 032 433',

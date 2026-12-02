@@ -448,17 +448,17 @@ export function AboutPage() {
             </div>
           </div>
 
-          {/* Faithful Children Home Co-Founders Biography */}
+          {/* Faithful Children's Home Co-Founder Biography */}
           <div className="mt-16 pt-14 border-t border-brand-900/10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-4 space-y-6">
               <Card className="bg-cream p-6">
                 <div className="flex flex-col sm:flex-row lg:flex-col items-start gap-5">
-                  <div
-                    className="w-28 aspect-[3/4] rounded-2xl border border-brand-900/15 bg-brand-50 text-brand-700 flex flex-col items-center justify-center shrink-0 shadow-sm"
-                    aria-label="Pastor Richard Mogendi and Hyline Mogendi monogram"
-                  >
-                    <span className="text-xl font-semibold tracking-tight">RM / HM</span>
-                    <span className="mt-1 text-[11px] font-medium text-brand-700/80">Since 2000</span>
+                  <div className="w-28 aspect-[3/4] rounded-2xl overflow-hidden border border-brand-900/15 bg-white shrink-0 shadow-sm">
+                    <img
+                      src={richardAndHylineBiography.photo}
+                      alt={`${richardAndHylineBiography.name} portrait`}
+                      className="w-full h-full object-cover object-top"
+                    />
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-brand-700 mb-1">
@@ -478,11 +478,14 @@ export function AboutPage() {
             <div className="lg:col-span-8 space-y-8">
               <div>
                 <SectionHeading
-                  eyebrow="Co-Founders · Faithful Children Home (Since 2000)"
+                  eyebrow="Co-Founder · Faithful Children’s Home (Est. 2005)"
                   title={richardAndHylineBiography.title}
                 />
                 <p className="mt-5 text-base md:text-lg text-ink-700 leading-relaxed">
                   {richardAndHylineBiography.summary}
+                </p>
+                <p className="mt-4 text-base text-ink-700 leading-relaxed">
+                  {richardAndHylineBiography.details}
                 </p>
               </div>
 
@@ -509,7 +512,7 @@ export function AboutPage() {
                     <div className="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
                       <GraduationCap className="w-4 h-4" aria-hidden="true" />
                     </div>
-                    <h3 className="text-lg font-semibold text-ink-900">Disciplines &amp; Expertise</h3>
+                    <h3 className="text-lg font-semibold text-ink-900">Background &amp; Qualifications</h3>
                   </div>
                   <ul className="space-y-3 text-sm text-ink-700 leading-relaxed">
                     {richardAndHylineBiography.disciplines.map((discipline) => (
