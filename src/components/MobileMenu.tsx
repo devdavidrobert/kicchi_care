@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { Button } from './Button';
-import { LanguageSwitcher } from './LanguageSwitcher';
 import { useLanguage } from '../context/LanguageContext';
 
 interface MobileMenuProps {
@@ -55,7 +54,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           KICCHI-Care
         </span>
         <div className="flex items-center gap-3">
-          <LanguageSwitcher />
           <button
             type="button"
             onClick={onClose}

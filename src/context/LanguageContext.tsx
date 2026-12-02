@@ -1,23 +1,17 @@
-import React, { createContext, useContext, useState } from 'react';
-import { Language, translations } from '../content/siteConfig';
+import React, { createContext, useContext } from 'react';
+import { translations } from '../content/siteConfig';
 
 interface LanguageContextValue {
-  language: Language;
-  setLanguage: (lang: Language) => void;
   t: (typeof translations)['en'];
 }
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>('en');
-
   return (
     <LanguageContext.Provider
       value={{
-        language,
-        setLanguage,
-        t: translations[language],
+        t: translations.en,
       }}
     >
       {children}

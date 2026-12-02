@@ -5,7 +5,6 @@ import { siteConfig } from '../content/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { Button } from './Button';
 import { BrandLogo } from './BrandLogo';
-import { LanguageSwitcher } from './LanguageSwitcher';
 import { MobileMenu } from './MobileMenu';
 
 interface DropdownItem {
@@ -257,7 +256,6 @@ export function Header() {
 
           {/* Zone 3: Language Switcher + Primary Action & Mobile Menu Button */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <LanguageSwitcher className="hidden sm:inline-flex" />
             <Button
               to="/get-involved#donate"
               variant="donate"
