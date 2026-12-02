@@ -14,15 +14,15 @@ export function InstitutionCard({ institution }: { institution: Institution }) {
       </Link>
 
       <div className="p-6 flex flex-col flex-1">
-        <div className="flex items-center gap-2 text-xs text-ink-500 mb-2">
-          <span className="font-semibold uppercase tracking-[0.12em] text-brand-700">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-ink-600 mb-2">
+          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-700">
             {institution.registrationStatus}
           </span>
           <span aria-hidden="true">·</span>
-          <span className="truncate">{institution.subCounty}</span>
+          <span>{institution.subCounty}</span>
         </div>
 
-        <h3 className="text-xl font-semibold text-ink-900 leading-snug">
+        <h3 className="text-xl font-medium text-ink-900 leading-snug">
           <Link
             to={`/members/${institution.slug}`}
             className="hover:text-brand-700 transition-colors"
@@ -31,7 +31,7 @@ export function InstitutionCard({ institution }: { institution: Institution }) {
           </Link>
         </h3>
 
-        <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-ink-500">
+        <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm text-ink-600">
           <MapPin className="w-3.5 h-3.5 text-brand-600 shrink-0" aria-hidden="true" />
           <span>
             {institution.ward}, {institution.subCounty}
@@ -42,13 +42,13 @@ export function InstitutionCard({ institution }: { institution: Institution }) {
           {institution.summary}
         </p>
 
-        <p className="mt-4 pt-3 border-t border-brand-900/10 text-xs text-ink-500">
+        <p className="mt-4 pt-3 border-t border-brand-900/10 text-sm text-ink-600">
           <span className="font-semibold text-ink-900">Focus: </span>
           {institution.services.slice(0, 3).join(' · ')}
         </p>
 
         <div className="mt-4 pt-3 border-t border-brand-900/10 flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 text-xs text-ink-500 truncate">
+          <span className="inline-flex items-center gap-1.5 text-sm text-ink-600 truncate">
             <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="truncate">{institution.contactPhone}</span>
           </span>

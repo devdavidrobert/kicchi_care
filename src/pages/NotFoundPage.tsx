@@ -11,7 +11,7 @@ export function NotFoundPage() {
       <PageBackdrop src={siteImages.heroBackdrop} />
       <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 text-center">
         <p className="text-sm font-semibold text-brand-700 mb-2">404 · Page not found</p>
-        <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
+        <h1 className="text-4xl md:text-5xl font-medium text-ink-900 leading-tight">
           We could not find that page
         </h1>
         <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">

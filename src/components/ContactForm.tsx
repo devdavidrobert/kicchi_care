@@ -14,6 +14,7 @@ export function ContactForm() {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -22,10 +23,17 @@ export function ContactForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setFieldErrors({});
     setFallbackMailto(null);
 
     const parsed = contactSchema.safeParse({ name, email, phone, subject, message, honeypot });
     if (!parsed.success) {
+      const flattened = parsed.error.flatten().fieldErrors;
+      const mapped: Record<string, string> = {};
+      for (const [key, errs] of Object.entries(flattened)) {
+        if (errs && errs[0]) mapped[key] = errs[0];
+      }
+      setFieldErrors(mapped);
       setError(parsed.error.issues[0]?.message || 'Please check the highlighted fields.');
       return;
     }
@@ -60,11 +68,11 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="bg-brand-50 border border-brand-500/30 rounded-2xl p-6 text-brand-900">
+      <div className="bg-sand-100 border border-brand-900/15 rounded-2xl p-6 text-brand-900">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <CheckCircle2 className="w-6 h-6 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h3 className="text-xl font-semibold">Thank you for reaching out</h3>
+            <h3 className="text-xl font-medium">Thank you for reaching out</h3>
             <p className="mt-1 text-sm text-ink-700 leading-relaxed">
               Your inquiry has been received by the KICCHI-Care office in Kisii Central. We aim to respond within two working days.
             </p>
@@ -98,7 +106,7 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="contact-name" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="contact-name" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Your name
           </label>
           <input
@@ -106,12 +114,22 @@ export function ContactForm() {
             type="text"
             required
             value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            onChange={(e) => {
+              setName(e.target.value);
+              if (fieldErrors.name) setFieldErrors((cur) => ({ ...cur, name: '' }));
+            }}
+            aria-invalid={Boolean(fieldErrors.name)}
+            aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
+          {fieldErrors.name && (
+            <p id="contact-name-error" className="mt-1 text-sm text-danger">
+              {fieldErrors.name}
+            </p>
+          )}
         </div>
         <div>
-          <label htmlFor="contact-email" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="contact-email" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Email address
           </label>
           <input
@@ -119,15 +137,25 @@ export function ContactForm() {
             type="email"
             required
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (fieldErrors.email) setFieldErrors((cur) => ({ ...cur, email: '' }));
+            }}
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
+          {fieldErrors.email && (
+            <p id="contact-email-error" className="mt-1 text-sm text-danger">
+              {fieldErrors.email}
+            </p>
+          )}
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="contact-phone" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="contact-phone" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Phone number (optional)
           </label>
           <input
@@ -135,11 +163,11 @@ export function ContactForm() {
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
         </div>
         <div>
-          <label htmlFor="contact-subject" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="contact-subject" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Subject
           </label>
           <input
@@ -147,14 +175,24 @@ export function ContactForm() {
             type="text"
             required
             value={subject}
-            onChange={(e) => setSubject(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            onChange={(e) => {
+              setSubject(e.target.value);
+              if (fieldErrors.subject) setFieldErrors((cur) => ({ ...cur, subject: '' }));
+            }}
+            aria-invalid={Boolean(fieldErrors.subject)}
+            aria-describedby={fieldErrors.subject ? 'contact-subject-error' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
+          {fieldErrors.subject && (
+            <p id="contact-subject-error" className="mt-1 text-sm text-danger">
+              {fieldErrors.subject}
+            </p>
+          )}
         </div>
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-xs font-semibold text-ink-700 mb-1.5">
+        <label htmlFor="contact-message" className="block text-sm font-semibold text-ink-700 mb-1.5">
           Message
         </label>
         <textarea
@@ -162,9 +200,19 @@ export function ContactForm() {
           rows={5}
           required
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900"
+          onChange={(e) => {
+            setMessage(e.target.value);
+            if (fieldErrors.message) setFieldErrors((cur) => ({ ...cur, message: '' }));
+          }}
+          aria-invalid={Boolean(fieldErrors.message)}
+          aria-describedby={fieldErrors.message ? 'contact-message-error' : undefined}
+          className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900"
         />
+        {fieldErrors.message && (
+          <p id="contact-message-error" className="mt-1 text-sm text-danger">
+            {fieldErrors.message}
+          </p>
+        )}
       </div>
 
       {error && (
@@ -173,9 +221,9 @@ export function ContactForm() {
           {fallbackMailto && (
             <a
               href={fallbackMailto}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 hover:underline underline-offset-4"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline underline-offset-4"
             >
-              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+              <Mail className="w-4 h-4" aria-hidden="true" />
               <span>Send this message via your email app ({siteConfig.email})</span>
             </a>
           )}

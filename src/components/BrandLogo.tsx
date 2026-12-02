@@ -52,7 +52,7 @@ export function BrandLogo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            'font-[var(--font-display)] text-lg md:text-xl font-semibold tracking-tight transition-colors',
+            'font-[var(--font-display)] text-lg md:text-xl font-medium tracking-tight transition-colors',
             isDarkSurface ? 'text-white' : 'text-ink-900 group-hover:text-brand-700'
           )}
         >
@@ -61,8 +61,8 @@ export function BrandLogo({
         {showSubtitle && (
           <span
             className={cn(
-              'mt-1 text-[10px] font-semibold uppercase tracking-[0.14em]',
-              isDarkSurface ? 'text-sun-400' : 'text-brand-700'
+              'mt-1 text-[11px] font-semibold uppercase tracking-[0.14em]',
+              isDarkSurface ? 'text-sand-200' : 'text-brand-700'
             )}
           >
             Kisii County Coalition

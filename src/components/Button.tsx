@@ -37,7 +37,7 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink | ButtonAsAnchor;
 const variantClasses: Record<ButtonVariant, string> = {
   primary: 'bg-brand-600 text-white hover:bg-brand-700 shadow-sm',
   secondary: 'border border-brand-700 text-brand-900 bg-transparent hover:bg-brand-50',
-  donate: 'bg-sun-500 text-ink-900 font-semibold hover:bg-sun-400 shadow-sm',
+  donate: 'bg-gold text-ink-900 font-semibold hover:bg-sun-400 shadow-sm',
   ghost: 'text-ink-700 hover:text-brand-700 hover:bg-brand-50',
 };
 
@@ -50,7 +50,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', className, children } = props;
   const classes = cn(
-    'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap shrink-0 transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer',
+    'inline-flex items-center justify-center gap-2 rounded-full font-medium sm:whitespace-nowrap text-center leading-snug transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer',
     variantClasses[variant],
     sizeClasses[size],
     className

@@ -16,6 +16,7 @@ export function VolunteerForm() {
   const [motivation, setMotivation] = useState('');
   const [safeguardingAcknowledged, setSafeguardingAcknowledged] = useState(false);
   const [honeypot, setHoneypot] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -24,6 +25,7 @@ export function VolunteerForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setFieldErrors({});
     setFallbackMailto(null);
 
     const parsed = volunteerSchema.safeParse({
@@ -38,6 +40,12 @@ export function VolunteerForm() {
     });
 
     if (!parsed.success) {
+      const flattened = parsed.error.flatten().fieldErrors;
+      const mapped: Record<string, string> = {};
+      for (const [key, errs] of Object.entries(flattened)) {
+        if (errs && errs[0]) mapped[key] = errs[0];
+      }
+      setFieldErrors(mapped);
       setError(parsed.error.issues[0]?.message || 'Please check the form fields.');
       return;
     }
@@ -83,11 +91,11 @@ export function VolunteerForm() {
 
   if (submitted) {
     return (
-      <div className="bg-brand-50 border border-brand-500/30 rounded-2xl p-6 text-brand-900">
+      <div className="bg-sand-100 border border-brand-900/15 rounded-2xl p-6 text-brand-900">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <CheckCircle2 className="w-6 h-6 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h4 className="text-xl font-semibold">Volunteer application submitted</h4>
+            <h4 className="text-xl font-medium">Volunteer application submitted</h4>
             <p className="mt-1 text-sm text-ink-700 leading-relaxed">
               Thank you for offering your time. Our coordinator will contact you regarding reference checks, safeguarding orientation, and upcoming training dates.
             </p>
@@ -119,7 +127,7 @@ export function VolunteerForm() {
         aria-hidden="true"
       />
 
-      <div className="rounded-xl bg-brand-50 border border-brand-900/10 p-4 flex items-start gap-3 text-sm text-ink-700">
+      <div className="rounded-xl bg-sand-100 border border-brand-900/12 p-4 flex items-start gap-3 text-sm text-ink-700">
         <ShieldCheck className="w-5 h-5 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
         <p>
           <span className="font-semibold text-ink-900">Safeguarding requirement: </span>
@@ -129,7 +137,7 @@ export function VolunteerForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
-          <label htmlFor="vol-name" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="vol-name" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Full name
           </label>
           <input
@@ -137,12 +145,22 @@ export function VolunteerForm() {
             type="text"
             required
             value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            onChange={(e) => {
+              setName(e.target.value);
+              if (fieldErrors.name) setFieldErrors((cur) => ({ ...cur, name: '' }));
+            }}
+            aria-invalid={Boolean(fieldErrors.name)}
+            aria-describedby={fieldErrors.name ? 'vol-name-error' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
+          {fieldErrors.name && (
+            <p id="vol-name-error" className="mt-1 text-sm text-danger">
+              {fieldErrors.name}
+            </p>
+          )}
         </div>
         <div>
-          <label htmlFor="vol-phone" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="vol-phone" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Phone number
           </label>
           <input
@@ -150,12 +168,22 @@ export function VolunteerForm() {
             type="tel"
             required
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            onChange={(e) => {
+              setPhone(e.target.value);
+              if (fieldErrors.phone) setFieldErrors((cur) => ({ ...cur, phone: '' }));
+            }}
+            aria-invalid={Boolean(fieldErrors.phone)}
+            aria-describedby={fieldErrors.phone ? 'vol-phone-error' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
+          {fieldErrors.phone && (
+            <p id="vol-phone-error" className="mt-1 text-sm text-danger">
+              {fieldErrors.phone}
+            </p>
+          )}
         </div>
         <div>
-          <label htmlFor="vol-email" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="vol-email" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Email address
           </label>
           <input
@@ -163,15 +191,25 @@ export function VolunteerForm() {
             type="email"
             required
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (fieldErrors.email) setFieldErrors((cur) => ({ ...cur, email: '' }));
+            }}
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? 'vol-email-error' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
+          {fieldErrors.email && (
+            <p id="vol-email-error" className="mt-1 text-sm text-danger">
+              {fieldErrors.email}
+            </p>
+          )}
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="vol-skills" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="vol-skills" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Skills &amp; experience
           </label>
           <input
@@ -180,12 +218,22 @@ export function VolunteerForm() {
             required
             placeholder="e.g. Teaching, counselling, administration, ICT"
             value={skills}
-            onChange={(e) => setSkills(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            onChange={(e) => {
+              setSkills(e.target.value);
+              if (fieldErrors.skills) setFieldErrors((cur) => ({ ...cur, skills: '' }));
+            }}
+            aria-invalid={Boolean(fieldErrors.skills)}
+            aria-describedby={fieldErrors.skills ? 'vol-skills-error' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
+          {fieldErrors.skills && (
+            <p id="vol-skills-error" className="mt-1 text-sm text-danger">
+              {fieldErrors.skills}
+            </p>
+          )}
         </div>
         <div>
-          <label htmlFor="vol-availability" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="vol-availability" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Availability
           </label>
           <input
@@ -194,14 +242,24 @@ export function VolunteerForm() {
             required
             placeholder="e.g. Saturdays, weekday mornings"
             value={availability}
-            onChange={(e) => setAvailability(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            onChange={(e) => {
+              setAvailability(e.target.value);
+              if (fieldErrors.availability) setFieldErrors((cur) => ({ ...cur, availability: '' }));
+            }}
+            aria-invalid={Boolean(fieldErrors.availability)}
+            aria-describedby={fieldErrors.availability ? 'vol-availability-error' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
+          {fieldErrors.availability && (
+            <p id="vol-availability-error" className="mt-1 text-sm text-danger">
+              {fieldErrors.availability}
+            </p>
+          )}
         </div>
       </div>
 
       <div>
-        <label htmlFor="vol-motivation" className="block text-xs font-semibold text-ink-700 mb-1.5">
+        <label htmlFor="vol-motivation" className="block text-sm font-semibold text-ink-700 mb-1.5">
           Why would you like to volunteer with KICCHI-Care?
         </label>
         <textarea
@@ -209,22 +267,47 @@ export function VolunteerForm() {
           rows={4}
           required
           value={motivation}
-          onChange={(e) => setMotivation(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900"
+          onChange={(e) => {
+            setMotivation(e.target.value);
+            if (fieldErrors.motivation) setFieldErrors((cur) => ({ ...cur, motivation: '' }));
+          }}
+          aria-invalid={Boolean(fieldErrors.motivation)}
+          aria-describedby={fieldErrors.motivation ? 'vol-motivation-error' : undefined}
+          className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900"
         />
+        {fieldErrors.motivation && (
+          <p id="vol-motivation-error" className="mt-1 text-sm text-danger">
+            {fieldErrors.motivation}
+          </p>
+        )}
       </div>
 
-      <label className="flex items-start gap-3 text-sm text-ink-700 cursor-pointer">
-        <input
-          type="checkbox"
-          checked={safeguardingAcknowledged}
-          onChange={(e) => setSafeguardingAcknowledged(e.target.checked)}
-          className="mt-1 w-4 h-4 accent-brand-600 rounded"
-        />
-        <span>
-          I understand that vetting, reference checks, confidentiality, and child-protection training are mandatory before working with children.
-        </span>
-      </label>
+      <div>
+        <label className="flex items-start gap-3 text-sm text-ink-700 cursor-pointer">
+          <input
+            id="vol-safeguarding"
+            type="checkbox"
+            checked={safeguardingAcknowledged}
+            onChange={(e) => {
+              setSafeguardingAcknowledged(e.target.checked);
+              if (fieldErrors.safeguardingAcknowledged) {
+                setFieldErrors((cur) => ({ ...cur, safeguardingAcknowledged: '' }));
+              }
+            }}
+            aria-invalid={Boolean(fieldErrors.safeguardingAcknowledged)}
+            aria-describedby={fieldErrors.safeguardingAcknowledged ? 'vol-safeguarding-error' : undefined}
+            className="mt-1 w-4 h-4 accent-brand-600 rounded"
+          />
+          <span>
+            I understand that vetting, reference checks, confidentiality, and child-protection training are mandatory before working with children.
+          </span>
+        </label>
+        {fieldErrors.safeguardingAcknowledged && (
+          <p id="vol-safeguarding-error" className="mt-1 text-sm text-danger">
+            {fieldErrors.safeguardingAcknowledged}
+          </p>
+        )}
+      </div>
 
       {error && (
         <div role="alert" className="rounded-xl bg-clay-100 border border-danger/25 p-3.5 space-y-2">
@@ -232,9 +315,9 @@ export function VolunteerForm() {
           {fallbackMailto && (
             <a
               href={fallbackMailto}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 hover:underline underline-offset-4"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline underline-offset-4"
             >
-              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+              <Mail className="w-4 h-4" aria-hidden="true" />
               <span>Send application via your email app ({siteConfig.email})</span>
             </a>
           )}

@@ -31,7 +31,7 @@ export function SectionHeading({
     return (
       <>
         {before}
-        <em className={cn('italic font-normal', isDark ? 'text-sun-400' : 'text-brand-700')}>
+        <em className={cn('italic font-normal', isDark ? 'text-sand-200' : 'text-brand-700')}>
           {accentWord}
         </em>
         {after}
@@ -45,7 +45,7 @@ export function SectionHeading({
         <p
           className={cn(
             'text-xs font-semibold uppercase tracking-[0.14em] mb-3',
-            isDark ? 'text-sun-400' : 'text-brand-700'
+            isDark ? 'text-sand-200' : 'text-brand-700'
           )}
         >
           {eyebrow}
@@ -53,7 +53,7 @@ export function SectionHeading({
       )}
       <h2
         className={cn(
-          'text-[clamp(1.85rem,3.3vw,2.75rem)] font-semibold leading-[1.12]',
+          'text-[clamp(1.85rem,3.3vw,2.75rem)] font-medium leading-[1.12]',
           isDark ? 'text-white' : 'text-ink-900'
         )}
       >
@@ -63,7 +63,7 @@ export function SectionHeading({
         <p
           className={cn(
             'mt-4 text-base md:text-lg leading-relaxed',
-            isDark ? 'text-brand-50/90' : 'text-ink-700'
+            isDark ? 'text-sand-100/90' : 'text-ink-700'
           )}
         >
           {description}

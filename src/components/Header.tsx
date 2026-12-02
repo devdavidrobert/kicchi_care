@@ -60,6 +60,7 @@ export function Header() {
     { to: '/members', label: t.nav.members, description: 'Registered Kisii County CCIs' },
     { to: '/reintegration', label: t.nav.reintegration, description: 'Family-first care pathways' },
     { to: '/safeguarding', label: 'Safeguarding (Article 9)', description: 'Zero-tolerance protection policy' },
+    { to: '/report', label: t.nav.reportConcern, description: 'Confidential child protection reporting' },
   ];
 
   const involvedItems: DropdownItem[] = [
@@ -68,7 +69,7 @@ export function Header() {
     { to: '/get-involved#donate', label: t.nav.donate, description: 'M-Pesa Paybill & KCB Bank details' },
   ];
 
-  const isAboutActive = ['/about', '/programmes', '/members', '/reintegration', '/safeguarding'].some(
+  const isAboutActive = ['/about', '/programmes', '/members', '/reintegration', '/safeguarding', '/report'].some(
     (p) => pathname.startsWith(p)
   );
   const isInvolvedActive = ['/get-involved', '/volunteer'].some((p) => pathname.startsWith(p));
@@ -164,7 +165,7 @@ export function Header() {
                         >
                           <p className="text-sm font-semibold leading-snug">{item.label}</p>
                           {item.description && (
-                            <p className="text-xs text-ink-500 mt-0.5">{item.description}</p>
+                            <p className="text-sm text-ink-600 mt-0.5 leading-snug">{item.description}</p>
                           )}
                         </Link>
                       );
@@ -221,7 +222,7 @@ export function Header() {
                         >
                           <p className="text-sm font-semibold leading-snug">{item.label}</p>
                           {item.description && (
-                            <p className="text-xs text-ink-500 mt-0.5">{item.description}</p>
+                            <p className="text-sm text-ink-600 mt-0.5 leading-snug">{item.description}</p>
                           )}
                         </Link>
                       );

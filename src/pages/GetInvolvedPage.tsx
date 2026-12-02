@@ -9,7 +9,6 @@ import { siteImages } from '../assets/media';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
 import { PageBackdrop } from '../components/PageBackdrop';
-import { MotionSection } from '../components/MotionSection';
 
 export function GetInvolvedPage() {
   usePageMeta(
@@ -27,7 +26,7 @@ export function GetInvolvedPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
               Stand with children and families
             </p>
-            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
+            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-medium text-ink-900 leading-[1.08]">
               Ways to support KICCHI-Care in Kisii County
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
@@ -36,25 +35,25 @@ export function GetInvolvedPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href="#donate"
-                className="px-4 py-2 rounded-full bg-sun-500 text-ink-900 text-sm font-semibold hover:bg-sun-400 transition-colors"
+                className="px-4 py-2 rounded-full bg-gold text-ink-900 text-sm font-semibold hover:bg-sun-400 transition-colors"
               >
                 Donate
               </a>
               <Link
                 to="/volunteer"
-                className="px-4 py-2 rounded-full border border-brand-700 text-brand-900 text-sm font-medium hover:bg-brand-50 transition-colors"
+                className="px-4 py-2 rounded-full border border-brand-700 text-brand-900 text-sm font-medium hover:bg-sand-100 transition-colors"
               >
                 Volunteer
               </Link>
               <a
                 href="#partner"
-                className="px-4 py-2 rounded-full border border-brand-700 text-brand-900 text-sm font-medium hover:bg-brand-50 transition-colors"
+                className="px-4 py-2 rounded-full border border-brand-700 text-brand-900 text-sm font-medium hover:bg-sand-100 transition-colors"
               >
                 Partner with us
               </a>
               <a
                 href="#refer"
-                className="px-4 py-2 rounded-full border border-brand-700 text-brand-900 text-sm font-medium hover:bg-brand-50 transition-colors"
+                className="px-4 py-2 rounded-full border border-brand-700 text-brand-900 text-sm font-medium hover:bg-sand-100 transition-colors"
               >
                 Refer a child or family
               </a>
@@ -65,19 +64,19 @@ export function GetInvolvedPage() {
 
       {/* Donate */}
       <section id="donate" className="bg-white py-14 md:py-20 border-t border-brand-900/10 scroll-mt-20">
-        <MotionSection className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Lawful resource mobilisation"
             title="Donate to support care and reintegration"
             className="mb-8"
           />
           <DonationPanel />
-        </MotionSection>
+        </div>
       </section>
 
       {/* Partner */}
-      <section id="partner" className="bg-cream py-16 md:py-24 border-t border-brand-900/10 scroll-mt-20">
-        <MotionSection className="max-w-4xl mx-auto px-4 sm:px-6">
+      <section id="partner" className="bg-sand-100 py-16 md:py-24 border-t border-brand-900/10 scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Institutional collaboration"
             title="Partner with us"
@@ -87,19 +86,19 @@ export function GetInvolvedPage() {
           <Card className="p-6 md:p-8">
             <PartnerForm />
           </Card>
-        </MotionSection>
+        </div>
       </section>
 
       {/* Refer a child or family */}
       <section id="refer" className="bg-white py-16 md:py-24 border-t border-brand-900/10 scroll-mt-20">
-        <MotionSection className="max-w-4xl mx-auto px-4 sm:px-6">
-          <Card className="bg-brand-50/70 p-6 md:p-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <Card className="bg-sand-100 p-6 md:p-8">
             <div className="flex items-start gap-4">
               <div className="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
                 <ShieldAlert className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="text-2xl font-semibold text-ink-900">Refer a child or family for support</h2>
+                <h2 className="text-2xl font-medium text-ink-900">Refer a child or family for support</h2>
                 <p className="mt-2 text-base text-ink-700 leading-relaxed">
                   If you are a teacher, pastor, local leader, neighbour, or caregiver concerned about a child’s safety or a family in crisis in Kisii County, please submit a confidential referral. If a child is in immediate danger, contact emergency services or Childline Kenya on 116 first.
                 </p>
@@ -107,14 +106,17 @@ export function GetInvolvedPage() {
                   <Button to="/contact" variant="primary">
                     Contact our team
                   </Button>
-                  <Button to="/safeguarding" variant="secondary">
-                    Read Article 9 safeguarding rules
+                  <Button to="/report" variant="secondary">
+                    Report a concern
+                  </Button>
+                  <Button to="/safeguarding" variant="ghost">
+                    Read Article 9 rules
                   </Button>
                 </div>
               </div>
             </div>
           </Card>
-        </MotionSection>
+        </div>
       </section>
     </>
   );

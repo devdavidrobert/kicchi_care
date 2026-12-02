@@ -20,16 +20,12 @@ import { coalitionStats } from '../content/stats';
 import { approachSteps } from '../content/reintegration';
 import { memberInstitutions } from '../content/members';
 import { Hero } from '../components/Hero';
-import { KitengeDivider } from '../components/KitengeDivider';
-import { CountUpNumber } from '../components/CountUpNumber';
 import { SectionHeading } from '../components/SectionHeading';
 import { Accordion } from '../components/Accordion';
 import { Button } from '../components/Button';
 import { Timeline } from '../components/Timeline';
 import { InstitutionCard } from '../components/InstitutionCard';
-import { CTASection } from '../components/CTASection';
 import { NewsletterForm } from '../components/NewsletterForm';
-import { MotionItem, MotionSection, MotionStagger } from '../components/MotionSection';
 
 const homeCapabilities = [
   {
@@ -89,46 +85,43 @@ export function HomePage() {
     { label: t.trustStrip.reporting, detail: 'Accountable governance', icon: Eye },
     { label: t.trustStrip.community, detail: 'Kisii Town · Kisii County', icon: Users },
   ];
-  const publishedStats = coalitionStats.filter((stat) => stat.value !== null);
+  const [anchorStat, ...supportingStats] = coalitionStats.filter((stat) => stat.value !== null);
 
   return (
     <>
-      {/* 1. Confident Full-Bleed Hero */}
+      {/* 1. Full-Bleed Hero */}
       <Hero />
 
       {/* 2. Overlapping Trust Strip */}
       <section aria-label="Coalition commitments" className="relative z-20 -mt-10 md:-mt-12 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto bg-white rounded-2xl border border-brand-900/10 shadow-xl px-6 py-6 md:px-8 md:py-7">
-          <MotionStagger
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-brand-900/10"
-            staggerDelay={0.06}
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-brand-900/10">
             {trustItems.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <MotionItem
+                <div
                   key={item.label}
-                  className={`flex items-center gap-3.5 group ${
+                  className={`flex items-start gap-3.5 ${
                     idx > 0 ? 'lg:pl-6' : ''
                   } ${idx < trustItems.length - 1 ? 'lg:pr-6' : ''}`}
                 >
-                  <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-brand-600 group-hover:text-white group-hover:scale-105">
+                  <div className="w-11 h-11 rounded-xl bg-sand-100 text-brand-700 flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-ink-900 leading-snug">{item.label}</p>
-                    <p className="text-[13px] text-ink-600 mt-0.5 truncate">{item.detail}</p>
+                    <p className="text-sm text-ink-600 mt-0.5 leading-snug">{item.detail}</p>
                   </div>
-                </MotionItem>
+                </div>
               );
             })}
-          </MotionStagger>
+          </div>
         </div>
       </section>
 
       {/* 3. Who We Are + Fraunces Pull-Quote */}
       <section className="bg-cream pt-16 pb-20 md:pt-24 md:pb-28">
-        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl mx-auto text-center">
             <SectionHeading
               align="center"
@@ -143,19 +136,19 @@ export function HomePage() {
               <Button to="/about" variant="primary">
                 About the coalition
               </Button>
-              <Button to="/safeguarding" variant="ghost">
+              <Button to="/safeguarding" variant="secondary">
                 Read our safeguarding commitment
               </Button>
             </div>
           </div>
 
           {/* Editorial Fraunces Pull-Quote for Vision & Mission */}
-          <div className="mt-16 md:mt-20 pt-12 md:pt-14 border-t border-brand-900/15 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
+          <div className="mt-16 md:mt-20 rounded-2xl bg-sand-100 border border-brand-900/10 p-7 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-7 border-l-2 border-clay-600 pl-5 md:pl-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-clay-600 mb-3">
                 Our Vision
               </p>
-              <blockquote className="font-[var(--font-display)] italic text-[clamp(1.5rem,2.6vw,2.25rem)] text-ink-900 leading-[1.28]">
+              <blockquote className="font-[var(--font-display)] italic text-[clamp(1.5rem,2.6vw,2.25rem)] text-ink-900 leading-[1.26]">
                 “{siteConfig.vision}”
               </blockquote>
             </div>
@@ -168,36 +161,45 @@ export function HomePage() {
               </p>
             </div>
           </div>
-        </MotionSection>
+        </div>
       </section>
 
       {/* 4. Deep Emerald Full-Width Coalition Reach & Where Your Gift Goes Band */}
       <section aria-label="Coalition reach and resource stewardship" className="bg-brand-950 text-white py-20 md:py-24">
-        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
-          {publishedStats.length > 0 && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          {anchorStat && (
             <div className="pb-14 md:pb-16 border-b border-white/15">
               <SectionHeading
                 tone="dark"
                 eyebrow="Verified coalition reach"
                 title={t.sections.impact}
                 description="Figures backed by our published directory and registered CBO governance records. Resident child counts are withheld under Article 9 safeguarding policy."
-                className="mb-10"
+                className="mb-12"
               />
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-white/15">
-                {publishedStats.map((stat, idx) => (
-                  <div
-                    key={stat.id}
-                    className={`${idx > 0 ? 'lg:pl-8' : ''} ${
-                      idx < publishedStats.length - 1 ? 'lg:pr-8' : ''
-                    }`}
-                  >
-                    <p className="font-[var(--font-display)] text-[clamp(2.5rem,4vw,3.5rem)] font-semibold text-sun-400 leading-none">
-                      <CountUpNumber value={stat.value!} suffix={stat.suffix} />
-                    </p>
-                    <p className="mt-3 text-base font-semibold text-white">{stat.label}</p>
-                    <p className="mt-1.5 text-[13px] text-brand-100/85 leading-relaxed">{stat.detail}</p>
-                  </div>
-                ))}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div className="lg:col-span-5 lg:border-r lg:border-white/15 lg:pr-10">
+                  <p className="font-[var(--font-display)] text-[clamp(4rem,7vw,5.75rem)] font-medium text-white leading-none tabular-nums">
+                    {anchorStat.value}
+                    {anchorStat.suffix}
+                  </p>
+                  <p className="mt-4 text-xl font-semibold text-sand-100">{anchorStat.label}</p>
+                  <p className="mt-2 text-sm md:text-base text-sand-200 leading-relaxed">
+                    {anchorStat.detail}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8">
+                  {supportingStats.map((stat) => (
+                    <div key={stat.id}>
+                      <p className="font-[var(--font-display)] text-4xl font-medium text-sand-100 leading-none tabular-nums">
+                        {stat.value}
+                        {stat.suffix}
+                      </p>
+                      <p className="mt-3 text-base font-semibold text-white">{stat.label}</p>
+                      <p className="mt-1.5 text-sm text-sand-200 leading-relaxed">{stat.detail}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           )}
@@ -206,13 +208,13 @@ export function HomePage() {
           <div className="pt-14 md:pt-16">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sun-400 mb-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sand-200 mb-3">
                   Transparent stewardship · KCB Treasury
                 </p>
-                <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold text-white leading-[1.15]">
+                <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-medium text-white leading-[1.15]">
                   Where your gift goes
                 </h2>
-                <p className="mt-3 text-base text-brand-100/90 max-w-2xl leading-relaxed">
+                <p className="mt-3 text-base text-sand-100/90 max-w-2xl leading-relaxed">
                   Every contribution deposited via M-Pesa Paybill 522522 or KCB Bank Kisii Branch funds four core programme priorities overseen by the Executive Committee.
                 </p>
               </div>
@@ -225,34 +227,34 @@ export function HomePage() {
               {siteConfig.giftAllocations.map((allocation, idx) => (
                 <div
                   key={allocation.title}
-                  className="rounded-2xl bg-brand-900/75 border border-white/12 p-6 flex flex-col"
+                  className="rounded-2xl bg-brand-900/80 border border-white/15 p-6 flex flex-col"
                 >
-                  <span className="font-[var(--font-display)] text-2xl font-semibold text-sun-400 tabular-nums mb-3">
+                  <span className="font-[var(--font-display)] text-2xl font-medium text-sand-200 tabular-nums mb-3">
                     0{idx + 1}
                   </span>
-                  <h3 className="text-lg font-semibold text-white leading-snug mb-2">
+                  <h3 className="text-lg font-medium text-white leading-snug mb-2">
                     {allocation.title}
                   </h3>
-                  <p className="text-[14px] text-brand-100/90 leading-relaxed flex-1">
+                  <p className="text-sm text-sand-100/90 leading-relaxed flex-1">
                     {allocation.summary}
                   </p>
                   <Link
                     to={allocation.programmeLink}
-                    className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-sun-400 hover:underline underline-offset-4"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sand-100 hover:text-white hover:underline underline-offset-4"
                   >
                     <span>See programme details</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 </div>
               ))}
             </div>
           </div>
-        </MotionSection>
+        </div>
       </section>
 
-      {/* 5. What We Do — Numbered Editorial List with Hairline Dividers */}
-      <section className="bg-cream py-20 md:py-28">
-        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
+      {/* 5. What We Do — Warm Sand Ground with Editorial Numbered List */}
+      <section className="bg-sand-100 py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <SectionHeading
               eyebrow="Coalition programmes"
@@ -264,73 +266,75 @@ export function HomePage() {
             </Button>
           </div>
 
-          <MotionStagger className="divide-y divide-brand-900/12 border-y border-brand-900/12">
+          <div className="divide-y divide-brand-900/15 border-y border-brand-900/15">
             {homeCapabilities.map((cap) => {
               const Icon = cap.icon;
               return (
-                <MotionItem key={cap.title}>
-                  <div className="group py-6 md:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center transition-colors hover:bg-white/70 px-2 md:px-4 -mx-2 md:-mx-4 rounded-xl">
-                    <div className="md:col-span-2 flex items-center gap-4">
-                      <span className="font-[var(--font-display)] text-2xl md:text-3xl font-semibold text-brand-700 tabular-nums">
-                        {cap.number}
-                      </span>
-                      <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-brand-600 group-hover:text-white">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
-                      </div>
+                <div
+                  key={cap.title}
+                  className="py-6 md:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center transition-colors hover:bg-cream/80 px-2 md:px-4 -mx-2 md:-mx-4 rounded-xl"
+                >
+                  <div className="md:col-span-2 flex items-center gap-4">
+                    <span className="font-[var(--font-display)] text-2xl md:text-3xl font-medium text-brand-700 tabular-nums">
+                      {cap.number}
+                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-white text-brand-700 border border-brand-900/10 flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <h3 className="md:col-span-4 text-xl font-semibold text-ink-900 leading-snug">
-                      {cap.title}
-                    </h3>
-                    <p className="md:col-span-6 text-sm md:text-base text-ink-700 leading-relaxed">
-                      {cap.description}
-                    </p>
                   </div>
-                </MotionItem>
+                  <h3 className="md:col-span-4 text-xl font-medium text-ink-900 leading-snug">
+                    {cap.title}
+                  </h3>
+                  <p className="md:col-span-6 text-sm md:text-base text-ink-700 leading-relaxed">
+                    {cap.description}
+                  </p>
+                </div>
               );
             })}
-          </MotionStagger>
-        </MotionSection>
-      </section>
-
-      {/* 6. Full-Bleed Section Break (Clearly labeled illustrative image) */}
-      <section aria-label="Community stewardship across Kisii highlands" className="relative h-[340px] md:h-[440px] overflow-hidden bg-brand-900">
-        <img
-          src={siteImages.caregiversGarden}
-          srcSet={responsiveSrcSets[siteImages.caregiversGarden]}
-          sizes="100vw"
-          alt="Illustrative view of caregivers and community members tending green garden beds in Kisii County"
-          width={1376}
-          height={768}
-          loading="lazy"
-          className="w-full h-full object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-brand-950/88 via-brand-950/30 to-transparent pointer-events-none"
-        />
-        <span className="absolute top-4 right-4 z-10 rounded-full bg-brand-950/75 px-2.5 py-1 text-[11px] font-medium text-white">
-          Illustrative image
-        </span>
-        <div className="absolute inset-x-0 bottom-0 z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-8 md:pb-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sun-400 mb-2">
-            Community stewardship · Kisii County
-          </p>
-          <p className="font-[var(--font-display)] text-xl md:text-3xl text-white max-w-2xl leading-snug">
-            Empowering households, parishes, and caregivers so children grow up rooted in their own communities.
-          </p>
+          </div>
         </div>
       </section>
 
-      <KitengeDivider />
+      {/* 6. Community Stewardship Landscape Break with Clean Figcaption */}
+      <section aria-label="Community stewardship across Kisii highlands" className="bg-white border-y border-brand-900/10">
+        <figure>
+          <div className="relative h-[320px] md:h-[420px] overflow-hidden bg-brand-950">
+            <img
+              src={siteImages.caregiversGarden}
+              srcSet={responsiveSrcSets[siteImages.caregiversGarden]}
+              sizes="100vw"
+              alt="Illustrative view of caregivers and community members tending green garden beds in Kisii County"
+              width={1376}
+              height={768}
+              loading="lazy"
+              className="w-full h-full object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-brand-950/88 via-brand-950/32 to-transparent pointer-events-none"
+            />
+            <div className="absolute inset-x-0 bottom-0 z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-8 md:pb-12">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sand-200 mb-2">
+                Community stewardship · Kisii County
+              </p>
+              <p className="font-[var(--font-display)] text-xl md:text-3xl text-white max-w-2xl leading-snug">
+                Empowering households, parishes, and caregivers so children grow up rooted in their own communities.
+              </p>
+            </div>
+          </div>
+          <figcaption className="max-w-7xl mx-auto px-4 sm:px-6 py-3 text-sm text-ink-600">
+            Illustrative scene of household nutrition and caregiver support in Kisii County, pending local documentary photography under Article 9 consent rules.
+          </figcaption>
+        </figure>
+      </section>
 
-      {/* 7. Our Approach (Editorial 4-step columns — italic accent retained intentionally here) */}
+      {/* 7. Our Approach (Editorial 4-step columns) */}
       <section className="bg-white py-20 md:py-28">
-        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <SectionHeading
               eyebrow="Family first · Institutional care as temporary last resort"
               title={t.sections.ourApproach}
-              accentWord="reintegration"
               description="Every placement and reunification decision follows Kenyan law and is made jointly with authorised Children’s Services."
             />
             <Button to="/reintegration" variant="primary" className="self-start md:self-auto">
@@ -338,12 +342,12 @@ export function HomePage() {
             </Button>
           </div>
           <Timeline steps={approachSteps} />
-        </MotionSection>
+        </div>
       </section>
 
       {/* 8. Member Institutions Directory Preview */}
-      <section className="bg-cream py-20 md:py-28 border-t border-brand-900/10">
-        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="bg-sand-100 py-20 md:py-28 border-t border-brand-900/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <SectionHeading
               eyebrow="Registered directory · Kisii County"
@@ -352,26 +356,24 @@ export function HomePage() {
             />
             <Link
               to="/members"
-              className="inline-flex items-center gap-2 text-base font-semibold text-brand-700 hover:text-brand-900 whitespace-nowrap"
+              className="inline-flex items-center gap-2 text-base font-semibold text-brand-700 hover:text-brand-900 sm:whitespace-nowrap"
             >
               View all member institutions
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <MotionStagger className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {memberInstitutions.map((inst) => (
-              <MotionItem key={inst.slug} className="h-full">
-                <InstitutionCard institution={inst} />
-              </MotionItem>
+              <InstitutionCard key={inst.slug} institution={inst} />
             ))}
-          </MotionStagger>
-        </MotionSection>
+          </div>
+        </div>
       </section>
 
       {/* 9. Statutory & Community Partners + Donor / Referrer FAQ */}
       <section className="bg-white py-20 md:py-28 border-t border-brand-900/10">
-        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
           <div>
             <SectionHeading
               eyebrow="Statutory alignment & grassroots collaboration"
@@ -385,17 +387,17 @@ export function HomePage() {
                   key={partner.name}
                   className="rounded-2xl bg-cream border border-brand-900/10 p-5 flex items-start gap-4"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-brand-900 text-sun-400 flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-sand-100 text-brand-700 flex items-center justify-center shrink-0">
                     <Building2 className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-700">
                       {partner.abbr}
                     </p>
-                    <h3 className="text-base font-semibold text-ink-900 mt-0.5 leading-snug">
+                    <h3 className="text-base font-semibold text-ink-900 mt-1 leading-snug">
                       {partner.name}
                     </h3>
-                    <p className="text-[13px] text-ink-600 mt-1 leading-relaxed">{partner.role}</p>
+                    <p className="text-sm text-ink-600 mt-1 leading-relaxed">{partner.role}</p>
                   </div>
                 </div>
               ))}
@@ -410,11 +412,11 @@ export function HomePage() {
                 description="Clear answers on treasury controls, child privacy rules, monthly stewardship, and how to refer a family in need."
               />
               <div className="mt-7 flex flex-wrap gap-3">
-                <Button to="/volunteer" variant="primary">
-                  Apply to volunteer
+                <Button to="/resources" variant="primary">
+                  Governance &amp; downloads
                 </Button>
-                <Button to="/resources" variant="secondary">
-                  Governance &amp; registration
+                <Button to="/report" variant="secondary">
+                  Report a concern
                 </Button>
               </div>
             </div>
@@ -422,16 +424,26 @@ export function HomePage() {
               <Accordion items={siteConfig.donorAndReferrerFaqs} />
             </div>
           </div>
-        </MotionSection>
+        </div>
       </section>
 
-      {/* 10. Final CTA Band with Newsletter */}
-      <CTASection
-        title={t.sections.newsletterTitle}
-        description={t.sections.newsletterSubtitle}
-      >
-        <NewsletterForm />
-      </CTASection>
+      {/* 10. Newsletter Section (Warm Cream Ground Above Signature Kitenge Footer) */}
+      <section className="bg-cream py-20 md:py-24 border-t border-brand-900/10">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
+            Coalition updates · Zero spam
+          </p>
+          <h2 className="text-[clamp(1.85rem,3.3vw,2.75rem)] font-medium text-ink-900 leading-[1.12]">
+            {t.sections.newsletterTitle}
+          </h2>
+          <p className="mt-4 text-base md:text-lg text-ink-700 max-w-2xl mx-auto leading-relaxed">
+            {t.sections.newsletterSubtitle}
+          </p>
+          <div className="mt-8">
+            <NewsletterForm />
+          </div>
+        </div>
+      </section>
     </>
   );
 }

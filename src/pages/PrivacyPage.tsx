@@ -19,10 +19,10 @@ export function PrivacyPage() {
 
         <div className="bg-white rounded-2xl border border-brand-900/10 shadow-sm p-6 md:p-10 space-y-6">
           <div>
-            <p className="text-xs font-semibold text-brand-700 mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-2">
               Aligned to the Kenya Data Protection Act, 2019
             </p>
-            <h1 className="text-3xl md:text-4xl font-semibold text-ink-900 leading-tight">
+            <h1 className="text-3xl md:text-4xl font-medium text-ink-900 leading-tight">
               Privacy Policy and Cookie Notice
             </h1>
           </div>
@@ -59,7 +59,7 @@ export function PrivacyPage() {
             </p>
           </div>
 
-          <Card className="bg-sun-100/70 border-sun-500/30 p-4 text-[13px] text-ink-900">
+          <Card className="bg-sand-100 border-clay-600/25 p-4 text-sm text-ink-900">
             Pre-launch notice: Have this policy reviewed by qualified Kenyan legal counsel before publishing live.
           </Card>
         </div>

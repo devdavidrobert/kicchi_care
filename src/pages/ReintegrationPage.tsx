@@ -12,10 +12,8 @@ import { SectionHeading } from '../components/SectionHeading';
 import { Timeline } from '../components/Timeline';
 import { Card } from '../components/Card';
 import { Accordion } from '../components/Accordion';
-import { KitengeDivider } from '../components/KitengeDivider';
 import { Button } from '../components/Button';
 import { PageBackdrop } from '../components/PageBackdrop';
-import { MotionItem, MotionSection, MotionStagger } from '../components/MotionSection';
 
 export function ReintegrationPage() {
   usePageMeta(
@@ -33,7 +31,7 @@ export function ReintegrationPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
               Family first · Best interests of the child
             </p>
-            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
+            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-medium text-ink-900 leading-[1.08]">
               Safe reintegration and family-based alternative care
             </h1>
             <p className="mt-5 text-base md:text-lg text-ink-700 leading-relaxed">
@@ -64,10 +62,8 @@ export function ReintegrationPage() {
         </div>
       </section>
 
-      <KitengeDivider />
-
       {/* Alternative Care Options */}
-      <section className="bg-cream py-20 md:py-24">
+      <section className="bg-sand-100 py-20 md:py-24 border-t border-brand-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Options considered by authorised professionals"
@@ -75,21 +71,21 @@ export function ReintegrationPage() {
             description="When returning to birth parents is not immediately safe or possible, authorised child-protection professionals assess these family-based options."
             className="mb-10"
           />
-          <MotionStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {alternativeCareOptions.map((option) => (
-              <MotionItem key={option.title} className="h-full">
+              <div key={option.title} className="h-full">
                 <Card interactive className="h-full">
-                  <p className="text-xs font-semibold text-brand-700 mb-2">
-                    Option considered by authorised professionals
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-clay-600 mb-2">
+                    Authorised pathway
                   </p>
-                  <h3 className="text-xl font-semibold text-ink-900 mb-2">{option.title}</h3>
+                  <h3 className="text-xl font-medium text-ink-900 mb-2">{option.title}</h3>
                   <p className="text-sm md:text-base text-ink-700 leading-relaxed">
                     {option.description}
                   </p>
                 </Card>
-              </MotionItem>
+              </div>
             ))}
-          </MotionStagger>
+          </div>
         </div>
       </section>
 
@@ -112,26 +108,26 @@ export function ReintegrationPage() {
                 </Button>
               </div>
             </div>
-            <MotionStagger className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {familySupportAreas.map((area) => (
-                <MotionItem key={area.title} className="h-full">
+                <div key={area.title} className="h-full">
                   <Card interactive className="p-5 h-full">
                     <div className="flex items-center gap-2 mb-2 text-brand-700">
                       <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
-                      <h3 className="text-lg font-semibold text-ink-900">{area.title}</h3>
+                      <h3 className="text-lg font-medium text-ink-900">{area.title}</h3>
                     </div>
                     <p className="text-sm text-ink-700 leading-relaxed">{area.description}</p>
                   </Card>
-                </MotionItem>
+                </div>
               ))}
-            </MotionStagger>
+            </div>
           </div>
         </div>
       </section>
 
       {/* FAQ Accordion */}
-      <section className="bg-cream py-20 md:py-24 border-t border-brand-900/10">
-        <MotionSection className="max-w-4xl mx-auto px-4 sm:px-6">
+      <section className="bg-sand-100 py-20 md:py-24 border-t border-brand-900/10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <SectionHeading
             align="center"
             eyebrow="Questions & answers"
@@ -139,7 +135,7 @@ export function ReintegrationPage() {
             className="mb-10"
           />
           <Accordion items={reintegrationFaqs} />
-        </MotionSection>
+        </div>
       </section>
     </>
   );

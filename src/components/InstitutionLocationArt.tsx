@@ -13,7 +13,7 @@ export function InstitutionLocationArt({
 }: InstitutionLocationArtProps) {
   return (
     <div
-      className={`relative isolate flex w-full items-center justify-center overflow-hidden bg-brand-50 ${
+      className={`relative isolate flex w-full items-center justify-center overflow-hidden bg-sand-100 ${
         detail ? 'aspect-[21/9]' : 'aspect-[16/10]'
       }`}
       aria-label={`Location marker for ${ward}, ${subCounty}, Kisii County`}
@@ -45,7 +45,7 @@ export function InstitutionLocationArt({
           <MapPin className={detail ? 'h-8 w-8' : 'h-6 w-6'} aria-hidden="true" />
         </span>
         <span className="px-4">
-          <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-brand-700">
+          <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">
             Kisii County · Kenya
           </span>
           <span className="mt-1 block text-sm font-medium text-ink-700">

@@ -24,7 +24,7 @@ export function ContactPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
               Kisii Central office
             </p>
-            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
+            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-medium text-ink-900 leading-[1.08]">
               Contact KICCHI-Care
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
@@ -38,16 +38,16 @@ export function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7">
             <Card className="p-6 md:p-8">
-              <h2 className="text-2xl font-semibold text-ink-900 mb-5">Send us a message</h2>
+              <h2 className="text-2xl font-medium text-ink-900 mb-5">Send us a message</h2>
               <ContactForm />
             </Card>
           </div>
 
           <div className="lg:col-span-5 space-y-6">
-            <Card className="bg-cream p-6 space-y-4">
+            <Card className="bg-sand-100 p-6 space-y-4">
               <div>
-                <h2 className="text-xl font-semibold text-ink-900">Office &amp; Chairperson contact</h2>
-                <p className="mt-1 text-[13px] text-ink-600 leading-relaxed">
+                <h2 className="text-xl font-medium text-ink-900">Office &amp; Chairperson contact</h2>
+                <p className="mt-1 text-sm text-ink-600 leading-relaxed">
                   Connect with KICCHI-Care Reform and Reintegration CBO or reach Co-Founder &amp; Chairperson Bishop Robert Nyamwange directly below.
                 </p>
               </div>
@@ -89,16 +89,16 @@ export function ContactPage() {
               </ul>
 
               <div className="pt-4 border-t border-brand-900/10">
-                <p className="text-[13px] text-ink-700">
+                <p className="text-sm text-ink-700">
                   <span className="font-semibold text-ink-900">CBO Reg. No.:</span>{' '}
                   {siteConfig.registrationDetails.registrationNo} ({siteConfig.registrationDetails.dateOfRegistration})
                 </p>
               </div>
             </Card>
 
-            <div className="rounded-2xl border border-brand-900/10 bg-brand-50 p-3">
+            <div className="rounded-2xl border border-brand-900/10 bg-sand-100 p-3">
               <KisiiCountyMapSvg className="w-full h-auto" />
-              <p className="mt-2 text-[13px] text-ink-600 text-center">
+              <p className="mt-2 text-sm text-ink-600 text-center">
                 Kisii Town · Kisii Central, Kisii County
               </p>
             </div>

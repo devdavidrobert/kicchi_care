@@ -188,7 +188,7 @@ for (const item of routes) {
     `<meta name="twitter:image" content="${ogImageUrl}" />`
   );
   html = html.replace(
-    '<div id="root"></div>',
+    /<div id="root">[\s\S]*?<\/div>/i,
     `<div id="root"><noscript><main><h1>${escapeAttr(item.heading)}</h1><p>${safeDesc}</p></main></noscript></div>`
   );
 

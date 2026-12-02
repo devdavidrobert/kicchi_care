@@ -57,7 +57,7 @@ export function MemberDetailPage() {
           <InstitutionLocationArt ward={institution.ward} subCounty={institution.subCounty} detail />
 
           <div className="p-6 md:p-10">
-            <div className="text-[13px] text-ink-600 mb-3">
+            <div className="text-sm text-ink-600 mb-3">
               <span className="font-semibold uppercase tracking-[0.12em] text-brand-700">
                 {institution.registrationStatus}
               </span>
@@ -65,7 +65,7 @@ export function MemberDetailPage() {
               <span>{institution.registrationNumber}</span>
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-semibold text-ink-900 leading-tight">
+            <h1 className="text-3xl md:text-4xl font-medium text-ink-900 leading-tight">
               {institution.name}
             </h1>
 
@@ -77,8 +77,8 @@ export function MemberDetailPage() {
           </p>
 
           {/* Safeguarding notice on visits & photos */}
-          <div className="mt-6 rounded-xl bg-sun-100 border border-sun-500/30 p-4 flex items-start gap-3 text-sm text-ink-900">
-            <ShieldAlert className="w-5 h-5 text-sun-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="mt-6 rounded-xl bg-sand-100 border border-clay-600/25 p-4 flex items-start gap-3 text-sm text-ink-900">
+            <ShieldAlert className="w-5 h-5 text-clay-600 shrink-0 mt-0.5" aria-hidden="true" />
             <p>
               <strong>Safeguarding rule:</strong> Visits, interviews, and photography are strictly subject to prior appointment and KICCHI-Care Article 9 safeguarding approval. No resident child counts or identifying child details are published.
             </p>
@@ -87,12 +87,12 @@ export function MemberDetailPage() {
           <div className="mt-8 grid grid-cols-1 md:grid-cols-12 gap-8">
             <div className="md:col-span-7 space-y-6">
               <div>
-                <h2 className="text-xl font-semibold text-ink-900 mb-2">About this institution</h2>
+                <h2 className="text-xl font-medium text-ink-900 mb-2">About this institution</h2>
                 <p className="text-base text-ink-700 leading-relaxed">{institution.about}</p>
               </div>
 
               <div>
-                <h2 className="text-xl font-semibold text-ink-900 mb-3">Services provided</h2>
+                <h2 className="text-xl font-medium text-ink-900 mb-3">Services provided</h2>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {institution.services.map((srv) => (
                     <li key={srv} className="flex items-center gap-2 text-sm text-ink-700">
@@ -104,14 +104,14 @@ export function MemberDetailPage() {
               </div>
 
               <div>
-                <h2 className="text-xl font-semibold text-ink-900 mb-2">Age groups supported</h2>
+                <h2 className="text-xl font-medium text-ink-900 mb-2">Age groups supported</h2>
                 <p className="text-sm text-ink-700">{institution.ageGroups.join(' · ')}</p>
               </div>
             </div>
 
             <div className="md:col-span-5">
-              <Card className="bg-cream p-6 space-y-4">
-                <h2 className="text-lg font-semibold text-ink-900">How to contact or refer</h2>
+              <Card className="bg-sand-100 p-6 space-y-4">
+                <h2 className="text-lg font-medium text-ink-900">How to contact or refer</h2>
                 <p className="text-sm text-ink-700 leading-relaxed">
                   {institution.referralInstructions}
                 </p>

@@ -39,7 +39,7 @@ export function NewsletterForm() {
 
   if (subscribed) {
     return (
-      <p className="inline-block rounded-full bg-white/15 px-5 py-3 text-sm font-medium text-white">
+      <p className="inline-block rounded-full bg-brand-700 px-5 py-3 text-sm font-medium text-white">
         Thank you for subscribing to KICCHI-Care updates.
       </p>
     );
@@ -66,16 +66,21 @@ export function NewsletterForm() {
           type="email"
           required
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (error) setError(null);
+          }}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? 'newsletter-email-error' : undefined}
           placeholder="Enter your email address"
-          className="flex-1 px-4 py-3 rounded-full bg-white text-ink-900 placeholder:text-ink-500 text-sm min-h-[44px]"
+          className="flex-1 px-4 py-3 rounded-full bg-white border border-brand-900/20 text-ink-900 placeholder:text-ink-500 text-base min-h-[44px]"
         />
-        <Button type="submit" variant="donate" disabled={submitting}>
+        <Button type="submit" variant="primary" disabled={submitting}>
           {submitting ? 'Subscribing…' : 'Subscribe'}
         </Button>
       </div>
       {error && (
-        <p role="alert" className="mt-2 text-xs text-sun-100 font-medium">
+        <p id="newsletter-email-error" role="alert" className="mt-2 text-sm text-clay-600 font-medium">
           {error}
         </p>
       )}

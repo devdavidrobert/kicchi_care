@@ -23,13 +23,13 @@ export const coalitionStats: CoalitionStat[] = [
     value: 25,
     suffix: '+',
     label: 'Years of Care Heritage',
-    detail: 'Member homes serving Kisii families continuously since 2000',
+    detail: 'Earliest co-founding home serving Kisii families since 2000',
   },
   {
     id: 'sub-counties',
-    value: 9,
-    label: 'Kisii Sub-Counties Covered',
-    detail: 'Coordinated family tracing and statutory referral pathways',
+    value: 3,
+    label: 'Host Sub-Counties in Kisii',
+    detail: 'Nyaribari Chache, Nyaribari Masaba & Kisii Central, coordinating DCS referrals county-wide',
   },
   {
     id: 'core-values',

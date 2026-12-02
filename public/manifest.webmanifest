@@ -1,0 +1,26 @@
+{
+  "name": "KICCHI-Care Reform and Reintegration Kisii",
+  "short_name": "KICCHI-Care",
+  "description": "A coalition of registered Kisii County Children Charitable Institutions supporting care, protection, alternative care, and family reintegration.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf2",
+  "theme_color": "#0b3d34",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

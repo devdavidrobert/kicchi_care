@@ -19,7 +19,11 @@ export const siteConfig = {
     registrationNo: 'DSD/45/267/02/261519',
     serialNo: 'CBO 0028930',
     dateOfRegistration: '15/10/2026',
-    subLocation: 'Kisii Town',
+    issuedDate: '15/10/2026',
+    officeStampDate: '16/10/2026',
+    issuedBy: 'Robi Billy Chacha (For: Director of Social Development)',
+    subLocation: 'Taracha',
+    location: 'Taracha',
     division: 'Bosongo',
     ward: 'Kisii Central',
     subCounty: 'Kisii Central',
@@ -46,7 +50,7 @@ export const siteConfig = {
     },
     {
       title: 'Family tracing & home visits',
-      summary: 'Social-worker transport, relative mediation, and scheduled post-reintegration household follow-up visits across all nine sub-counties.',
+      summary: 'Social-worker transport, relative mediation, and scheduled post-reintegration household follow-up across our Kisii Central office and partner sub-county DCS offices.',
       programmeLink: '/reintegration',
     },
     {

@@ -8,7 +8,6 @@ import { InstitutionFilters } from '../components/InstitutionFilters';
 import { InstitutionCard } from '../components/InstitutionCard';
 import { Button } from '../components/Button';
 import { PageBackdrop } from '../components/PageBackdrop';
-import { MotionItem, MotionStagger } from '../components/MotionSection';
 
 export function MembersPage() {
   usePageMeta(
@@ -54,7 +53,7 @@ export function MembersPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
               Coalition directory · Kisii County
             </p>
-            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
+            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-medium text-ink-900 leading-[1.08]">
               Registered member institutions across Kisii County
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
@@ -62,7 +61,7 @@ export function MembersPage() {
             </p>
           </div>
 
-          <div className="mt-6 rounded-xl bg-white border border-brand-900/10 p-4 flex items-start gap-3 text-xs sm:text-sm text-ink-700 max-w-3xl">
+          <div className="mt-6 rounded-xl bg-white border border-brand-900/10 p-4 flex items-start gap-3 text-sm text-ink-700 max-w-3xl">
             <ShieldCheck className="w-5 h-5 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
             <p>
               In accordance with KICCHI-Care Article 9 child safeguarding standards, resident child counts and identifying child details are never published.
@@ -87,8 +86,8 @@ export function MembersPage() {
           />
 
           {filtered.length === 0 ? (
-            <div className="mt-10 text-center bg-cream rounded-2xl border border-brand-900/10 p-10">
-              <h2 className="text-xl font-semibold text-ink-900">No matching institutions found</h2>
+            <div className="mt-10 text-center bg-sand-100 rounded-2xl border border-brand-900/10 p-10">
+              <h2 className="text-xl font-medium text-ink-900">No matching institutions found</h2>
               <p className="mt-2 text-sm text-ink-700">
                 Try clearing one or more filters to view all registered member institutions.
               </p>
@@ -97,13 +96,13 @@ export function MembersPage() {
               </Button>
             </div>
           ) : (
-            <MotionStagger className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
               {filtered.map((inst) => (
-                <MotionItem key={inst.slug} className="h-full">
+                <div key={inst.slug} className="h-full">
                   <InstitutionCard institution={inst} />
-                </MotionItem>
+                </div>
               ))}
-            </MotionStagger>
+            </div>
           )}
         </div>
       </section>

@@ -36,6 +36,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     { to: '/volunteer', label: t.nav.volunteer },
     { to: '/members', label: t.nav.members },
     { to: '/reintegration', label: t.nav.reintegration },
+    { to: '/safeguarding', label: 'Safeguarding (Article 9)' },
+    { to: '/report', label: t.nav.reportConcern },
     { to: '/get-involved', label: t.nav.getInvolved },
     { to: '/resources', label: 'Resources' },
     { to: '/contact', label: t.nav.contact },
@@ -49,7 +51,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       aria-label="Mobile navigation menu"
     >
       <div className="flex items-center justify-between px-5 py-4 border-b border-white/15">
-        <span className="font-[var(--font-display)] text-lg font-semibold tracking-tight">
+        <span className="font-[var(--font-display)] text-lg font-medium tracking-tight">
           KICCHI-Care
         </span>
         <div className="flex items-center gap-3">
@@ -74,7 +76,11 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               to={item.to}
               onClick={onClose}
               className={`px-4 py-3.5 rounded-xl text-lg font-medium min-h-[48px] flex items-center transition-colors ${
-                active ? 'bg-brand-700 text-white' : 'text-brand-50 hover:bg-white/10'
+                active
+                  ? 'bg-brand-700 text-white'
+                  : item.to === '/report'
+                    ? 'text-sand-100 hover:bg-white/10 border border-white/15 mt-1'
+                    : 'text-brand-50 hover:bg-white/10'
               }`}
             >
               {item.label}
@@ -83,7 +89,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         })}
       </nav>
 
-      <div className="p-5 border-t border-white/15 flex flex-col gap-3">
+      <div className="p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-white/15 flex flex-col gap-3">
         <Button to="/get-involved#donate" variant="donate" size="lg" className="w-full" onClick={onClose}>
           {t.nav.donate}
         </Button>

@@ -27,14 +27,14 @@ export function ReportPage() {
         >
           <AlertTriangle className="w-6 h-6 text-danger shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h2 className="text-lg font-semibold text-ink-900">
+            <h2 className="text-lg font-medium text-ink-900">
               If a child is in immediate danger, call emergency services or Childline Kenya on{' '}
               <span className="underline underline-offset-4">{siteConfig.childlineNumber}</span>
             </h2>
             <p className="mt-1.5 text-sm text-ink-700 leading-relaxed">
               Do not wait for an email reply if someone is at immediate risk of harm. Contact the nearest Police Child Protection Desk, Sub-County Children’s Office, or Childline Kenya {siteConfig.childlineNumber}.
             </p>
-            <div className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-danger">
+            <div className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-danger">
               <PhoneCall className="w-4 h-4" aria-hidden="true" />
               <span>Childline Kenya: {siteConfig.childlineNumber}</span>
             </div>
@@ -42,7 +42,7 @@ export function ReportPage() {
         </div>
 
         <div className="mb-6">
-          <h1 className="text-3xl md:text-4xl font-semibold text-ink-900 leading-tight">
+          <h1 className="text-3xl md:text-4xl font-medium text-ink-900 leading-tight">
             Report a child protection concern
           </h1>
           <p className="mt-3 text-base text-ink-700 leading-relaxed">

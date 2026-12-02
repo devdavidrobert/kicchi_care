@@ -17,6 +17,7 @@ export function PartnerForm() {
   const [phone, setPhone] = useState('');
   const [partnershipInterest, setPartnershipInterest] = useState('');
   const [honeypot, setHoneypot] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -25,6 +26,7 @@ export function PartnerForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setFieldErrors({});
     setFallbackMailto(null);
 
     const parsed = partnerSchema.safeParse({
@@ -38,6 +40,12 @@ export function PartnerForm() {
     });
 
     if (!parsed.success) {
+      const flattened = parsed.error.flatten().fieldErrors;
+      const mapped: Record<string, string> = {};
+      for (const [key, errs] of Object.entries(flattened)) {
+        if (errs && errs[0]) mapped[key] = errs[0];
+      }
+      setFieldErrors(mapped);
       setError(parsed.error.issues[0]?.message || 'Please complete all required fields.');
       return;
     }
@@ -79,11 +87,11 @@ export function PartnerForm() {
 
   if (submitted) {
     return (
-      <div className="bg-brand-50 border border-brand-500/30 rounded-2xl p-6 text-brand-900">
+      <div className="bg-sand-100 border border-brand-900/15 rounded-2xl p-6 text-brand-900">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <CheckCircle2 className="w-6 h-6 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h4 className="text-xl font-semibold">Partnership inquiry received</h4>
+            <h4 className="text-xl font-medium">Partnership inquiry received</h4>
             <p className="mt-1 text-sm text-ink-700 leading-relaxed">
               Thank you for standing with children and families in Kisii County. Our Executive Committee secretariat will follow up shortly.
             </p>
@@ -117,7 +125,7 @@ export function PartnerForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="partner-org" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="partner-org" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Organisation name
           </label>
           <input
@@ -125,12 +133,22 @@ export function PartnerForm() {
             type="text"
             required
             value={organisationName}
-            onChange={(e) => setOrganisationName(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            onChange={(e) => {
+              setOrganisationName(e.target.value);
+              if (fieldErrors.organisationName) setFieldErrors((cur) => ({ ...cur, organisationName: '' }));
+            }}
+            aria-invalid={Boolean(fieldErrors.organisationName)}
+            aria-describedby={fieldErrors.organisationName ? 'partner-org-error' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
+          {fieldErrors.organisationName && (
+            <p id="partner-org-error" className="mt-1 text-sm text-danger">
+              {fieldErrors.organisationName}
+            </p>
+          )}
         </div>
         <div>
-          <label htmlFor="partner-type" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="partner-type" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Organisation type
           </label>
           <select
@@ -146,7 +164,7 @@ export function PartnerForm() {
                   | 'Government / Health'
               )
             }
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           >
             <option value="Church / Faith Group">Church / Faith Group</option>
             <option value="School">School</option>
@@ -159,7 +177,7 @@ export function PartnerForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
-          <label htmlFor="partner-person" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="partner-person" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Contact person
           </label>
           <input
@@ -167,12 +185,22 @@ export function PartnerForm() {
             type="text"
             required
             value={contactPerson}
-            onChange={(e) => setContactPerson(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            onChange={(e) => {
+              setContactPerson(e.target.value);
+              if (fieldErrors.contactPerson) setFieldErrors((cur) => ({ ...cur, contactPerson: '' }));
+            }}
+            aria-invalid={Boolean(fieldErrors.contactPerson)}
+            aria-describedby={fieldErrors.contactPerson ? 'partner-person-error' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
+          {fieldErrors.contactPerson && (
+            <p id="partner-person-error" className="mt-1 text-sm text-danger">
+              {fieldErrors.contactPerson}
+            </p>
+          )}
         </div>
         <div>
-          <label htmlFor="partner-email" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="partner-email" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Email address
           </label>
           <input
@@ -180,12 +208,22 @@ export function PartnerForm() {
             type="email"
             required
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (fieldErrors.email) setFieldErrors((cur) => ({ ...cur, email: '' }));
+            }}
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? 'partner-email-error' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
+          {fieldErrors.email && (
+            <p id="partner-email-error" className="mt-1 text-sm text-danger">
+              {fieldErrors.email}
+            </p>
+          )}
         </div>
         <div>
-          <label htmlFor="partner-phone" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="partner-phone" className="block text-sm font-semibold text-ink-700 mb-1.5">
             Phone number
           </label>
           <input
@@ -193,14 +231,24 @@ export function PartnerForm() {
             type="tel"
             required
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+            onChange={(e) => {
+              setPhone(e.target.value);
+              if (fieldErrors.phone) setFieldErrors((cur) => ({ ...cur, phone: '' }));
+            }}
+            aria-invalid={Boolean(fieldErrors.phone)}
+            aria-describedby={fieldErrors.phone ? 'partner-phone-error' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
           />
+          {fieldErrors.phone && (
+            <p id="partner-phone-error" className="mt-1 text-sm text-danger">
+              {fieldErrors.phone}
+            </p>
+          )}
         </div>
       </div>
 
       <div>
-        <label htmlFor="partner-interest" className="block text-xs font-semibold text-ink-700 mb-1.5">
+        <label htmlFor="partner-interest" className="block text-sm font-semibold text-ink-700 mb-1.5">
           How would your organisation like to collaborate?
         </label>
         <textarea
@@ -208,9 +256,19 @@ export function PartnerForm() {
           rows={4}
           required
           value={partnershipInterest}
-          onChange={(e) => setPartnershipInterest(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900"
+          onChange={(e) => {
+            setPartnershipInterest(e.target.value);
+            if (fieldErrors.partnershipInterest) setFieldErrors((cur) => ({ ...cur, partnershipInterest: '' }));
+          }}
+          aria-invalid={Boolean(fieldErrors.partnershipInterest)}
+          aria-describedby={fieldErrors.partnershipInterest ? 'partner-interest-error' : undefined}
+          className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900"
         />
+        {fieldErrors.partnershipInterest && (
+          <p id="partner-interest-error" className="mt-1 text-sm text-danger">
+            {fieldErrors.partnershipInterest}
+          </p>
+        )}
       </div>
 
       {error && (
@@ -219,9 +277,9 @@ export function PartnerForm() {
           {fallbackMailto && (
             <a
               href={fallbackMailto}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 hover:underline underline-offset-4"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline underline-offset-4"
             >
-              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+              <Mail className="w-4 h-4" aria-hidden="true" />
               <span>Send partnership inquiry via your email app ({siteConfig.email})</span>
             </a>
           )}
