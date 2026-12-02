@@ -148,18 +148,8 @@ export function Footer() {
               <p>
                 Reg. {siteConfig.registrationNumber} · {siteConfig.location}
               </p>
-              <div className="inline-flex items-center gap-2.5 sm:border-l sm:border-white/15 sm:pl-4">
-                <img
-                  src="/gryntor-technologies-logo.png"
-                  alt=""
-                  width={28}
-                  height={28}
-                  className="h-7 w-7 object-contain"
-                  loading="lazy"
-                />
-                <span className="text-xs text-sand-100/90">
-                  Website by <span className="font-semibold text-white">Gryntor Technologies</span>
-                </span>
+              <div className="sm:border-l sm:border-white/15 sm:pl-4 text-xs text-sand-100/90">
+                Built and designed by <span className="font-semibold text-white">Gryntor Technologies</span>
               </div>
             </div>
           </div>
