@@ -54,7 +54,7 @@ export function ResourcesPage() {
   return (
     <>
       <section className="relative bg-cream overflow-hidden pt-8 pb-10 sm:pt-12 sm:pb-14 md:py-22">
-        <PageBackdrop src={siteImages.educationDesk} />
+        <PageBackdrop src={siteImages.educationDesk} withShader shaderKey="resources-radiance" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Governance & Resources' }]} />
           <div className="max-w-3xl">

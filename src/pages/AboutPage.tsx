@@ -230,7 +230,7 @@ export function AboutPage() {
   return (
     <>
       <section className="relative bg-cream overflow-hidden pt-12 pb-12 md:py-24">
-        <PageBackdrop src={siteImages.communityMeeting} />
+        <PageBackdrop src={siteImages.communityMeeting} withShader shaderKey="about-radiance" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About' }]} />
           <div className="max-w-3xl">

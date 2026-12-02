@@ -6,6 +6,7 @@ interface ShaderBackdropProps {
   frag: string;
   scale?: number;
   className?: string;
+  sessionKey?: string;
 }
 
 const ANIMATION_DURATION_MS = 8000;
@@ -35,6 +36,7 @@ export default function ShaderBackdrop({
   frag,
   scale = 0.5,
   className,
+  sessionKey,
 }: ShaderBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [failed, setFailed] = useState(false);
@@ -50,7 +52,8 @@ export default function ShaderBackdrop({
       typeof document === 'undefined' ? true : document.visibilityState !== 'hidden';
     let contextLost = false;
 
-    const previouslyFrozenTime = frozenSessionTimes.get(frag);
+    const cacheKey = sessionKey ?? frag;
+    const previouslyFrozenTime = frozenSessionTimes.get(cacheKey);
     let isFrozen = previouslyFrozenTime !== undefined;
     let activeElapsedMs = isFrozen ? ANIMATION_DURATION_MS : 0;
     let shaderTime = previouslyFrozenTime ?? 0;
@@ -188,7 +191,7 @@ export default function ShaderBackdrop({
 
         if (activeElapsedMs >= ANIMATION_DURATION_MS) {
           isFrozen = true;
-          frozenSessionTimes.set(frag, shaderTime);
+          frozenSessionTimes.set(cacheKey, shaderTime);
           rafId = null;
           lastTickMs = null;
           return;
@@ -278,7 +281,7 @@ export default function ShaderBackdrop({
       setFailed(true);
       return;
     }
-  }, [frag, scale]);
+  }, [frag, scale, sessionKey]);
 
   if (failed) {
     return null;

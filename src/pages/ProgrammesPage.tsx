@@ -97,7 +97,7 @@ export function ProgrammesPage() {
   return (
     <>
       <section className="relative bg-cream overflow-hidden pt-10 pb-10 md:py-24">
-        <PageBackdrop src={siteImages.caregiverHandsLearning} />
+        <PageBackdrop src={siteImages.caregiverHandsLearning} withShader shaderKey="programmes-radiance" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'What We Do' }]} />
           <div className="max-w-3xl">

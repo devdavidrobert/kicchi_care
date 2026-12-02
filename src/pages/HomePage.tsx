@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ShieldCheck,
@@ -18,6 +18,8 @@ import {
 import { usePageMeta } from '../lib/usePageMeta';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { useShaderEligibility } from '../lib/useShaderEligibility';
+import { cn } from '../lib/utils';
+import auroraFrag from '../shaders/aurora.frag?raw';
 import contoursFrag from '../shaders/contours.frag?raw';
 import { responsiveSrcSets, siteImages } from '../assets/media';
 import { siteConfig } from '../content/siteConfig';
@@ -33,6 +35,26 @@ import { InstitutionCard } from '../components/InstitutionCard';
 import { NewsletterForm } from '../components/NewsletterForm';
 
 const ShaderBackdrop = lazy(() => import('../components/ShaderBackdrop'));
+
+function LandscapeAuroraLayer() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => setVisible(true));
+    return () => window.cancelAnimationFrame(id);
+  }, []);
+
+  return (
+    <ShaderBackdrop
+      frag={auroraFrag}
+      sessionKey="home-stewardship-aurora"
+      className={cn(
+        'absolute inset-0 h-full w-full transition-opacity duration-500',
+        visible ? 'opacity-100' : 'opacity-0'
+      )}
+    />
+  );
+}
 
 const homeCapabilities = [
   {
@@ -95,6 +117,15 @@ export function HomePage() {
 
   const isSm = useMediaQuery('(min-width: 640px)');
   const shaderEligible = useShaderEligibility();
+  const stewardshipImgRef = useRef<HTMLImageElement | null>(null);
+  const [stewardshipImgLoaded, setStewardshipImgLoaded] = useState(false);
+
+  useEffect(() => {
+    if (stewardshipImgRef.current?.complete && stewardshipImgRef.current.naturalWidth > 0) {
+      setStewardshipImgLoaded(true);
+    }
+  }, []);
+
   const displayedFaqs = isSm
     ? siteConfig.donorAndReferrerFaqs
     : siteConfig.donorAndReferrerFaqs.slice(0, 2);
@@ -411,6 +442,7 @@ export function HomePage() {
       <section aria-label="Community stewardship across Kisii highlands" className="bg-white border-y border-brand-900/10">
         <div className="relative h-[220px] sm:h-[280px] md:h-[420px] overflow-hidden bg-brand-950">
           <img
+            ref={stewardshipImgRef}
             src={siteImages.caregiversGarden}
             srcSet={responsiveSrcSets[siteImages.caregiversGarden]}
             sizes="100vw"
@@ -418,8 +450,14 @@ export function HomePage() {
             width={1376}
             height={768}
             loading="lazy"
+            onLoad={() => setStewardshipImgLoaded(true)}
             className="w-full h-full object-cover object-center"
           />
+          {stewardshipImgLoaded && shaderEligible && (
+            <Suspense fallback={null}>
+              <LandscapeAuroraLayer />
+            </Suspense>
+          )}
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-brand-950/88 via-brand-950/32 to-transparent pointer-events-none"

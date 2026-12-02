@@ -24,7 +24,7 @@ export function ReintegrationPage() {
   return (
     <>
       <section className="relative bg-cream overflow-hidden pt-8 pb-10 sm:pt-12 sm:pb-14 md:py-22">
-        <PageBackdrop src={siteImages.socialWorkerVisit} />
+        <PageBackdrop src={siteImages.socialWorkerVisit} withShader shaderKey="reintegration-radiance" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Reintegration & Alternative Care' }]} />
           <div className="max-w-3xl">
