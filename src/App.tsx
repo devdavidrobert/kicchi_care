@@ -6,12 +6,10 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
-import { LanguageProvider } from './context/LanguageContext';
 import { ToastProvider } from './context/ToastContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingReportButton } from './components/FloatingReportButton';
-import { MobileStickyBar } from './components/MobileStickyBar';
 import { ToastViewport } from './components/Toast';
 
 const HomePage = lazy(() =>
@@ -100,23 +98,20 @@ function AppRoutes() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <LanguageProvider>
-        <ToastProvider>
-          <BrowserRouter>
-            <ScrollToTop />
-            <div className="min-h-screen flex flex-col bg-cream text-ink-900">
-              <Header />
-              <main id="main-content" className="flex-1">
-                <AppRoutes />
-              </main>
-              <Footer />
-              <FloatingReportButton />
-              <MobileStickyBar />
-              <ToastViewport />
-            </div>
-          </BrowserRouter>
-        </ToastProvider>
-      </LanguageProvider>
+      <ToastProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <div className="min-h-screen flex flex-col bg-cream text-ink-900">
+            <Header />
+            <main id="main-content" className="flex-1">
+              <AppRoutes />
+            </main>
+            <Footer />
+            <FloatingReportButton />
+            <ToastViewport />
+          </div>
+        </BrowserRouter>
+      </ToastProvider>
     </MotionConfig>
   );
 }

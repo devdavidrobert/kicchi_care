@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu } from 'lucide-react';
 import { siteConfig } from '../content/siteConfig';
-import { useLanguage } from '../context/LanguageContext';
 import { Button } from './Button';
 import { BrandLogo } from './BrandLogo';
 import { MobileMenu } from './MobileMenu';
@@ -16,9 +15,11 @@ interface DropdownItem {
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(() =>
+    typeof window !== 'undefined' ? window.location.pathname === '/' : false
+  );
   const [openMenu, setOpenMenu] = useState<'about' | 'involved' | null>(null);
   const { pathname } = useLocation();
-  const { t } = useLanguage();
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -53,19 +54,61 @@ export function Header() {
     };
   }, [openMenu]);
 
+  useEffect(() => {
+    if (pathname !== '/') {
+      setHeroVisible(false);
+      return;
+    }
+
+    setHeroVisible(true);
+    let intersectionObserver: IntersectionObserver | null = null;
+    let mutationObserver: MutationObserver | null = null;
+
+    const attachToHero = (hero: HTMLElement) => {
+      intersectionObserver = new IntersectionObserver(
+        ([entry]) => setHeroVisible(entry.isIntersecting),
+        { threshold: 0 }
+      );
+      intersectionObserver.observe(hero);
+    };
+
+    const existing = document.getElementById('home-hero');
+    if (existing) {
+      attachToHero(existing);
+    } else {
+      mutationObserver = new MutationObserver(() => {
+        const hero = document.getElementById('home-hero');
+        if (hero) {
+          mutationObserver?.disconnect();
+          attachToHero(hero);
+        }
+      });
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
+    }
+
+    return () => {
+      mutationObserver?.disconnect();
+      intersectionObserver?.disconnect();
+    };
+  }, [pathname]);
+
+  const showHeaderDonate =
+    !pathname.startsWith('/get-involved') &&
+    !pathname.startsWith('/report') &&
+    !(pathname === '/' && heroVisible);
+
   const aboutItems: DropdownItem[] = [
-    { to: '/about', label: t.nav.about, description: 'Coalition story, leadership & governance' },
-    { to: '/programmes', label: t.nav.programmes, description: 'Outreach, education & caregiver support' },
-    { to: '/members', label: t.nav.members, description: 'Registered Kisii County CCIs' },
-    { to: '/reintegration', label: t.nav.reintegration, description: 'Family-first care pathways' },
+    { to: '/about', label: 'About', description: 'Coalition story, leadership & governance' },
+    { to: '/programmes', label: 'What We Do', description: 'Outreach, education & caregiver support' },
+    { to: '/members', label: 'Our Members', description: 'Registered Kisii County CCIs' },
+    { to: '/reintegration', label: 'Reintegration', description: 'Family-first care pathways' },
     { to: '/safeguarding', label: 'Safeguarding (Article 9)', description: 'Zero-tolerance protection policy' },
-    { to: '/report', label: t.nav.reportConcern, description: 'Confidential child protection reporting' },
+    { to: '/report', label: 'Report a concern', description: 'Confidential child protection reporting' },
   ];
 
   const involvedItems: DropdownItem[] = [
-    { to: '/get-involved', label: t.nav.getInvolved, description: 'Donate, partner, or refer a family' },
-    { to: '/volunteer', label: t.nav.volunteer, description: 'Vetted volunteer roles & application' },
-    { to: '/get-involved#donate', label: t.nav.donate, description: 'M-Pesa Paybill & KCB Bank details' },
+    { to: '/get-involved', label: 'Get Involved', description: 'Donate, partner, or refer a family' },
+    { to: '/volunteer', label: 'Volunteer', description: 'Vetted volunteer roles & application' },
   ];
 
   const isAboutActive = ['/about', '/programmes', '/members', '/reintegration', '/safeguarding', '/report'].some(
@@ -91,13 +134,13 @@ export function Header() {
         }`}
       >
         <div
-          className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-6 transition-[height] duration-300 ${
+          className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-6 transition-[height] duration-300 ${
             scrolled ? 'h-14 md:h-[60px]' : 'h-16 md:h-[72px]'
           }`}
         >
           {/* Zone 1: Unified Brand Lockup */}
-          <Link to="/" className="group inline-flex items-center">
-            <BrandLogo tone="light" compact={scrolled} />
+          <Link to="/" className="group inline-flex items-center min-w-0">
+            <BrandLogo tone="light" compact={scrolled} showSubtitle={!scrolled} />
           </Link>
 
           {/* Zone 2: Grouped 5-link Navigation (visible from lg: 1024px+ laptops) */}
@@ -114,7 +157,7 @@ export function Header() {
                   : 'text-ink-700 border-transparent hover:text-brand-700 hover:border-brand-500/40'
               }`}
             >
-              {t.nav.home}
+              Home
             </Link>
 
             {/* About Dropdown */}
@@ -134,7 +177,7 @@ export function Header() {
                     : 'text-ink-700 border-transparent hover:text-brand-700'
                 }`}
               >
-                <span>{t.nav.about}</span>
+                <span>About</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     openMenu === 'about' ? 'rotate-180' : ''
@@ -191,7 +234,7 @@ export function Header() {
                     : 'text-ink-700 border-transparent hover:text-brand-700'
                 }`}
               >
-                <span>{t.nav.getInvolved}</span>
+                <span>Get Involved</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     openMenu === 'involved' ? 'rotate-180' : ''
@@ -250,20 +293,22 @@ export function Header() {
                   : 'text-ink-700 border-transparent hover:text-brand-700 hover:border-brand-500/40'
               }`}
             >
-              {t.nav.contact}
+              Contact
             </Link>
           </nav>
 
-          {/* Zone 3: Language Switcher + Primary Action & Mobile Menu Button */}
+          {/* Zone 3: Primary Action & Mobile Menu Button */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <Button
-              to="/get-involved#donate"
-              variant="donate"
-              size="sm"
-              className="hidden sm:inline-flex"
-            >
-              {t.nav.donate}
-            </Button>
+            {showHeaderDonate && (
+              <Button
+                to="/get-involved#donate"
+                variant="donate"
+                size="sm"
+                className="hidden sm:inline-flex"
+              >
+                Donate
+              </Button>
+            )}
             <button
               type="button"
               onClick={() => setMobileOpen(true)}

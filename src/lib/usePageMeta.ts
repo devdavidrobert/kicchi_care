@@ -4,14 +4,14 @@ const SITE_ORIGIN = 'https://www.kicchi.org';
 
 export function usePageMeta(title: string, description: string) {
   useEffect(() => {
-    document.title = `${title} | KICCHI-Care Kisii`;
+    document.title = `${title} | KICCHI CARE Reform and Reintegration CBO`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute('content', description);
     }
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) {
-      ogTitle.setAttribute('content', `${title} | KICCHI-Care Kisii`);
+      ogTitle.setAttribute('content', `${title} | KICCHI CARE Reform and Reintegration CBO`);
     }
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) {

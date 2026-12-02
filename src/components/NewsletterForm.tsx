@@ -40,7 +40,7 @@ export function NewsletterForm() {
   if (subscribed) {
     return (
       <p className="inline-block rounded-full bg-brand-700 px-5 py-3 text-sm font-medium text-white">
-        Thank you for subscribing to KICCHI-Care updates.
+        Thank you for subscribing to KICCHI CARE updates.
       </p>
     );
   }
@@ -64,6 +64,7 @@ export function NewsletterForm() {
         <input
           id="newsletter-email"
           type="email"
+          autoComplete="email"
           required
           value={email}
           onChange={(e) => {

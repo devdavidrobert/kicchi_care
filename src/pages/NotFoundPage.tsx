@@ -4,7 +4,7 @@ import { Button } from '../components/Button';
 import { PageBackdrop } from '../components/PageBackdrop';
 
 export function NotFoundPage() {
-  usePageMeta('Page Not Found', 'The page you requested could not be found on KICCHI-Care.');
+  usePageMeta('Page Not Found', 'The page you requested could not be found on KICCHI CARE.');
 
   return (
     <section className="relative bg-cream overflow-hidden py-20 md:py-28">

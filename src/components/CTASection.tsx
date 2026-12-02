@@ -1,5 +1,6 @@
 import React from 'react';
 import { responsiveSrcSets, siteImages } from '../assets/media';
+import { useMediaQuery } from '../lib/useMediaQuery';
 import { KitengePatternOverlay } from './illustrations/EditorialIllustrations';
 
 interface CTASectionProps {
@@ -9,19 +10,23 @@ interface CTASectionProps {
 }
 
 export function CTASection({ title, description, children }: CTASectionProps) {
+  const isMd = useMediaQuery('(min-width: 768px)');
+
   return (
-    <section className="relative bg-brand-800 text-white py-20 md:py-24 overflow-hidden">
-      <img
-        src={siteImages.ctaLandscape}
-        srcSet={responsiveSrcSets[siteImages.ctaLandscape]}
-        sizes="100vw"
-        alt=""
-        aria-hidden="true"
-        width={1376}
-        height={768}
-        loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-40 pointer-events-none select-none"
-      />
+    <section className="relative bg-brand-800 text-white py-12 md:py-24 overflow-hidden">
+      {isMd && (
+        <img
+          src={siteImages.ctaLandscape}
+          srcSet={responsiveSrcSets[siteImages.ctaLandscape]}
+          sizes="100vw"
+          alt=""
+          aria-hidden="true"
+          width={1376}
+          height={768}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-40 pointer-events-none select-none"
+        />
+      )}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-b from-brand-900/80 via-brand-900/70 to-brand-950/85 pointer-events-none"

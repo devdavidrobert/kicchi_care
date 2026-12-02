@@ -10,7 +10,7 @@ export function ToastViewport() {
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] sm:bottom-5 right-4 z-50 flex flex-col gap-3 max-w-sm w-[calc(100vw-2rem)]"
+      className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:bottom-18 right-4 z-50 flex flex-col gap-3 max-w-sm w-[calc(100vw-2rem)]"
     >
       {toasts.map((toast) => {
         const icon =

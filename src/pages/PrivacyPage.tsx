@@ -1,19 +1,15 @@
-import { siteImages } from '../assets/media';
 import { usePageMeta } from '../lib/usePageMeta';
 import { siteConfig } from '../content/siteConfig';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { Card } from '../components/Card';
-import { PageBackdrop } from '../components/PageBackdrop';
 
 export function PrivacyPage() {
   usePageMeta(
     'Privacy & Data Protection',
-    'KICCHI-Care privacy notice and cookie statement aligned to the Kenya Data Protection Act, 2019.'
+    'KICCHI CARE privacy notice and cookie statement aligned to the Kenya Data Protection Act, 2019.'
   );
 
   return (
-    <section className="relative bg-cream overflow-hidden pt-10 pb-16 md:py-16">
-      <PageBackdrop src={siteImages.sanctuaryGrove} scrim="soft" />
+    <section className="relative bg-cream overflow-hidden pt-10 pb-14 md:py-16">
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Privacy & Data Protection' }]} />
 
@@ -30,7 +26,7 @@ export function PrivacyPage() {
           <div className="space-y-4 text-sm md:text-base text-ink-700 leading-relaxed">
             <h2 className="text-xl font-semibold text-ink-900 pt-2">1. Who we are</h2>
             <p>
-              {siteConfig.organizationName} (“KICCHI-Care”), located in {siteConfig.location}, acts as data controller for personal data submitted through this website.
+              {siteConfig.organizationName} (“KICCHI CARE”), located in {siteConfig.location}, acts as data controller for personal data submitted through this website.
             </p>
 
             <h2 className="text-xl font-semibold text-ink-900 pt-2">2. What information we collect</h2>
@@ -50,7 +46,7 @@ export function PrivacyPage() {
 
             <h2 className="text-xl font-semibold text-ink-900 pt-2">5. Cookies and analytics</h2>
             <p>
-              This site is designed to run without intrusive advertising cookies. Essential session preferences (such as language choice) remain local to your browser. If privacy-friendly analytics are enabled in production, they operate without cross-site tracking.
+              This site runs without intrusive advertising, third-party analytics trackers, or cross-site tracking cookies.
             </p>
 
             <h2 className="text-xl font-semibold text-ink-900 pt-2">6. Your rights &amp; contact</h2>
@@ -58,10 +54,6 @@ export function PrivacyPage() {
               Under the Kenya Data Protection Act, 2019, you may request access to, correction of, or deletion of personal data we hold about you by contacting {siteConfig.email}.
             </p>
           </div>
-
-          <Card className="bg-sand-100 border-clay-600/25 p-4 text-sm text-ink-900">
-            Pre-launch notice: Have this policy reviewed by qualified Kenyan legal counsel before publishing live.
-          </Card>
         </div>
       </div>
     </section>

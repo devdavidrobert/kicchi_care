@@ -66,7 +66,7 @@ export function PartnerForm() {
       setFallbackMailto(
         buildMailtoHref(
           siteConfig.email,
-          `[KICCHI-Care Partnership] ${parsed.data.organisationName}`,
+          `[KICCHI CARE Partnership] ${parsed.data.organisationName}`,
           [
             `Organisation: ${parsed.data.organisationName}`,
             `Type: ${parsed.data.organisationType}`,
@@ -131,6 +131,7 @@ export function PartnerForm() {
           <input
             id="partner-org"
             type="text"
+            autoComplete="organization"
             required
             value={organisationName}
             onChange={(e) => {
@@ -183,6 +184,7 @@ export function PartnerForm() {
           <input
             id="partner-person"
             type="text"
+            autoComplete="name"
             required
             value={contactPerson}
             onChange={(e) => {
@@ -206,6 +208,7 @@ export function PartnerForm() {
           <input
             id="partner-email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => {
@@ -229,6 +232,7 @@ export function PartnerForm() {
           <input
             id="partner-phone"
             type="tel"
+            autoComplete="tel"
             required
             value={phone}
             onChange={(e) => {

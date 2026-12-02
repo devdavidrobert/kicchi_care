@@ -43,7 +43,7 @@ export async function handleContactSubmission(rawBody: unknown): Promise<Handler
     const result = await dispatchEmail({
       to: contactTo,
       replyTo: parsed.data.email,
-      subject: `[KICCHI-Care Contact] ${parsed.data.subject}`,
+      subject: `[KICCHI CARE Contact] ${parsed.data.subject}`,
       text: [
         `Name: ${parsed.data.name}`,
         `Email: ${parsed.data.email}`,
@@ -60,7 +60,7 @@ export async function handleContactSubmission(rawBody: unknown): Promise<Handler
           ok: false,
           code: 'EMAIL_NOT_CONFIGURED',
           recipient: contactTo,
-          error: `Online email delivery is not configured on the server yet. Please email us directly at ${contactTo} or use the email app button below.`,
+          error: `Direct online submission is currently unavailable. Please email us directly at ${contactTo} or use the email app button below.`,
         },
       };
     }
@@ -69,7 +69,7 @@ export async function handleContactSubmission(rawBody: unknown): Promise<Handler
       body: {
         ok: true,
         mode: result.mode,
-        message: 'Thank you. Your message has been received by the KICCHI-Care office.',
+        message: 'Thank you. Your message has been received by the KICCHI CARE office.',
       },
     };
   } catch (err) {
@@ -102,7 +102,7 @@ export async function handleVolunteerSubmission(rawBody: unknown): Promise<Handl
     const result = await dispatchEmail({
       to: contactTo,
       replyTo: parsed.data.email,
-      subject: `[KICCHI-Care Volunteer Application] ${parsed.data.name}`,
+      subject: `[KICCHI CARE Volunteer Application] ${parsed.data.name}`,
       text: [
         `Applicant: ${parsed.data.name}`,
         `Phone: ${parsed.data.phone}`,
@@ -124,7 +124,7 @@ export async function handleVolunteerSubmission(rawBody: unknown): Promise<Handl
           ok: false,
           code: 'EMAIL_NOT_CONFIGURED',
           recipient: contactTo,
-          error: `Online email delivery is not configured on the server yet. Please email your application to ${contactTo} or use the email app button below.`,
+          error: `Direct online submission is currently unavailable. Please email your application to ${contactTo} or use the email app button below.`,
         },
       };
     }
@@ -166,7 +166,7 @@ export async function handlePartnerSubmission(rawBody: unknown): Promise<Handler
     const result = await dispatchEmail({
       to: contactTo,
       replyTo: parsed.data.email,
-      subject: `[KICCHI-Care Partnership] ${parsed.data.organisationName}`,
+      subject: `[KICCHI CARE Partnership] ${parsed.data.organisationName}`,
       text: [
         `Organisation: ${parsed.data.organisationName}`,
         `Type: ${parsed.data.organisationType}`,
@@ -185,7 +185,7 @@ export async function handlePartnerSubmission(rawBody: unknown): Promise<Handler
           ok: false,
           code: 'EMAIL_NOT_CONFIGURED',
           recipient: contactTo,
-          error: `Online email delivery is not configured on the server yet. Please email ${contactTo} directly or use the email app button below.`,
+          error: `Direct online submission is currently unavailable. Please email ${contactTo} directly or use the email app button below.`,
         },
       };
     }
@@ -246,7 +246,7 @@ export async function handleReportSubmission(rawBody: unknown): Promise<HandlerR
           ok: false,
           code: 'EMAIL_NOT_CONFIGURED',
           recipient: safeguardingTo,
-          error: `Online safeguarding email delivery is not configured yet. If a child is in immediate danger, call Childline Kenya on 116 or contact ${safeguardingTo} directly.`,
+          error: `Direct online safeguarding delivery is currently unavailable. If a child is in immediate danger, call Childline Kenya on 116 or contact ${safeguardingTo} directly.`,
         },
       };
     }
@@ -289,7 +289,7 @@ export async function handleNewsletterSubmission(rawBody: unknown): Promise<Hand
   try {
     const result = await dispatchEmail({
       to: contactTo,
-      subject: `[KICCHI-Care Newsletter Signup]`,
+      subject: `[KICCHI CARE Newsletter Signup]`,
       text: `New newsletter subscription request: ${parsed.data.email}`,
     });
     if (!result.delivered) {
@@ -299,7 +299,7 @@ export async function handleNewsletterSubmission(rawBody: unknown): Promise<Hand
           ok: false,
           code: 'EMAIL_NOT_CONFIGURED',
           recipient: contactTo,
-          error: `Newsletter email delivery is not configured yet. Please email ${contactTo} to join our mailing list.`,
+          error: `Online newsletter signup is currently unavailable. Please email ${contactTo} to join our mailing list.`,
         },
       };
     }
@@ -308,7 +308,7 @@ export async function handleNewsletterSubmission(rawBody: unknown): Promise<Hand
       body: {
         ok: true,
         mode: result.mode,
-        message: 'Thank you for subscribing to KICCHI-Care coalition updates.',
+        message: 'Thank you for subscribing to KICCHI CARE coalition updates.',
       },
     };
   } catch (err) {
@@ -337,7 +337,7 @@ export async function handleReceiptRequestSubmission(rawBody: unknown): Promise<
     const result = await dispatchEmail({
       to: contactTo,
       replyTo: parsed.data.email,
-      subject: `[KICCHI-Care Donation Receipt Request] ${parsed.data.donorName}`,
+      subject: `[KICCHI CARE Donation Receipt Request] ${parsed.data.donorName}`,
       text: [
         `Donor Name: ${parsed.data.donorName}`,
         `Email: ${parsed.data.email}`,
@@ -354,7 +354,7 @@ export async function handleReceiptRequestSubmission(rawBody: unknown): Promise<
           ok: false,
           code: 'EMAIL_NOT_CONFIGURED',
           recipient: contactTo,
-          error: `Online email delivery is not configured yet. Please email your receipt details to ${contactTo} or use the email app button below.`,
+          error: `Direct online submission is currently unavailable. Please email your receipt details to ${contactTo} or use the email app button below.`,
         },
       };
     }

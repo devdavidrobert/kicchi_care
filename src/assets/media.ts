@@ -25,8 +25,8 @@ import familySupportWorkshopSmall from './images/family-support-workshop-640w.we
 
 import bishopRobertPortrait from './portraits/bishop-robert-nyamwange.webp';
 import benterOgwesoPortrait from './portraits/benter-ogweso.webp';
-import marySamuelPortrait from './portraits/mary-samuel.webp';
-import richardMogendiPortrait from './portraits/richard-mogendi.webp';
+import marySamuelPortrait from './images/mary_samuel_official_1796244702847.jpg';
+import richardMogendiPortrait from './images/richard_mogendi_official_1796244703014.jpg';
 
 export const siteImages = {
   heroBackdrop,

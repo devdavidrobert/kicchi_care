@@ -13,7 +13,7 @@ export const coalitionFoundingStatement = {
   eyebrow: 'Founded by Kisii County Charitable Children’s Institutions Managers',
   title: 'A coalition co-founded by Kisii County CCI Managers',
   description:
-    'KICCHI-Care was founded collectively by Kisii County Charitable Children’s Institutions (CCIs) Managers—uniting institutional leaders, social workers, and caregivers as Co-Founders committed to child safeguarding, care reform, and safe family reintegration.',
+    'KICCHI CARE was founded collectively by Kisii County Charitable Children’s Institutions (CCIs) Managers—uniting institutional leaders, social workers, and caregivers as Co-Founders committed to child safeguarding, care reform, and safe family reintegration.',
 };
 
 export const founderBiography = {
@@ -22,11 +22,11 @@ export const founderBiography = {
   title: 'Co-Founder & Chairperson · Director, Keumbu Rehema Children’s Home',
   photo: leadershipPortraits.bishopRobert,
   summary:
-    'Bishop Robert Nyamwange is a Kenyan spiritual leader, educator, and social entrepreneur committed to transforming lives through ministry, education, and humanitarian service. Alongside fellow Kisii County Charitable Children’s Institutions Managers who co-founded KICCHI-Care, he brings more than 25 years of experience in humanitarian, charitable, community work, philanthropy, and social development across non-profit sectors.',
+    'Bishop Robert Nyamwange is a Kenyan spiritual leader, educator, and social entrepreneur committed to transforming lives through ministry, education, and humanitarian service. Alongside fellow Kisii County Charitable Children’s Institutions Managers who co-founded KICCHI CARE, he brings more than 25 years of experience in humanitarian, charitable, community work, philanthropy, and social development across non-profit sectors.',
   closingNote:
     'Bishop Robert Nyamwange continues to inspire and serve his community with dedication, blending sound theological training with practical sociology and a deep heart for children and families in need of care and protection.',
   roles: [
-    'Co-Founder & Chairperson – KICCHI-Care (Kisii County CCI Managers Coalition)',
+    'Co-Founder & Chairperson – KICCHI CARE (Kisii County CCI Managers Coalition)',
     'Founder and Director – Keumbu Rehema Children’s Home (since 2006)',
     'Founder and Director – Emmanuel Lights School (since 2002)',
     'Co-founder and Former Chairman – Kisii County House of Bishops',
@@ -50,13 +50,13 @@ export const benterBiography = {
     'Co-Founder · Institution Administrator & Social Worker · 17 Years Serving Children in Residential Care & Leading Reintegration Transitions',
   photo: leadershipPortraits.benterOgweso,
   summary:
-    'Benter Odhiambo Ogweso is a Co-Founder of KICCHI-Care and a dedicated Administrator and Social Worker who has spent the past 17 years supporting, protecting, and nurturing vulnerable children within residential care. In her dual capacity, she bridges direct child protection casework with operational management to uphold high safeguarding standards and smooth transitions toward family-based care.',
+    'Benter Odhiambo Ogweso is a Co-Founder of KICCHI CARE and a dedicated Administrator and Social Worker who has spent the past 17 years supporting, protecting, and nurturing vulnerable children within residential care. In her dual capacity, she bridges direct child protection casework with operational management to uphold high safeguarding standards and smooth transitions toward family-based care.',
   details:
     'She manages daily care routines, facilitates psychosocial support, and ensures every child’s holistic needs are met. Her work spans individual case management, family tracing and reunification (FTR), psychosocial support, and post-placement monitoring, alongside institutional administration, staff supervision, regulatory compliance, and stakeholder coordination.',
   closingNote:
     'Committed to national Care Reform goals, she focuses on strengthening families, preparing caregivers, and transforming institutional operations so every child grows up in a safe, supportive family environment.',
   roles: [
-    'Co-Founder – KICCHI-Care (Kisii County CCI Managers Coalition)',
+    'Co-Founder – KICCHI CARE (Kisii County CCI Managers Coalition)',
     'Administrator & Social Worker – Home of Grace Care Centre, Kiogoro, Kisii, Kenya',
     '17 Years in Residential Child Care, Case Management & Family Tracing and Reunification (FTR)',
     'Care Reform Advocate & Post-Placement Monitoring Lead',
@@ -75,7 +75,7 @@ export const marySamuelBiography = {
     'Co-Founder & Secretary · Social Worker & Manager · 26 Years Serving Children in Residential Care & Reintegration',
   photo: leadershipPortraits.marySamuel,
   summary:
-    'Mary Samuel is a Co-Founder of KICCHI-Care, Coalition Secretary, and a dedicated Social Worker and Manager with 26 years of experience serving children in residential care and leading multidisciplinary teams through care reform transitions. Combining frontline social work expertise with strategic management, she oversees child safeguarding, case management quality, and operational planning to ensure every child’s best interests remain at the centre of service delivery.',
+    'Mary Samuel is a Co-Founder of KICCHI CARE, Coalition Secretary, and a dedicated Social Worker and Manager with 26 years of experience serving children in residential care and leading multidisciplinary teams through care reform transitions. Combining frontline social work expertise with strategic management, she oversees child safeguarding, case management quality, and operational planning to ensure every child’s best interests remain at the centre of service delivery.',
   details:
     'Her leadership covers family tracing and reunification (FTR), individual care planning, staff capacity building, budgeting, and compliance with national child protection standards, including the Children Act and Directorate of Children Services (DCS) guidelines. She is committed to advancing family- and community-based care by empowering caregivers, strengthening local referral networks, and guiding sustainable institutional transformation.',
   institutionHeading: 'Social Worker / Manager — Hope Center Kiamokama, Kisii, Kenya (2000 – Present · 26 Years)',
@@ -99,11 +99,11 @@ export const richardAndHylineBiography = {
   institution: 'Faithful Children’s Home · Kisii County (Est. 2005)',
   photo: leadershipPortraits.richardMogendi,
   summary:
-    'Richard Mogendi is the founder of Faithful Children’s Home, where he has dedicated over two decades to nurturing and supporting children since establishing the home in 2005 alongside his wife Hyline Mogendi (theologian, administrator, and social scientist). As a Co-Founder of KICCHI-Care alongside fellow Kisii County Charitable Children’s Institutions Managers, he brings compassion, practical problem-solving, and family-centred care to the coalition.',
+    'Richard Mogendi is the founder of Faithful Children’s Home, where he has dedicated over two decades to nurturing and supporting children since establishing the home in 2005 alongside his wife Hyline Mogendi (theologian, administrator, and social scientist). As a Co-Founder of KICCHI CARE alongside fellow Kisii County Charitable Children’s Institutions Managers, he brings compassion, practical problem-solving, and family-centred care to the coalition.',
   details:
     'Alongside his work in child care, he has served as a pastor since 2002, bringing a strong foundation of compassion, guidance, and community leadership to everything he does. Before stepping into full-time ministry and child welfare, he earned a trade certificate in motor vehicle mechanics—a practical background that reflects his hands-on, problem-solving approach to care and leadership. Above all, he is a proud father of four, a role that deeply shapes his commitment to creating a safe, loving, and supportive environment for every child.',
   roles: [
-    'Co-Founder – KICCHI-Care (Kisii County CCI Managers Coalition)',
+    'Co-Founder – KICCHI CARE (Kisii County CCI Managers Coalition)',
     'Founder – Faithful Children’s Home, Kisii County (Established 2005; co-led with Hyline Mogendi)',
     'Pastor – Community Ministry & Spiritual Leadership (since 2002)',
     'Proud Father of Four · Child Welfare Advocate',

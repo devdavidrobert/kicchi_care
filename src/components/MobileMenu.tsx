@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { Button } from './Button';
-import { useLanguage } from '../context/LanguageContext';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -11,7 +10,6 @@ interface MobileMenuProps {
 
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const { pathname } = useLocation();
-  const { t } = useLanguage();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -29,17 +27,17 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   if (!isOpen) return null;
 
   const navLinks = [
-    { to: '/', label: t.nav.home },
-    { to: '/about', label: t.nav.about },
-    { to: '/programmes', label: t.nav.programmes },
-    { to: '/volunteer', label: t.nav.volunteer },
-    { to: '/members', label: t.nav.members },
-    { to: '/reintegration', label: t.nav.reintegration },
+    { to: '/', label: 'Home' },
+    { to: '/about', label: 'About' },
+    { to: '/programmes', label: 'What We Do' },
+    { to: '/volunteer', label: 'Volunteer' },
+    { to: '/members', label: 'Our Members' },
+    { to: '/reintegration', label: 'Reintegration' },
     { to: '/safeguarding', label: 'Safeguarding (Article 9)' },
-    { to: '/report', label: t.nav.reportConcern },
-    { to: '/get-involved', label: t.nav.getInvolved },
+    { to: '/report', label: 'Report a concern' },
+    { to: '/get-involved', label: 'Get Involved' },
     { to: '/resources', label: 'Resources' },
-    { to: '/contact', label: t.nav.contact },
+    { to: '/contact', label: 'Contact' },
   ];
 
   return (
@@ -51,18 +49,16 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     >
       <div className="flex items-center justify-between px-5 py-4 border-b border-white/15">
         <span className="font-[var(--font-display)] text-lg font-medium tracking-tight">
-          KICCHI-Care
+          KICCHI CARE
         </span>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close navigation menu"
-            className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
-          >
-            <X className="w-6 h-6" aria-hidden="true" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close navigation menu"
+          className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+        >
+          <X className="w-6 h-6" aria-hidden="true" />
+        </button>
       </div>
 
       <nav className="flex-1 px-5 py-6 flex flex-col gap-1" aria-label="Mobile primary navigation">
@@ -87,11 +83,13 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         })}
       </nav>
 
-      <div className="p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-white/15 flex flex-col gap-3">
-        <Button to="/get-involved#donate" variant="donate" size="lg" className="w-full" onClick={onClose}>
-          {t.nav.donate}
-        </Button>
-      </div>
+      {!pathname.startsWith('/get-involved') && !pathname.startsWith('/report') && (
+        <div className="p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-white/15 flex flex-col gap-3">
+          <Button to="/get-involved#donate" variant="donate" size="lg" className="w-full" onClick={onClose}>
+            Donate
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

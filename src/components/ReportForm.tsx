@@ -99,7 +99,13 @@ export function ReportForm() {
             </p>
             <p className="mt-3 text-sm text-ink-700">
               If a child is in immediate danger, please call local emergency services or Childline Kenya on{' '}
-              <strong className="text-ink-900">116</strong> right away.
+              <a
+                href={`tel:${siteConfig.childlineNumber}`}
+                className="font-semibold text-ink-900 underline underline-offset-4"
+              >
+                {siteConfig.childlineNumber}
+              </a>{' '}
+              right away.
             </p>
             <Button
               type="button"
@@ -117,7 +123,7 @@ export function ReportForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-5" autoComplete="off" noValidate>
       <input
         type="text"
         name="website"
@@ -172,6 +178,7 @@ export function ReportForm() {
           <input
             id="report-location"
             type="text"
+            autoComplete="off"
             required
             value={location}
             onChange={(e) => {
@@ -233,6 +240,7 @@ export function ReportForm() {
               <input
                 id="report-name"
                 type="text"
+                autoComplete="off"
                 value={reporterName}
                 onChange={(e) => setReporterName(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
@@ -245,6 +253,7 @@ export function ReportForm() {
               <input
                 id="report-contact"
                 type="text"
+                autoComplete="off"
                 value={reporterContact}
                 onChange={(e) => setReporterContact(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"

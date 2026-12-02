@@ -1,4 +1,5 @@
 import { responsiveSrcSets } from '../assets/media';
+import { useMediaQuery } from '../lib/useMediaQuery';
 
 interface PageBackdropProps {
   src: string;
@@ -6,6 +7,9 @@ interface PageBackdropProps {
 }
 
 export function PageBackdrop({ src, scrim = 'standard' }: PageBackdropProps) {
+  const isDesktopOrTablet = useMediaQuery('(min-width: 768px)');
+  if (!isDesktopOrTablet) return null;
+
   return (
     <>
       <img

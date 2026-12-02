@@ -5,6 +5,7 @@
  * All visual scenes below are custom-crafted vector illustrations depicting
  * hands, protective homes, Kisii County hills, caregivers, and community care.
  */
+import { useMediaQuery } from '../../lib/useMediaQuery';
 
 export function HeroCommunityIllustration({ className = '' }: { className?: string }) {
   return (
@@ -85,6 +86,9 @@ export function HeroCommunityIllustration({ className = '' }: { className?: stri
 }
 
 export function KitengePatternOverlay({ className = '' }: { className?: string }) {
+  const isMd = useMediaQuery('(min-width: 768px)');
+  if (!isMd) return null;
+
   return (
     <svg
       aria-hidden="true"

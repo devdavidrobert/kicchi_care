@@ -29,8 +29,8 @@ export async function dispatchEmail(options: EmailDispatchOptions): Promise<Emai
   const from =
     process.env.MAIL_FROM?.trim() ||
     (process.env.SMTP_USER?.trim()
-      ? `KICCHI-Care Website <${process.env.SMTP_USER.trim()}>`
-      : 'KICCHI-Care Website <noreply@mail.kicchi.org>');
+      ? `KICCHI CARE Website <${process.env.SMTP_USER.trim()}>`
+      : 'KICCHI CARE Website <noreply@mail.kicchi.org>');
 
   const resendKey = process.env.RESEND_API_KEY?.trim();
 

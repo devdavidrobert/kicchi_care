@@ -87,7 +87,7 @@ export const programmes: ProgrammeItem[] = [
     shortDescription:
       'Shared coalition standards ensuring every staff member and volunteer upholds Article 9 safeguarding.',
     fullDescription:
-      'KICCHI-Care runs mandatory induction and refresher workshops for institution staff, board members, and volunteers covering Kenya’s Children Act, zero-tolerance safeguarding, confidentiality, and safe conduct.',
+      'KICCHI CARE runs mandatory induction and refresher workshops for institution staff, board members, and volunteers covering Kenya’s Children Act, zero-tolerance safeguarding, confidentiality, and safe conduct.',
     howToGetHelp:
       'Registered CCIs in Kisii County seeking staff safeguarding orientation can join the quarterly coalition training calendar.',
     howToSupport:
@@ -101,7 +101,7 @@ export const programmes: ProgrammeItem[] = [
     shortDescription:
       'Transparent, lawful fundraising and multi-sector coordination to sustain care reform in Kisii.',
     fullDescription:
-      'By coordinating as a coalition rather than in isolation, KICCHI-Care pools expertise, reduces duplication, engages grant-makers responsibly, and channels community generosity directly to verified family and child programmes.',
+      'By coordinating as a coalition rather than in isolation, KICCHI CARE pools expertise, reduces duplication, engages grant-makers responsibly, and channels community generosity directly to verified family and child programmes.',
     howToGetHelp:
       'Organisations wishing to co-design a Kisii County child welfare initiative can contact the Executive Committee.',
     howToSupport:

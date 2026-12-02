@@ -15,31 +15,31 @@ const template = fs.readFileSync(templatePath, 'utf8');
 const routes = [
   {
     route: '/about',
-    title: 'About KICCHI-Care | KICCHI-Care Kisii',
+    title: 'About KICCHI CARE | KICCHI CARE Reform and Reintegration CBO',
     description:
-      'Learn about KICCHI-Care Reform and Reintegration Kisii: our coalition story, vision, mission, Executive Committee leadership, and constitutional objectives.',
+      'Learn about KICCHI CARE Reform and Reintegration CBO: our coalition story, vision, mission, Executive Committee leadership, and constitutional objectives.',
     ogImage: '/og/about.jpg',
     heading: 'A united coalition for children and families in Kisii County',
   },
   {
     route: '/programmes',
-    title: 'What We Do | KICCHI-Care Kisii',
+    title: 'What We Do | KICCHI CARE Reform and Reintegration CBO',
     description:
-      'Explore KICCHI-Care programmes across Kisii County: community outreach, family assessment, educational referrals, mentorship, reintegration follow-up, and safeguarding training.',
+      'Explore KICCHI CARE programmes across Kisii County: community outreach, family assessment, educational referrals, mentorship, reintegration follow-up, and safeguarding training.',
     ogImage: '/og/programmes.jpg',
     heading: 'Coordinated care, family support, and reintegration services',
   },
   {
     route: '/members',
-    title: 'Member Institutions Directory | KICCHI-Care Kisii',
+    title: 'Member Institutions Directory | KICCHI CARE Reform and Reintegration CBO',
     description:
-      'Browse registered Kisii County Charitable Children’s Institutions in the KICCHI-Care coalition by sub-county, service, or age group.',
+      'Browse registered Kisii County Charitable Children’s Institutions in the KICCHI CARE coalition by sub-county, service, or age group.',
     ogImage: '/og/members.jpg',
     heading: 'Registered member institutions across Kisii County',
   },
   {
     route: '/members/keumbu-children-home',
-    title: 'Keumbu Children Home | KICCHI-Care Kisii',
+    title: 'Keumbu Children Home | KICCHI CARE Reform and Reintegration CBO',
     description:
       'Keumbu Children Home in Nyaribari Chache, Kisii County. Registered Charitable Children’s Institution providing temporary care, family tracing, and reintegration support.',
     ogImage: '/og/members.jpg',
@@ -47,7 +47,7 @@ const routes = [
   },
   {
     route: '/members/home-of-grace-care-centre',
-    title: 'Home of Grace Care Centre | KICCHI-Care Kisii',
+    title: 'Home of Grace Care Centre | KICCHI CARE Reform and Reintegration CBO',
     description:
       'Home of Grace Care Centre in Kiogoro Ward, Nyaribari Chache. Collaborating CCI offering family strengthening, school continuity, and social work follow-up.',
     ogImage: '/og/members.jpg',
@@ -55,7 +55,7 @@ const routes = [
   },
   {
     route: '/members/hope-center-kiamokama',
-    title: 'Hope Center Kiamokama | KICCHI-Care Kisii',
+    title: 'Hope Center Kiamokama | KICCHI CARE Reform and Reintegration CBO',
     description:
       'Hope Center Kiamokama in Nyaribari Masaba Sub-County. Supporting education, family tracing, and safe alternative care alongside DCS officers.',
     ogImage: '/og/members.jpg',
@@ -63,7 +63,7 @@ const routes = [
   },
   {
     route: '/members/faithful-children-home',
-    title: 'Faithful Children Home | KICCHI-Care Kisii',
+    title: 'Faithful Children Home | KICCHI CARE Reform and Reintegration CBO',
     description:
       'Faithful Children Home in Kisii Central. Co-founding coalition member advancing child protection, education access, and safe reintegration.',
     ogImage: '/og/members.jpg',
@@ -71,55 +71,55 @@ const routes = [
   },
   {
     route: '/reintegration',
-    title: 'Reintegration & Alternative Care | KICCHI-Care Kisii',
+    title: 'Reintegration & Alternative Care | KICCHI CARE Reform and Reintegration CBO',
     description:
-      'How KICCHI-Care prioritises family-first care, safe reunification, alternative family care options under Kenyan law, and caregiver support.',
+      'How KICCHI CARE prioritises family-first care, safe reunification, alternative family care options under Kenyan law, and caregiver support.',
     ogImage: '/og/reintegration.jpg',
     heading: 'Safe reintegration and family-based alternative care',
   },
   {
     route: '/get-involved',
-    title: 'Get Involved & Donate | KICCHI-Care Kisii',
+    title: 'Get Involved & Donate | KICCHI CARE Reform and Reintegration CBO',
     description:
       'Support children and families in Kisii County via M-Pesa Paybill 522522 or KCB Bank transfer, partner as a school or church, or volunteer with safeguarding vetting.',
     ogImage: '/og/get-involved.jpg',
-    heading: 'Ways to support KICCHI-Care in Kisii County',
+    heading: 'Ways to support KICCHI CARE in Kisii County',
   },
   {
     route: '/volunteer',
-    title: 'Volunteer With Us | KICCHI-Care Kisii',
+    title: 'Volunteer With Us | KICCHI CARE Reform and Reintegration CBO',
     description:
-      'Apply to volunteer with KICCHI-Care member institutions in Kisii County. All roles require safeguarding orientation and background vetting.',
+      'Apply to volunteer with KICCHI CARE member institutions in Kisii County. All roles require safeguarding orientation and background vetting.',
     ogImage: '/og/get-involved.jpg',
-    heading: 'Vetted volunteering with KICCHI-Care',
+    heading: 'Vetted volunteering with KICCHI CARE',
   },
   {
     route: '/resources',
-    title: 'Governance & Resources | KICCHI-Care Kisii',
+    title: 'Governance & Resources | KICCHI CARE Reform and Reintegration CBO',
     description:
-      'Official KICCHI-Care CBO registration details (DSD/45/267/02/261519), governance framework, stewardship reporting, and constitutional objectives.',
+      'Official KICCHI CARE CBO registration details (DSD/45/267/02/261519), governance framework, stewardship reporting, and constitutional objectives.',
     ogImage: '/og/resources.jpg',
     heading: 'Coalition governance & official registration',
   },
   {
     route: '/safeguarding',
-    title: 'Child Safeguarding Policy (Article 9) | KICCHI-Care Kisii',
+    title: 'Child Safeguarding Policy (Article 9) | KICCHI CARE Reform and Reintegration CBO',
     description:
-      'Article 9 of the KICCHI-Care Constitution: zero tolerance for abuse, prompt referral, strict media consent, and mandatory volunteer vetting.',
+      'Article 9 of the KICCHI CARE Constitution: zero tolerance for abuse, prompt referral, strict media consent, and mandatory volunteer vetting.',
     ogImage: '/og/safeguarding.jpg',
     heading: 'Child Safeguarding Commitment (Article 9)',
   },
   {
     route: '/privacy',
-    title: 'Privacy & Data Protection | KICCHI-Care Kisii',
+    title: 'Privacy & Data Protection | KICCHI CARE Reform and Reintegration CBO',
     description:
-      'KICCHI-Care privacy notice and cookie statement aligned to the Kenya Data Protection Act, 2019.',
+      'KICCHI CARE privacy notice and cookie statement aligned to the Kenya Data Protection Act, 2019.',
     ogImage: '/og/resources.jpg',
     heading: 'Privacy Policy and Cookie Notice',
   },
   {
     route: '/report',
-    title: 'Report a Child Protection Concern | KICCHI-Care Kisii',
+    title: 'Report a Child Protection Concern | KICCHI CARE Reform and Reintegration CBO',
     description:
       'Confidentially report a child protection or safeguarding concern in Kisii County. Anonymous reporting is welcome.',
     ogImage: '/og/safeguarding.jpg',
@@ -127,11 +127,11 @@ const routes = [
   },
   {
     route: '/contact',
-    title: 'Contact Us | KICCHI-Care Kisii',
+    title: 'Contact Us | KICCHI CARE Reform and Reintegration CBO',
     description:
-      'Contact KICCHI-Care Reform and Reintegration Kisii in Kisii Central at info@kicchi.org or +254 728 032 433.',
+      'Contact KICCHI CARE Reform and Reintegration CBO in Kisii Central at info@kicchi.org or +254 728 032 433.',
     ogImage: '/og/contact.jpg',
-    heading: 'Contact KICCHI-Care in Kisii Central',
+    heading: 'Contact KICCHI CARE in Kisii Central',
   },
 ];
 

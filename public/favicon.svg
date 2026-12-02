@@ -1,16 +1,19 @@
-<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="40" height="40" rx="11" fill="#0b3d34" />
-  <path
-    d="M11 26.5C11 19.6 15 15 20 15C25 15 29 19.6 29 26.5"
-    stroke="#effaf7"
-    strokeWidth="2.4"
-    strokeLinecap="round"
-  />
-  <path
-    d="M15.2 27.5C15.8 22.8 17.7 20.2 20 20.2C22.3 20.2 24.2 22.8 24.8 27.5"
-    stroke="#46b89c"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-  />
-  <circle cx="20" cy="11.2" r="2.7" fill="#f6b93b" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none">
+  <style>
+    .roof { stroke: #0B3D34; }
+    .cradle { stroke: #126655; }
+    .child-fill { fill: #C98A1C; }
+    .child-stroke { stroke: #C98A1C; }
+    @media (prefers-color-scheme: dark) {
+      .roof { stroke: #FFFAF2; }
+      .cradle { stroke: #E8DCC6; }
+      .child-fill { fill: #E3A72F; }
+      .child-stroke { stroke: #E3A72F; }
+    }
+  </style>
+  <path class="roof" d="M5.5 22.5C11.4 15.2 16.9 10.4 22 7C27.1 10.4 32.6 15.2 38.5 22.5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="cradle" d="M10 26.8C11.7 33.4 16.4 37.2 22 37.2C27.6 37.2 32.3 33.4 34 26.8" stroke-width="2.4" stroke-linecap="round" />
+  <circle class="child-fill" cx="22" cy="17.8" r="2.9" />
+  <path class="child-stroke" d="M16.8 24.4C18.5 22.3 20.2 21.4 22 21.4C23.8 21.4 25.5 22.3 27.2 24.4" stroke-width="2.4" stroke-linecap="round" />
+  <path class="child-stroke" d="M22 21.7V29" stroke-width="2.4" stroke-linecap="round" />
 </svg>

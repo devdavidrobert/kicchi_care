@@ -15,10 +15,14 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const isDarkSurface = tone === 'dark';
 
+  const roofStroke = isDarkSurface ? '#FFFAF2' : '#0B3D34';
+  const cradleStroke = isDarkSurface ? '#E8DCC6' : '#126655';
+  const accentColor = isDarkSurface ? '#E3A72F' : '#C98A1C';
+
   return (
-    <span className={cn('inline-flex items-center gap-3 whitespace-nowrap shrink-0', className)}>
+    <span className={cn('inline-flex items-center gap-2.5 sm:gap-3 whitespace-nowrap shrink-0', className)}>
       <svg
-        viewBox="0 0 40 40"
+        viewBox="0 0 44 44"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className={cn(
@@ -27,45 +31,56 @@ export function BrandLogo({
         )}
         aria-hidden="true"
       >
-        <rect
-          width="40"
-          height="40"
-          rx="11"
-          fill={isDarkSurface ? '#062822' : '#0b3d34'}
-          stroke={isDarkSurface ? 'rgba(255,255,255,0.18)' : 'none'}
-        />
+        {/* Minimalist sanctuary gable arch */}
         <path
-          d="M11 26.5C11 19.6 15 15 20 15C25 15 29 19.6 29 26.5"
-          stroke="#effaf7"
-          strokeWidth="2.4"
+          d="M5.5 22.5C11.4 15.2 16.9 10.4 22 7C27.1 10.4 32.6 15.2 38.5 22.5"
+          stroke={roofStroke}
+          strokeWidth="2.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        {/* Cradling family & community arc */}
+        <path
+          d="M10 26.8C11.7 33.4 16.4 37.2 22 37.2C27.6 37.2 32.3 33.4 34 26.8"
+          stroke={cradleStroke}
+          strokeWidth="2.15"
+          strokeLinecap="round"
+        />
+
+        {/* Child figure & uplifting heart-line */}
+        <circle cx="22" cy="17.8" r="2.7" fill={accentColor} />
+        <path
+          d="M16.8 24.4C18.5 22.3 20.2 21.4 22 21.4C23.8 21.4 25.5 22.3 27.2 24.4"
+          stroke={accentColor}
+          strokeWidth="2.15"
           strokeLinecap="round"
         />
         <path
-          d="M15.2 27.5C15.8 22.8 17.7 20.2 20 20.2C22.3 20.2 24.2 22.8 24.8 27.5"
-          stroke="#46b89c"
+          d="M22 21.7V29"
+          stroke={accentColor}
           strokeWidth="2.2"
           strokeLinecap="round"
         />
-        <circle cx="20" cy="11.2" r="2.7" fill="#f6b93b" />
       </svg>
 
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            'font-[var(--font-display)] text-lg md:text-xl font-medium tracking-tight transition-colors',
+            'font-[var(--font-display)] text-lg md:text-xl font-semibold tracking-tight transition-colors',
             isDarkSurface ? 'text-white' : 'text-ink-900 group-hover:text-brand-700'
           )}
         >
-          KICCHI-Care
+          KICCHI <span className={isDarkSurface ? 'text-gold' : 'text-brand-700'}>CARE</span>
         </span>
         {showSubtitle && (
           <span
             className={cn(
-              'mt-1 text-[11px] font-semibold uppercase tracking-[0.14em]',
-              isDarkSurface ? 'text-sand-200' : 'text-brand-700'
+              'mt-1 text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.12em]',
+              isDarkSurface ? 'text-sand-200/90' : 'text-brand-700/90'
             )}
           >
-            Kisii County Coalition
+            Reform and Reintegration CBO
           </span>
         )}
       </span>

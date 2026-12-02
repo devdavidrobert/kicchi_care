@@ -68,7 +68,7 @@ export function VolunteerForm() {
       setFallbackMailto(
         buildMailtoHref(
           siteConfig.email,
-          `[KICCHI-Care Volunteer Application] ${parsed.data.name}`,
+          `[KICCHI CARE Volunteer Application] ${parsed.data.name}`,
           [
             `Applicant: ${parsed.data.name}`,
             `Phone: ${parsed.data.phone}`,
@@ -143,6 +143,7 @@ export function VolunteerForm() {
           <input
             id="vol-name"
             type="text"
+            autoComplete="name"
             required
             value={name}
             onChange={(e) => {
@@ -166,6 +167,7 @@ export function VolunteerForm() {
           <input
             id="vol-phone"
             type="tel"
+            autoComplete="tel"
             required
             value={phone}
             onChange={(e) => {
@@ -189,6 +191,7 @@ export function VolunteerForm() {
           <input
             id="vol-email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => {
@@ -260,7 +263,7 @@ export function VolunteerForm() {
 
       <div>
         <label htmlFor="vol-motivation" className="block text-sm font-semibold text-ink-700 mb-1.5">
-          Why would you like to volunteer with KICCHI-Care?
+          Why would you like to volunteer with KICCHI CARE?
         </label>
         <textarea
           id="vol-motivation"

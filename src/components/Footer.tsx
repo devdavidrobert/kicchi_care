@@ -16,27 +16,27 @@ export function Footer() {
           <KitengePatternOverlay />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-24 sm:pb-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-8 md:pt-14 pb-20 sm:pb-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10 pb-6 md:pb-12 border-b border-white/15">
             {/* Mission Column */}
             <div className="lg:col-span-1">
               <Link to="/" className="inline-flex items-center">
                 <BrandLogo tone="dark" showSubtitle />
               </Link>
-              <p className="mt-4 text-sm text-sand-100/90 leading-relaxed">
+              <p className="hidden md:block mt-4 text-sm text-sand-100/90 leading-relaxed">
                 {siteConfig.mission}
               </p>
-              <p className="mt-4 text-sm text-sand-200">
+              <p className="hidden md:block mt-4 text-sm text-sand-200">
                 A community-based, non-profit initiative.
               </p>
             </div>
 
             {/* Quick Links */}
             <div>
-              <h2 className="text-sm font-semibold text-white mb-4 font-[var(--font-sans)]">
+              <h2 className="text-sm font-semibold text-white mb-2.5 md:mb-4 font-[var(--font-sans)]">
                 Coalition Links
               </h2>
-              <ul className="space-y-2.5 text-sm text-sand-100/90">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 md:block md:space-y-2.5 text-sm text-sand-100/90">
                 <li>
                   <Link to="/about" className="hover:text-white underline-offset-4 hover:underline transition-colors">
                     About the Coalition
@@ -54,7 +54,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link to="/reintegration" className="hover:text-white underline-offset-4 hover:underline transition-colors">
-                    Reintegration &amp; Alternative Care
+                    Reintegration &amp; Care
                   </Link>
                 </li>
                 <li>
@@ -77,10 +77,10 @@ export function Footer() {
 
             {/* Safeguarding & Accountability */}
             <div>
-              <h2 className="text-sm font-semibold text-white mb-4 font-[var(--font-sans)]">
+              <h2 className="text-sm font-semibold text-white mb-2.5 md:mb-4 font-[var(--font-sans)]">
                 Safeguarding &amp; Governance
               </h2>
-              <ul className="space-y-2.5 text-sm text-sand-100/90">
+              <ul className="space-y-1.5 md:space-y-2.5 text-sm text-sand-100/90">
                 <li>
                   <Link to="/report" className="font-semibold text-white hover:text-sand-200 underline-offset-4 hover:underline transition-colors">
                     Report a Safeguarding Concern
@@ -97,18 +97,24 @@ export function Footer() {
                   </Link>
                 </li>
               </ul>
-              <p className="mt-5 text-sm text-sand-200 leading-relaxed">
+              <p className="mt-3 md:mt-5 text-sm text-sand-200 leading-relaxed">
                 Immediate danger? Call emergency services or Childline Kenya on{' '}
-                <span className="font-semibold text-white">{siteConfig.childlineNumber}</span>.
+                <a
+                  href={`tel:${siteConfig.childlineNumber}`}
+                  className="font-semibold text-white underline underline-offset-4 hover:text-sand-200"
+                >
+                  {siteConfig.childlineNumber}
+                </a>
+                .
               </p>
             </div>
 
             {/* Contact */}
             <div>
-              <h2 className="text-sm font-semibold text-white mb-4 font-[var(--font-sans)]">
+              <h2 className="text-sm font-semibold text-white mb-2.5 md:mb-4 font-[var(--font-sans)]">
                 Kisii Central Office
               </h2>
-              <ul className="space-y-3 text-sm text-sand-100/90">
+              <ul className="space-y-2 md:space-y-3 text-sm text-sand-100/90">
                 <li className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-sand-200 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{siteConfig.address}</span>
@@ -121,7 +127,7 @@ export function Footer() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Mail className="w-4 h-4 text-sand-200 shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="space-y-1">
+                  <div className="space-y-1 min-w-0">
                     <a href={`mailto:${siteConfig.email}`} className="block hover:text-white underline-offset-4 hover:underline transition-colors break-all">
                       {siteConfig.email}
                     </a>
@@ -137,16 +143,21 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="pt-6 space-y-3 text-sm text-sand-200">
-            <p className="text-sm text-sand-200/90">
-              Photography note: Illustrative landscape and community scenes shown across this site are temporary placeholders pending our consent-cleared documentary shoot in Kisii County. Under Article 9, resident children are never photographed or profiled.
+          <div className="pt-4 md:pt-6 space-y-2.5 sm:space-y-3 text-sm text-sand-200">
+            <p className="hidden sm:block text-sm text-sand-200/90">
+              Child safeguarding &amp; photography: Under Article 9 of our Constitution, resident children are never photographed or profiled on this website.
             </p>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 text-xs sm:text-sm">
               <p>
                 © {year} {siteConfig.organizationName}. All rights reserved.
               </p>
               <p>
-                Reg. {siteConfig.registrationNumber} · {siteConfig.location}
+                Reg. {siteConfig.registrationDetails.registrationNo}
+                <span className="hidden sm:inline">
+                  {' '}
+                  (CBO · Reg. {siteConfig.registrationDetails.dateOfRegistration})
+                </span>{' '}
+                · {siteConfig.location}
               </p>
               <div className="sm:border-l sm:border-white/15 sm:pl-4 text-xs text-sand-100/90">
                 Built and designed by <span className="font-semibold text-white">Gryntor Technologies</span>

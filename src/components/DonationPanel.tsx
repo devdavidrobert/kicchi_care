@@ -117,7 +117,7 @@ export function DonationPanel() {
       setFallbackMailto(
         buildMailtoHref(
           siteConfig.email,
-          `[KICCHI-Care Donation Receipt Request] ${parsed.data.donorName}`,
+          `[KICCHI CARE Donation Receipt Request] ${parsed.data.donorName}`,
           [
             `Donor Name: ${parsed.data.donorName}`,
             `Email: ${parsed.data.email}`,
@@ -139,10 +139,10 @@ export function DonationPanel() {
     'Flexible support allocated by the coalition treasury toward schooling and family reintegration.';
 
   return (
-    <div className="bg-white rounded-2xl border border-brand-900/10 shadow-sm p-6 md:p-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-brand-900/10">
+    <div className="bg-white rounded-2xl border border-brand-900/10 shadow-sm p-4 sm:p-6 md:p-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-brand-900/10">
         <div>
-          <h3 className="text-2xl font-medium text-ink-900">Support KICCHI-Care</h3>
+          <h3 className="text-xl sm:text-2xl font-medium text-ink-900">Support KICCHI CARE</h3>
           <p className="text-sm text-ink-700 mt-1">
             Direct stewardship funding family strengthening, schooling continuity, and safe reintegration follow-up.
           </p>
@@ -158,7 +158,7 @@ export function DonationPanel() {
             type="button"
             onClick={() => setFrequency('one-off')}
             aria-pressed={frequency === 'one-off'}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`px-3.5 sm:px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               frequency === 'one-off'
                 ? 'bg-brand-700 text-white shadow-sm'
                 : 'text-ink-700 hover:text-ink-900'
@@ -170,7 +170,7 @@ export function DonationPanel() {
             type="button"
             onClick={() => setFrequency('monthly')}
             aria-pressed={frequency === 'monthly'}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`px-3.5 sm:px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               frequency === 'monthly'
                 ? 'bg-brand-700 text-white shadow-sm'
                 : 'text-ink-700 hover:text-ink-900'
@@ -182,11 +182,11 @@ export function DonationPanel() {
       </div>
 
       {/* Suggested Contribution Focus */}
-      <div className="mt-6">
+      <div className="mt-5 sm:mt-6">
         <p className="text-sm font-semibold text-ink-900 mb-3">
           Choose a suggested contribution focus ({frequency === 'monthly' ? 'monthly pledge' : 'one-off gift'})
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           {PRESET_AMOUNTS.map((preset) => {
             const active = selectedPreset === preset.amount;
             return (
@@ -195,16 +195,16 @@ export function DonationPanel() {
                 type="button"
                 onClick={() => handleSelectPreset(preset.amount)}
                 aria-pressed={active}
-                className={`rounded-xl border px-4 py-3.5 text-left transition-colors cursor-pointer ${
+                className={`rounded-xl border px-3.5 py-3 sm:px-4 sm:py-3.5 text-left transition-colors cursor-pointer ${
                   active
                     ? 'border-brand-700 bg-sand-100 text-brand-900 ring-1 ring-brand-700/30'
                     : 'border-brand-900/15 bg-cream/50 text-ink-900 hover:border-brand-600/40'
                 }`}
               >
-                <span className="block font-[var(--font-display)] text-lg font-medium tabular-nums">
+                <span className="block font-[var(--font-display)] text-base sm:text-lg font-medium tabular-nums">
                   {preset.label}
                 </span>
-                <span className="mt-1 block text-sm text-ink-600 leading-snug">
+                <span className="hidden sm:block mt-1 text-sm text-ink-600 leading-snug">
                   {preset.outcome}
                 </span>
               </button>
@@ -214,14 +214,14 @@ export function DonationPanel() {
             type="button"
             onClick={() => handleSelectPreset('custom')}
             aria-pressed={selectedPreset === 'custom'}
-            className={`rounded-xl border px-4 py-3.5 text-left transition-colors cursor-pointer ${
+            className={`rounded-xl border px-3.5 py-3 sm:px-4 sm:py-3.5 text-left transition-colors cursor-pointer ${
               selectedPreset === 'custom'
                 ? 'border-brand-700 bg-sand-100 text-brand-900 ring-1 ring-brand-700/30'
                 : 'border-brand-900/15 bg-cream/50 text-ink-900 hover:border-brand-600/40'
             }`}
           >
-            <span className="block font-[var(--font-display)] text-lg font-medium">Custom</span>
-            <span className="mt-1 block text-sm text-ink-600 leading-snug">
+            <span className="block font-[var(--font-display)] text-base sm:text-lg font-medium">Custom</span>
+            <span className="hidden sm:block mt-1 text-sm text-ink-600 leading-snug">
               Any amount toward care &amp; education
             </span>
           </button>
@@ -252,8 +252,8 @@ export function DonationPanel() {
       </div>
 
       {/* M-Pesa & Bank transfer blocks with one-click Copy buttons */}
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-2xl bg-cream border border-brand-900/10 p-5">
+      <div className="mt-5 sm:mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div className="rounded-2xl bg-cream border border-brand-900/10 p-4 sm:p-5">
           <div className="flex items-center gap-2.5 mb-4">
             <div className="w-9 h-9 rounded-lg bg-sand-100 text-brand-700 flex items-center justify-center">
               <Smartphone className="w-5 h-5" aria-hidden="true" />
@@ -261,7 +261,7 @@ export function DonationPanel() {
             <h4 className="text-lg font-medium text-ink-900">M-Pesa Paybill (KCB)</h4>
           </div>
           <dl className="space-y-3 text-sm">
-            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-brand-900/10">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-brand-900/10">
               <dt className="text-ink-600">Paybill Number</dt>
               <dd className="flex items-center gap-2 font-semibold text-ink-900 tabular-nums">
                 <span>{donationConfig.mpesaPaybill}</span>
@@ -316,7 +316,7 @@ export function DonationPanel() {
           </dl>
         </div>
 
-        <div className="rounded-2xl bg-cream border border-brand-900/10 p-5">
+        <div className="rounded-2xl bg-cream border border-brand-900/10 p-4 sm:p-5">
           <div className="flex items-center gap-2.5 mb-4">
             <div className="w-9 h-9 rounded-lg bg-sand-100 text-brand-700 flex items-center justify-center">
               <Landmark className="w-5 h-5" aria-hidden="true" />
@@ -334,7 +334,7 @@ export function DonationPanel() {
               <dt className="text-ink-600">Account Title</dt>
               <dd className="font-semibold text-ink-900 text-right">{donationConfig.accountName}</dd>
             </div>
-            <div className="flex items-center justify-between gap-2 pt-0.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
               <dt className="text-ink-600">Account Number</dt>
               <dd className="flex items-center gap-2 font-semibold text-ink-900 tabular-nums">
                 <span>{donationConfig.accountNumber}</span>
@@ -379,7 +379,7 @@ export function DonationPanel() {
             <div>
               <p className="font-semibold">Receipt request recorded</p>
               <p className="mt-0.5 text-ink-700">
-                Thank you for supporting KICCHI-Care. Our Treasurer will verify and reply via email.
+                Thank you for supporting KICCHI CARE. Our Treasurer will verify and reply via email.
               </p>
             </div>
           </div>
@@ -403,6 +403,7 @@ export function DonationPanel() {
                 <input
                   id="receipt-name"
                   type="text"
+                  autoComplete="name"
                   required
                   value={donorName}
                   onChange={(e) => {
@@ -426,6 +427,7 @@ export function DonationPanel() {
                 <input
                   id="receipt-email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => {
@@ -463,6 +465,7 @@ export function DonationPanel() {
                 <input
                   id="receipt-amount"
                   type="text"
+                  inputMode="numeric"
                   required
                   placeholder="e.g. 2,500"
                   value={amountKes}

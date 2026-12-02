@@ -52,7 +52,7 @@ export function ContactForm() {
       const msg = err instanceof Error ? err.message : 'Something went wrong.';
       setError(msg);
       setFallbackMailto(
-        buildMailtoHref(siteConfig.email, `[KICCHI-Care Contact] ${parsed.data.subject}`, [
+        buildMailtoHref(siteConfig.email, `[KICCHI CARE Contact] ${parsed.data.subject}`, [
           `Name: ${parsed.data.name}`,
           `Email: ${parsed.data.email}`,
           `Phone: ${parsed.data.phone || 'Not provided'}`,
@@ -74,7 +74,7 @@ export function ContactForm() {
           <div>
             <h3 className="text-xl font-medium">Thank you for reaching out</h3>
             <p className="mt-1 text-sm text-ink-700 leading-relaxed">
-              Your inquiry has been received by the KICCHI-Care office in Kisii Central. We aim to respond within two working days.
+              Your inquiry has been received by the KICCHI CARE office in Kisii Central. We aim to respond within two working days.
             </p>
             <Button
               type="button"
@@ -112,6 +112,7 @@ export function ContactForm() {
           <input
             id="contact-name"
             type="text"
+            autoComplete="name"
             required
             value={name}
             onChange={(e) => {
@@ -135,6 +136,7 @@ export function ContactForm() {
           <input
             id="contact-email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => {
@@ -161,6 +163,7 @@ export function ContactForm() {
           <input
             id="contact-phone"
             type="tel"
+            autoComplete="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-base text-ink-900 min-h-[44px]"
