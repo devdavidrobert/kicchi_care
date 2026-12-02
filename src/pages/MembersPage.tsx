@@ -7,6 +7,7 @@ import { InstitutionFilters } from '../components/InstitutionFilters';
 import { InstitutionCard } from '../components/InstitutionCard';
 import { Button } from '../components/Button';
 import { PageBackdrop } from '../components/PageBackdrop';
+import { MotionItem, MotionStagger } from '../components/MotionSection';
 
 export function MembersPage() {
   usePageMeta(
@@ -95,11 +96,13 @@ export function MembersPage() {
               </Button>
             </div>
           ) : (
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <MotionStagger className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filtered.map((inst) => (
-                <InstitutionCard key={inst.slug} institution={inst} />
+                <MotionItem key={inst.slug} className="h-full">
+                  <InstitutionCard institution={inst} />
+                </MotionItem>
               ))}
-            </div>
+            </MotionStagger>
           )}
         </div>
       </section>

@@ -50,7 +50,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', className, children } = props;
   const classes = cn(
-    'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap shrink-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer',
+    'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap shrink-0 transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer',
     variantClasses[variant],
     sizeClasses[size],
     className

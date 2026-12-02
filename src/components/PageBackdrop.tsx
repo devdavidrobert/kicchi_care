@@ -1,17 +1,24 @@
+import { motion, useReducedMotion } from 'motion/react';
+
 interface PageBackdropProps {
   src: string;
   scrim?: 'hero' | 'soft';
 }
 
 export function PageBackdrop({ src, scrim = 'hero' }: PageBackdropProps) {
+  const prefersReduced = useReducedMotion();
+
   return (
     <>
-      <img
+      <motion.img
         src={src}
         alt=""
         aria-hidden="true"
         referrerPolicy="no-referrer"
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+        initial={prefersReduced ? false : { scale: 1.05, opacity: 0.8 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none will-change-transform"
       />
       {scrim === 'hero' ? (
         <>

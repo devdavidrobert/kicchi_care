@@ -22,11 +22,13 @@ export function IconCard({
   return (
     <Card interactive className={cn('flex flex-col h-full', className)}>
       <div className="flex items-start justify-between gap-4 mb-4">
-        <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+        <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-brand-600 group-hover:text-white group-hover:scale-105">
           {icon}
         </div>
         {indexLabel && (
-          <span className="text-xs font-medium text-ink-500 tabular-nums">{indexLabel}</span>
+          <span className="text-xs font-medium text-ink-500 tabular-nums transition-colors group-hover:text-brand-700">
+            {indexLabel}
+          </span>
         )}
       </div>
       <h3 className="text-xl font-semibold text-ink-900 mb-2.5 leading-snug">{title}</h3>

@@ -9,6 +9,7 @@ import { Card } from '../components/Card';
 import { Button } from '../components/Button';
 import { WaveDivider } from '../components/WaveDivider';
 import { PageBackdrop } from '../components/PageBackdrop';
+import { MotionSection } from '../components/MotionSection';
 
 export function GetInvolvedPage() {
   usePageMeta(
@@ -62,21 +63,21 @@ export function GetInvolvedPage() {
 
       {/* Donate */}
       <section id="donate" className="bg-white py-14 md:py-20 border-t border-brand-900/10 scroll-mt-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+        <MotionSection className="max-w-5xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Lawful resource mobilisation"
             title="Donate to support care and reintegration"
             className="mb-8"
           />
           <DonationPanel />
-        </div>
+        </MotionSection>
       </section>
 
       <WaveDivider from="white" to="cream" flip />
 
       {/* Partner */}
       <section id="partner" className="bg-cream py-14 md:py-20 scroll-mt-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <MotionSection className="max-w-4xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Institutional collaboration"
             title="Partner with us"
@@ -86,14 +87,14 @@ export function GetInvolvedPage() {
           <Card className="p-6 md:p-8">
             <PartnerForm />
           </Card>
-        </div>
+        </MotionSection>
       </section>
 
       <WaveDivider from="cream" to="white" />
 
       {/* Refer a child or family */}
       <section id="refer" className="bg-white py-14 md:py-20 scroll-mt-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <MotionSection className="max-w-4xl mx-auto px-4 sm:px-6">
           <Card className="bg-brand-50/70 p-6 md:p-8">
             <div className="flex items-start gap-4">
               <div className="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
@@ -115,7 +116,7 @@ export function GetInvolvedPage() {
               </div>
             </div>
           </Card>
-        </div>
+        </MotionSection>
       </section>
     </>
   );

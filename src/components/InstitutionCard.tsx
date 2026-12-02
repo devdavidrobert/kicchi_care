@@ -50,7 +50,10 @@ export function InstitutionCard({ institution }: { institution: Institution }) {
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-900 whitespace-nowrap shrink-0"
         >
           View profile
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          <ArrowRight
+            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
         </Link>
       </div>
     </Card>

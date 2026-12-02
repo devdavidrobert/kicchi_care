@@ -4,6 +4,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
 import { PageBackdrop } from '../components/PageBackdrop';
+import { MotionItem, MotionStagger } from '../components/MotionSection';
 
 const pillars = [
   {
@@ -52,20 +53,22 @@ export function SafeguardingPage() {
 
       <section className="bg-white py-12 md:py-16 border-t border-brand-900/10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <MotionStagger className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {pillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
-                <Card key={pillar.title} className="p-6">
-                  <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h2 className="text-xl font-semibold text-ink-900 mb-2">{pillar.title}</h2>
-                  <p className="text-sm md:text-base text-ink-700 leading-relaxed">{pillar.body}</p>
-                </Card>
+                <MotionItem key={pillar.title} className="h-full">
+                  <Card interactive className="p-6 h-full">
+                    <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center mb-4 transition-all duration-300 group-hover:bg-brand-600 group-hover:text-white group-hover:scale-105">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <h2 className="text-xl font-semibold text-ink-900 mb-2">{pillar.title}</h2>
+                    <p className="text-sm md:text-base text-ink-700 leading-relaxed">{pillar.body}</p>
+                  </Card>
+                </MotionItem>
               );
             })}
-          </div>
+          </MotionStagger>
 
           <div className="mt-10 rounded-2xl bg-brand-50 border border-brand-900/10 p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>

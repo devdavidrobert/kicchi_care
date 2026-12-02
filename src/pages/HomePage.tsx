@@ -28,7 +28,7 @@ import { Timeline } from '../components/Timeline';
 import { InstitutionCard } from '../components/InstitutionCard';
 import { CTASection } from '../components/CTASection';
 import { NewsletterForm } from '../components/NewsletterForm';
-import { MotionSection } from '../components/MotionSection';
+import { MotionItem, MotionSection, MotionStagger } from '../components/MotionSection';
 
 const homeCapabilities = [
   {
@@ -91,22 +91,22 @@ export function HomePage() {
       {/* 2. Trust Strip */}
       <section aria-label="Coalition commitments" className="bg-white border-y border-brand-900/10 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <MotionStagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" staggerDelay={0.06}>
             {trustItems.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.label} className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                <MotionItem key={item.label} className="flex items-center gap-3.5 group">
+                  <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-brand-600 group-hover:text-white group-hover:scale-105">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-ink-900">{item.label}</p>
                     <p className="text-xs text-ink-500">{item.detail}</p>
                   </div>
-                </div>
+                </MotionItem>
               );
             })}
-          </div>
+          </MotionStagger>
         </div>
       </section>
 
@@ -167,17 +167,18 @@ export function HomePage() {
               Explore all programmes
             </Button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <MotionStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {homeCapabilities.map((cap, idx) => (
-              <IconCard
-                key={cap.title}
-                icon={cap.icon}
-                title={cap.title}
-                description={cap.description}
-                indexLabel={`0${idx + 1}`}
-              />
+              <MotionItem key={cap.title} className="h-full">
+                <IconCard
+                  icon={cap.icon}
+                  title={cap.title}
+                  description={cap.description}
+                  indexLabel={`0${idx + 1}`}
+                />
+              </MotionItem>
             ))}
-          </div>
+          </MotionStagger>
         </MotionSection>
       </section>
 
@@ -220,11 +221,13 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <MotionStagger className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {memberInstitutions.map((inst) => (
-              <InstitutionCard key={inst.slug} institution={inst} />
+              <MotionItem key={inst.slug} className="h-full">
+                <InstitutionCard institution={inst} />
+              </MotionItem>
             ))}
-          </div>
+          </MotionStagger>
         </MotionSection>
       </section>
 
@@ -251,38 +254,44 @@ export function HomePage() {
             description="Every contribution, vetted volunteer hour, and institutional partnership strengthens family-based care across Kisii."
             className="mb-10"
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <IconCard
-              icon={<HandHeart className="w-5 h-5" aria-hidden="true" />}
-              title="Donate"
-              description="Support school supplies, caregiver workshops, and safe family reintegration follow-up."
-              footer={
-                <Button to="/get-involved#donate" variant="donate" className="w-full">
-                  Give to KICCHI-Care
-                </Button>
-              }
-            />
-            <IconCard
-              icon={<HeartHandshake className="w-5 h-5" aria-hidden="true" />}
-              title="Volunteer"
-              description="Offer vetted professional, mentoring, educational, or administrative support."
-              footer={
-                <Button to="/volunteer" variant="primary" className="w-full">
-                  Apply to volunteer
-                </Button>
-              }
-            />
-            <IconCard
-              icon={<Handshake className="w-5 h-5" aria-hidden="true" />}
-              title="Partner with us"
-              description="Churches, schools, NGOs, and businesses collaborating for child safety in Kisii."
-              footer={
-                <Button to="/get-involved#partner" variant="secondary" className="w-full">
-                  Explore partnerships
-                </Button>
-              }
-            />
-          </div>
+          <MotionStagger className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <MotionItem className="h-full">
+              <IconCard
+                icon={<HandHeart className="w-5 h-5" aria-hidden="true" />}
+                title="Donate"
+                description="Support school supplies, caregiver workshops, and safe family reintegration follow-up."
+                footer={
+                  <Button to="/get-involved#donate" variant="donate" className="w-full">
+                    Give to KICCHI-Care
+                  </Button>
+                }
+              />
+            </MotionItem>
+            <MotionItem className="h-full">
+              <IconCard
+                icon={<HeartHandshake className="w-5 h-5" aria-hidden="true" />}
+                title="Volunteer"
+                description="Offer vetted professional, mentoring, educational, or administrative support."
+                footer={
+                  <Button to="/volunteer" variant="primary" className="w-full">
+                    Apply to volunteer
+                  </Button>
+                }
+              />
+            </MotionItem>
+            <MotionItem className="h-full">
+              <IconCard
+                icon={<Handshake className="w-5 h-5" aria-hidden="true" />}
+                title="Partner with us"
+                description="Churches, schools, NGOs, and businesses collaborating for child safety in Kisii."
+                footer={
+                  <Button to="/get-involved#partner" variant="secondary" className="w-full">
+                    Explore partnerships
+                  </Button>
+                }
+              />
+            </MotionItem>
+          </MotionStagger>
         </MotionSection>
       </section>
 

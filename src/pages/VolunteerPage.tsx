@@ -21,6 +21,7 @@ import { IconCard } from '../components/IconCard';
 import { VolunteerForm } from '../components/VolunteerForm';
 import { WaveDivider } from '../components/WaveDivider';
 import { PageBackdrop } from '../components/PageBackdrop';
+import { MotionItem, MotionSection, MotionStagger } from '../components/MotionSection';
 
 const volunteerAreas = [
   {
@@ -139,17 +140,18 @@ export function VolunteerPage() {
             description="Volunteering with KICCHI-Care is structured around practical, supervised support that strengthens residential care standards and family-based transitions."
             className="mb-10"
           />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <MotionStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {volunteerAreas.map((area, idx) => (
-              <IconCard
-                key={area.title}
-                icon={area.icon}
-                title={area.title}
-                description={area.description}
-                indexLabel={`0${idx + 1}`}
-              />
+              <MotionItem key={area.title} className="h-full">
+                <IconCard
+                  icon={area.icon}
+                  title={area.title}
+                  description={area.description}
+                  indexLabel={`0${idx + 1}`}
+                />
+              </MotionItem>
             ))}
-          </div>
+          </MotionStagger>
         </div>
       </section>
 
@@ -164,17 +166,19 @@ export function VolunteerPage() {
             description="Every volunteer completes background checks and Article 9 safeguarding orientation before engaging with children or families."
             className="mb-10"
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <MotionStagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {vettingSteps.map((item) => (
-              <Card key={item.step} className="p-6 flex flex-col">
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-600 text-white text-xs font-semibold tabular-nums mb-4">
-                  {item.step}
-                </span>
-                <h3 className="text-lg font-semibold text-ink-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-ink-700 leading-relaxed">{item.description}</p>
-              </Card>
+              <MotionItem key={item.step} className="h-full">
+                <Card interactive className="p-6 flex flex-col h-full">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-600 text-white text-xs font-semibold tabular-nums mb-4 transition-transform duration-300 group-hover:scale-105">
+                    {item.step}
+                  </span>
+                  <h3 className="text-lg font-semibold text-ink-900 mb-2">{item.title}</h3>
+                  <p className="text-sm text-ink-700 leading-relaxed">{item.description}</p>
+                </Card>
+              </MotionItem>
             ))}
-          </div>
+          </MotionStagger>
         </div>
       </section>
 
@@ -182,7 +186,7 @@ export function VolunteerPage() {
 
       {/* Volunteer Application Form */}
       <section id="apply" className="bg-cream py-14 md:py-20 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-4 space-y-5">
               <SectionHeading
@@ -247,7 +251,7 @@ export function VolunteerPage() {
               </Card>
             </div>
           </div>
-        </div>
+        </MotionSection>
       </section>
     </>
   );

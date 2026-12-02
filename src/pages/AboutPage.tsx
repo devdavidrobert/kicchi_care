@@ -34,6 +34,7 @@ import { TeamCard } from '../components/TeamCard';
 import { WaveDivider } from '../components/WaveDivider';
 import { Button } from '../components/Button';
 import { PageBackdrop } from '../components/PageBackdrop';
+import { MotionItem, MotionSection, MotionStagger } from '../components/MotionSection';
 import { KisiiCountyMapSvg } from '../components/illustrations/EditorialIllustrations';
 
 const valueIcons = [ShieldCheck, Heart, Users, Scale, Award, HandHeart, Lock, Handshake];
@@ -551,20 +552,22 @@ export function AboutPage() {
             className="mb-8"
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <MotionStagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {siteConfig.coreValues.map((val, idx) => {
               const Icon = valueIcons[idx % valueIcons.length];
               return (
-                <Card key={val.title} className="p-5">
-                  <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center mb-3">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-ink-900 mb-1.5">{val.title}</h3>
-                  <p className="text-sm text-ink-700 leading-relaxed">{val.description}</p>
-                </Card>
+                <MotionItem key={val.title} className="h-full">
+                  <Card interactive className="p-5 h-full">
+                    <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center mb-3 transition-all duration-300 group-hover:bg-brand-600 group-hover:text-white group-hover:scale-105">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-ink-900 mb-1.5">{val.title}</h3>
+                    <p className="text-sm text-ink-700 leading-relaxed">{val.description}</p>
+                  </Card>
+                </MotionItem>
               );
             })}
-          </div>
+          </MotionStagger>
         </div>
       </section>
 
@@ -579,19 +582,18 @@ export function AboutPage() {
             description="Our shared mandate across Kisii County centres on child protection, family strengthening, and lawful accountability."
             className="mb-10"
           />
-          <ol className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <MotionStagger className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {constitutionalObjectives.map((objective, idx) => (
-              <li
-                key={objective}
-                className="bg-white rounded-2xl border border-brand-900/10 p-5 flex items-start gap-4 shadow-sm"
-              >
-                <span className="w-8 h-8 rounded-full bg-brand-600 text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular-nums">
-                  {idx + 1}
-                </span>
-                <p className="text-sm md:text-base text-ink-700 leading-relaxed">{objective}</p>
-              </li>
+              <MotionItem key={objective} className="h-full">
+                <div className="bg-white rounded-2xl border border-brand-900/10 p-5 flex items-start gap-4 shadow-sm h-full transition-all duration-300 hover:shadow-md hover:-translate-y-0.5">
+                  <span className="w-8 h-8 rounded-full bg-brand-600 text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular-nums">
+                    {idx + 1}
+                  </span>
+                  <p className="text-sm md:text-base text-ink-700 leading-relaxed">{objective}</p>
+                </div>
+              </MotionItem>
             ))}
-          </ol>
+          </MotionStagger>
         </div>
       </section>
 
@@ -624,11 +626,13 @@ export function AboutPage() {
             </Card>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <MotionStagger className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {leadershipTeam.map((member) => (
-              <TeamCard key={member.id} member={member} />
+              <MotionItem key={member.id} className="h-full">
+                <TeamCard member={member} />
+              </MotionItem>
             ))}
-          </div>
+          </MotionStagger>
         </div>
       </section>
 
@@ -636,7 +640,7 @@ export function AboutPage() {
 
       {/* Area of Operation */}
       <section className="bg-white py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6">
               <SectionHeading
@@ -663,7 +667,7 @@ export function AboutPage() {
               </div>
             </div>
           </div>
-        </div>
+        </MotionSection>
       </section>
     </>
   );

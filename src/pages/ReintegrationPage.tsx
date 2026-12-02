@@ -14,6 +14,7 @@ import { Accordion } from '../components/Accordion';
 import { WaveDivider } from '../components/WaveDivider';
 import { Button } from '../components/Button';
 import { PageBackdrop } from '../components/PageBackdrop';
+import { MotionItem, MotionSection, MotionStagger } from '../components/MotionSection';
 
 export function ReintegrationPage() {
   usePageMeta(
@@ -75,19 +76,21 @@ export function ReintegrationPage() {
             description="When returning to birth parents is not immediately safe or possible, authorised child-protection professionals assess these family-based options."
             className="mb-10"
           />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <MotionStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {alternativeCareOptions.map((option) => (
-              <Card key={option.title}>
-                <p className="text-xs font-semibold text-brand-700 mb-2">
-                  Option considered by authorised professionals
-                </p>
-                <h3 className="text-xl font-semibold text-ink-900 mb-2">{option.title}</h3>
-                <p className="text-sm md:text-base text-ink-700 leading-relaxed">
-                  {option.description}
-                </p>
-              </Card>
+              <MotionItem key={option.title} className="h-full">
+                <Card interactive className="h-full">
+                  <p className="text-xs font-semibold text-brand-700 mb-2">
+                    Option considered by authorised professionals
+                  </p>
+                  <h3 className="text-xl font-semibold text-ink-900 mb-2">{option.title}</h3>
+                  <p className="text-sm md:text-base text-ink-700 leading-relaxed">
+                    {option.description}
+                  </p>
+                </Card>
+              </MotionItem>
             ))}
-          </div>
+          </MotionStagger>
         </div>
       </section>
 
@@ -112,17 +115,19 @@ export function ReintegrationPage() {
                 </Button>
               </div>
             </div>
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <MotionStagger className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {familySupportAreas.map((area) => (
-                <Card key={area.title} className="p-5">
-                  <div className="flex items-center gap-2 mb-2 text-brand-700">
-                    <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
-                    <h3 className="text-lg font-semibold text-ink-900">{area.title}</h3>
-                  </div>
-                  <p className="text-sm text-ink-700 leading-relaxed">{area.description}</p>
-                </Card>
+                <MotionItem key={area.title} className="h-full">
+                  <Card interactive className="p-5 h-full">
+                    <div className="flex items-center gap-2 mb-2 text-brand-700">
+                      <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+                      <h3 className="text-lg font-semibold text-ink-900">{area.title}</h3>
+                    </div>
+                    <p className="text-sm text-ink-700 leading-relaxed">{area.description}</p>
+                  </Card>
+                </MotionItem>
               ))}
-            </div>
+            </MotionStagger>
           </div>
         </div>
       </section>
@@ -131,7 +136,7 @@ export function ReintegrationPage() {
 
       {/* FAQ Accordion */}
       <section className="bg-white py-16 md:py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <MotionSection className="max-w-4xl mx-auto px-4 sm:px-6">
           <SectionHeading
             align="center"
             eyebrow="Questions & answers"
@@ -139,7 +144,7 @@ export function ReintegrationPage() {
             className="mb-10"
           />
           <Accordion items={reintegrationFaqs} />
-        </div>
+        </MotionSection>
       </section>
     </>
   );
