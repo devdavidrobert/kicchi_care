@@ -453,15 +453,15 @@ export function HomePage() {
             onLoad={() => setStewardshipImgLoaded(true)}
             className="w-full h-full object-cover object-center"
           />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-brand-950/88 via-brand-950/32 to-transparent pointer-events-none"
+          />
           {stewardshipImgLoaded && shaderEligible && (
             <Suspense fallback={null}>
               <LandscapeAuroraLayer />
             </Suspense>
           )}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-brand-950/88 via-brand-950/32 to-transparent pointer-events-none"
-          />
           <div className="absolute inset-x-0 bottom-0 z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-5 sm:pb-8 md:pb-12">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sand-200 mb-1.5 sm:mb-2">
               Community stewardship · Kisii County

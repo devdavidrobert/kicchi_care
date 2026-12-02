@@ -63,15 +63,15 @@ export function CTASection({ title, description, children }: CTASectionProps) {
           className="absolute inset-0 w-full h-full object-cover object-center opacity-40 pointer-events-none select-none"
         />
       )}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-brand-900/80 via-brand-900/70 to-brand-950/85 pointer-events-none"
+      />
       {imgLoaded && shaderEligible && (
         <Suspense fallback={null}>
           <CTAAuroraLayer />
         </Suspense>
       )}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-brand-900/80 via-brand-900/70 to-brand-950/85 pointer-events-none"
-      />
       <div className="absolute inset-0 opacity-[0.06] pointer-events-none text-white">
         <KitengePatternOverlay />
       </div>

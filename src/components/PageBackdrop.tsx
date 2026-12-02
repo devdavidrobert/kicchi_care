@@ -68,11 +68,6 @@ export function PageBackdrop({
         onLoad={() => setImgLoaded(true)}
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
       />
-      {withShader && imgLoaded && shaderEligible && (
-        <Suspense fallback={null}>
-          <RadianceOverlay sessionKey={shaderKey} />
-        </Suspense>
-      )}
       {scrim === 'standard' ? (
         <>
           <div
@@ -89,6 +84,11 @@ export function PageBackdrop({
           aria-hidden="true"
           className="absolute inset-0 bg-cream/88 pointer-events-none"
         />
+      )}
+      {withShader && imgLoaded && shaderEligible && (
+        <Suspense fallback={null}>
+          <RadianceOverlay sessionKey={shaderKey} />
+        </Suspense>
       )}
     </>
   );
