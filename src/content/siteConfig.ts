@@ -98,6 +98,8 @@ export const translations: Record<
     hero: {
       eyebrow: string;
       headline: string;
+      headlineLead: string;
+      headlineAccent: string;
       subtext: string;
       primaryCta: string;
       secondaryCta: string;
@@ -137,7 +139,9 @@ export const translations: Record<
     },
     hero: {
       eyebrow: 'Kisii Central · Kisii County, Kenya',
-      headline: 'Every child deserves a safe place to belong.',
+      headline: 'Every child belongs in a family.',
+      headlineLead: 'Every child belongs in a',
+      headlineAccent: 'family.',
       subtext:
         'A coalition of registered Kisii County Children Charitable Institutions working together to care for children in need of care and protection, strengthen families, and support safe reintegration.',
       primaryCta: 'Donate',
@@ -178,7 +182,9 @@ export const translations: Record<
     },
     hero: {
       eyebrow: 'Kisii ya Kati · Kaunti ya Kisii, Kenya',
-      headline: 'Kila mtoto anastahili mahali salama pa kuishi na kukua.',
+      headline: 'Kila mtoto anastahili familia salama.',
+      headlineLead: 'Kila mtoto anastahili',
+      headlineAccent: 'familia salama.',
       subtext:
         'Muungano wa taasisi zilizosajiliwa za malezi ya watoto katika Kaunti ya Kisii zinazoshirikiana kulinda watoto, kuimarisha familia, na kuwezesha urejeshaji salama katika jamii.',
       primaryCta: 'Changia Sasa',

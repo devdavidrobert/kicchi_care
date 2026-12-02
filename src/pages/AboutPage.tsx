@@ -27,11 +27,12 @@ import {
   marySamuelBiography,
   richardAndHylineBiography,
 } from '../content/leadership';
+import { siteImages } from '../assets/media';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SectionHeading } from '../components/SectionHeading';
 import { Card } from '../components/Card';
 import { TeamCard } from '../components/TeamCard';
-import { WaveDivider } from '../components/WaveDivider';
+import { KitengeDivider } from '../components/KitengeDivider';
 import { Button } from '../components/Button';
 import { PageBackdrop } from '../components/PageBackdrop';
 import { MotionItem, MotionSection, MotionStagger } from '../components/MotionSection';
@@ -47,16 +48,16 @@ export function AboutPage() {
 
   return (
     <>
-      <section className="relative bg-cream overflow-hidden pt-12 pb-16 md:py-20">
-        <PageBackdrop src="/src/assets/images/kisii_community_table_1796001330735.jpg" />
+      <section className="relative bg-cream overflow-hidden pt-14 pb-16 md:py-24">
+        <PageBackdrop src={siteImages.communityMeeting} />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About' }]} />
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-brand-700 mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
               {siteConfig.organizationName}
             </p>
-            <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
-              A united coalition for children and families in Kisii County
+            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
+              A united coalition for children and <em className="italic font-normal text-brand-700">families</em> in Kisii County
             </h1>
             <p className="mt-5 text-base md:text-lg text-ink-700 leading-relaxed">
               {siteConfig.coalitionSummary}
@@ -68,10 +69,8 @@ export function AboutPage() {
         </div>
       </section>
 
-      <WaveDivider from="cream" to="white" />
-
       {/* Co-Founders & Coalition Leadership Biographies */}
-      <section className="bg-white py-16 md:py-20">
+      <section className="bg-white py-20 md:py-24 border-t border-brand-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="mb-12 rounded-2xl bg-brand-50/70 border border-brand-900/10 p-6 md:p-8">
             <p className="text-xs font-semibold text-brand-700 mb-1.5">
@@ -89,10 +88,13 @@ export function AboutPage() {
             <div className="lg:col-span-4 space-y-6">
               <Card className="bg-cream p-6">
                 <div className="flex flex-col sm:flex-row lg:flex-col items-start gap-5">
-                  <div className="w-28 aspect-[3/4] rounded-2xl overflow-hidden border border-brand-900/15 bg-white shrink-0 shadow-sm">
+                  <div className="w-28 aspect-[4/5] rounded-2xl overflow-hidden border border-brand-900/15 bg-brand-100/70 shrink-0 shadow-sm">
                     <img
                       src={founderBiography.photo}
                       alt={`${founderBiography.name} portrait`}
+                      width={480}
+                      height={600}
+                      loading="lazy"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
@@ -241,10 +243,13 @@ export function AboutPage() {
             <div className="lg:col-span-4 space-y-6">
               <Card className="bg-cream p-6">
                 <div className="flex flex-col sm:flex-row lg:flex-col items-start gap-5">
-                  <div className="w-28 aspect-[3/4] rounded-2xl overflow-hidden border border-brand-900/15 bg-white shrink-0 shadow-sm">
+                  <div className="w-28 aspect-[4/5] rounded-2xl overflow-hidden border border-brand-900/15 bg-brand-100/70 shrink-0 shadow-sm">
                     <img
                       src={benterBiography.photo}
-                      alt={`${benterBiography.name} passport portrait`}
+                      alt={`${benterBiography.name} portrait`}
+                      width={480}
+                      height={600}
+                      loading="lazy"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
@@ -348,10 +353,13 @@ export function AboutPage() {
             <div className="lg:col-span-4 space-y-6">
               <Card className="bg-cream p-6">
                 <div className="flex flex-col sm:flex-row lg:flex-col items-start gap-5">
-                  <div className="w-28 aspect-[3/4] rounded-2xl overflow-hidden border border-brand-900/15 bg-white shrink-0 shadow-sm">
+                  <div className="w-28 aspect-[4/5] rounded-2xl overflow-hidden border border-brand-900/15 bg-brand-100/70 shrink-0 shadow-sm">
                     <img
                       src={marySamuelBiography.photo}
                       alt={`${marySamuelBiography.name} portrait`}
+                      width={480}
+                      height={600}
+                      loading="lazy"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
@@ -454,10 +462,13 @@ export function AboutPage() {
             <div className="lg:col-span-4 space-y-6">
               <Card className="bg-cream p-6">
                 <div className="flex flex-col sm:flex-row lg:flex-col items-start gap-5">
-                  <div className="w-28 aspect-[3/4] rounded-2xl overflow-hidden border border-brand-900/15 bg-white shrink-0 shadow-sm">
+                  <div className="w-28 aspect-[4/5] rounded-2xl overflow-hidden border border-brand-900/15 bg-brand-100/70 shrink-0 shadow-sm">
                     <img
                       src={richardAndHylineBiography.photo}
                       alt={`${richardAndHylineBiography.name} portrait`}
+                      width={480}
+                      height={600}
+                      loading="lazy"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
@@ -530,20 +541,28 @@ export function AboutPage() {
         </div>
       </section>
 
-      <WaveDivider from="white" to="cream" flip />
+      <KitengeDivider />
 
       {/* Vision, Mission, Core Values */}
-      <section className="bg-cream py-16 md:py-20">
+      <section className="bg-cream py-20 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
-            <Card className="bg-brand-50/60">
-              <p className="text-xs font-semibold text-brand-700 mb-2">Our Vision</p>
-              <h2 className="text-2xl font-semibold text-ink-900 leading-snug">{siteConfig.vision}</h2>
-            </Card>
-            <Card className="bg-cream">
-              <p className="text-xs font-semibold text-brand-700 mb-2">Our Mission</p>
-              <h2 className="text-2xl font-semibold text-ink-900 leading-snug">{siteConfig.mission}</h2>
-            </Card>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-14 mb-14 border-b border-brand-900/15 items-start">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
+                Our Vision
+              </p>
+              <blockquote className="font-[var(--font-display)] italic text-[clamp(1.5rem,2.5vw,2.2rem)] text-ink-900 leading-[1.28]">
+                “{siteConfig.vision}”
+              </blockquote>
+            </div>
+            <div className="lg:col-span-5 lg:border-l lg:border-brand-900/15 lg:pl-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
+                Our Mission
+              </p>
+              <p className="text-base md:text-lg text-ink-700 leading-relaxed">
+                {siteConfig.mission}
+              </p>
+            </div>
           </div>
 
           <SectionHeading
@@ -571,10 +590,8 @@ export function AboutPage() {
         </div>
       </section>
 
-      <WaveDivider from="cream" to="brand" flip />
-
       {/* Constitutional Objectives */}
-      <section className="bg-brand-50 py-16 md:py-20">
+      <section className="bg-white py-20 md:py-24 border-t border-brand-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="From our constitution"
@@ -582,12 +599,12 @@ export function AboutPage() {
             description="Our shared mandate across Kisii County centres on child protection, family strengthening, and lawful accountability."
             className="mb-10"
           />
-          <MotionStagger className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <MotionStagger className="grid grid-cols-1 md:grid-cols-2 gap-x-10 divide-y divide-brand-900/10 border-t border-b border-brand-900/10">
             {constitutionalObjectives.map((objective, idx) => (
-              <MotionItem key={objective} className="h-full">
-                <div className="bg-white rounded-2xl border border-brand-900/10 p-5 flex items-start gap-4 shadow-sm h-full transition-all duration-300 hover:shadow-md hover:-translate-y-0.5">
-                  <span className="w-8 h-8 rounded-full bg-brand-600 text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular-nums">
-                    {idx + 1}
+              <MotionItem key={objective}>
+                <div className="py-5 flex items-baseline gap-4">
+                  <span className="font-[var(--font-display)] text-2xl font-semibold text-brand-700 shrink-0 tabular-nums">
+                    0{idx + 1}
                   </span>
                   <p className="text-sm md:text-base text-ink-700 leading-relaxed">{objective}</p>
                 </div>
@@ -597,10 +614,8 @@ export function AboutPage() {
         </div>
       </section>
 
-      <WaveDivider from="brand" to="cream" />
-
       {/* Governance & Leadership */}
-      <section className="bg-cream py-16 md:py-20">
+      <section className="bg-cream py-20 md:py-24 border-t border-brand-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Coalition governance"
@@ -636,10 +651,8 @@ export function AboutPage() {
         </div>
       </section>
 
-      <WaveDivider from="cream" to="white" flip />
-
       {/* Area of Operation */}
-      <section className="bg-white py-16 md:py-20">
+      <section className="bg-white py-20 md:py-24 border-t border-brand-900/10">
         <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6">

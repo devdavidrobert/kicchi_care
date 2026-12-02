@@ -1,3 +1,4 @@
+import { siteImages } from '../assets/media';
 import { usePageMeta } from '../lib/usePageMeta';
 import { siteConfig } from '../content/siteConfig';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -12,7 +13,7 @@ export function PrivacyPage() {
 
   return (
     <section className="relative bg-cream overflow-hidden pt-10 pb-16 md:py-16">
-      <PageBackdrop src="/src/assets/images/kisii_sanctuary_grove_1796001332414.jpg" scrim="soft" />
+      <PageBackdrop src={siteImages.sanctuaryGrove} scrim="soft" />
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Privacy & Data Protection' }]} />
 

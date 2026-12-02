@@ -1,4 +1,5 @@
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { siteImages } from '../assets/media';
 import { siteConfig } from '../content/siteConfig';
 import { usePageMeta } from '../lib/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -15,14 +16,16 @@ export function ContactPage() {
 
   return (
     <>
-      <section className="relative bg-cream overflow-hidden pt-12 pb-14 md:py-18">
-        <PageBackdrop src="/src/assets/images/kisii_hero_backdrop_1796001023078.jpg" />
+      <section className="relative bg-cream overflow-hidden pt-14 pb-16 md:py-22">
+        <PageBackdrop src={siteImages.heroBackdrop} />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact' }]} />
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-brand-700 mb-2">Kisii Central office</p>
-            <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
-              Contact KICCHI-Care
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
+              Kisii Central office
+            </p>
+            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
+              Contact <em className="italic font-normal text-brand-700">KICCHI-Care</em>
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
               Reach out with general questions, referrals, media or donor inquiries, or partnership proposals. If a child is in immediate danger, please call emergency services or Childline Kenya on 116.

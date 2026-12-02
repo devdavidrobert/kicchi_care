@@ -1,4 +1,4 @@
-import { handleReportSubmission } from '../src/lib/formHandlers';
-import { createVercelPostHandler } from '../src/lib/vercelAdapter';
+import { handleReportSubmission } from '../src/lib/formHandlers.js';
+import { createVercelPostHandler } from '../src/lib/vercelAdapter.js';
 
 export default createVercelPostHandler(handleReportSubmission);

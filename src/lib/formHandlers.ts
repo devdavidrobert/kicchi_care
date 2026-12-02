@@ -5,8 +5,8 @@ import {
   reportSchema,
   newsletterSchema,
   receiptRequestSchema,
-} from './validators';
-import { dispatchEmail, isEmailConfigured } from './email';
+} from './validators.js';
+import { dispatchEmail, isEmailConfigured } from './email.js';
 
 export interface HandlerResult {
   status: number;

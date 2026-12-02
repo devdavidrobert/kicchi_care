@@ -1,3 +1,5 @@
+import { siteImages } from '../assets/media';
+
 /**
  * NOTE: In accordance with child safeguarding standards, do NOT publish the number
  * of children in residence per institution or any identifying child data.
@@ -17,6 +19,8 @@ export interface Institution {
   referralInstructions: string;
   contactPhone: string;
   contactEmail: string;
+  image: string;
+  imageAlt: string;
 }
 
 export const memberInstitutions: Institution[] = [
@@ -42,6 +46,8 @@ export const memberInstitutions: Institution[] = [
       'Referrals are coordinated through the Sub-County Children’s Office or the coalition office. Visits and photography require prior written safeguarding clearance.',
     contactPhone: '+254 728 032 433',
     contactEmail: 'keumbuchildrenshome@gmail.com',
+    image: siteImages.caregiverHandsLearning,
+    imageAlt: 'Caregiver hands guiding learning materials and wooden blocks on a sunlit study desk',
   },
   {
     slug: 'home-of-grace-care-centre',
@@ -66,6 +72,8 @@ export const memberInstitutions: Institution[] = [
       'Referrals and inquiries are coordinated through Institution Administrator & Social Worker Benter Odhiambo Ogweso or statutory Children’s Services. Visits require prior safeguarding clearance.',
     contactPhone: '+254 720 840 366',
     contactEmail: 'ogwesobenter@gmail.com',
+    image: siteImages.socialWorkerVisit,
+    imageAlt: 'Social worker walking along a green garden path toward a welcoming family homestead in Kisii County',
   },
   {
     slug: 'hope-center-kiamokama',
@@ -90,6 +98,8 @@ export const memberInstitutions: Institution[] = [
       'Referrals and post-reintegration coordination are handled with Directorate of Children Services (DCS) officers and Manager Mary Samuel. Visits require prior safeguarding approval.',
     contactPhone: '+254 727 395 279',
     contactEmail: 'Samwelmary94@yahoo.com',
+    image: siteImages.communityMeeting,
+    imageAlt: 'Social workers and community elders reviewing child protection plans in Kisii County',
   },
   {
     slug: 'faithful-children-home',
@@ -114,6 +124,8 @@ export const memberInstitutions: Institution[] = [
       'Referrals and safeguarding inquiries are coordinated through Faithful Children Home leadership, the Sub-County Children’s Office, or the coalition office. Visits require prior safeguarding approval.',
     contactPhone: '+254 728 032 433',
     contactEmail: 'info@kicchi.org',
+    image: siteImages.familySupportWorkshop,
+    imageAlt: 'Community caregivers and parents gathered in a shaded courtyard workshop in Kisii County',
   },
 ];
 

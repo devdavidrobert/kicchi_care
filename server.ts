@@ -10,7 +10,7 @@ import {
   handleReceiptRequestSubmission,
   handleReportSubmission,
   handleVolunteerSubmission,
-} from './src/lib/formHandlers';
+} from './src/lib/formHandlers.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

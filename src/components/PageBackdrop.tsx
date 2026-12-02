@@ -14,8 +14,10 @@ export function PageBackdrop({ src, scrim = 'hero' }: PageBackdropProps) {
         src={src}
         alt=""
         aria-hidden="true"
+        width={1600}
+        height={900}
         referrerPolicy="no-referrer"
-        initial={prefersReduced ? false : { scale: 1.05, opacity: 0.8 }}
+        initial={prefersReduced ? false : { scale: 1.04, opacity: 0.85 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none will-change-transform"
@@ -24,17 +26,17 @@ export function PageBackdrop({ src, scrim = 'hero' }: PageBackdropProps) {
         <>
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-cream/95 via-cream/85 to-cream/48 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-r from-cream via-cream/88 to-cream/32 pointer-events-none"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-cream/75 via-transparent to-cream/35 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-cream/70 via-transparent to-cream/30 pointer-events-none"
           />
         </>
       ) : (
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cream/90 pointer-events-none"
+          className="absolute inset-0 bg-cream/88 pointer-events-none"
         />
       )}
     </>

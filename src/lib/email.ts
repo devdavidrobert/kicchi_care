@@ -1,5 +1,3 @@
-import nodemailer from 'nodemailer';
-
 export interface EmailDispatchOptions {
   to: string;
   subject: string;
@@ -78,6 +76,8 @@ export async function dispatchEmail(options: EmailDispatchOptions): Promise<Emai
   const smtpPort = Number(process.env.SMTP_PORT || '587');
 
   if (smtpHost && smtpUser && smtpPass) {
+    const nodemailerModule = await import('nodemailer');
+    const nodemailer = nodemailerModule.default ?? nodemailerModule;
     const transporter = nodemailer.createTransport({
       host: smtpHost,
       port: smtpPort,

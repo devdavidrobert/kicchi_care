@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, ShieldAlert, ArrowLeft, Check } from 'lucide-react';
+import { siteImages } from '../assets/media';
 import { memberInstitutions } from '../content/members';
 import { usePageMeta } from '../lib/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -41,7 +42,7 @@ export function MemberDetailPage() {
 
   return (
     <section className="relative bg-cream overflow-hidden pt-10 pb-16 md:py-16">
-      <PageBackdrop src="/src/assets/images/kisii_hills_panorama_1796001332527.jpg" scrim="soft" />
+      <PageBackdrop src={siteImages.hillsPanorama} scrim="soft" />
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
         <Breadcrumbs
           items={[
@@ -51,16 +52,29 @@ export function MemberDetailPage() {
           ]}
         />
 
-        <div className="bg-white rounded-2xl border border-brand-900/10 shadow-sm p-6 md:p-10">
-          <div className="text-xs text-ink-500 mb-3">
-            <span className="font-semibold text-brand-700">{institution.registrationStatus}</span>
-            <span aria-hidden="true"> · </span>
-            <span>{institution.registrationNumber}</span>
+        <div className="bg-white rounded-2xl border border-brand-900/10 shadow-sm overflow-hidden">
+          <div className="aspect-[21/9] w-full overflow-hidden bg-brand-50">
+            <img
+              src={institution.image}
+              alt={institution.imageAlt}
+              width={1080}
+              height={463}
+              className="w-full h-full object-cover object-center"
+            />
           </div>
 
-          <h1 className="text-3xl md:text-4xl font-semibold text-ink-900 leading-tight">
-            {institution.name}
-          </h1>
+          <div className="p-6 md:p-10">
+            <div className="text-xs text-ink-500 mb-3">
+              <span className="font-semibold uppercase tracking-[0.12em] text-brand-700">
+                {institution.registrationStatus}
+              </span>
+              <span aria-hidden="true"> · </span>
+              <span>{institution.registrationNumber}</span>
+            </div>
+
+            <h1 className="text-3xl md:text-4xl font-semibold text-ink-900 leading-tight">
+              {institution.name}
+            </h1>
 
           <p className="mt-3 inline-flex items-center gap-2 text-sm md:text-base text-ink-700">
             <MapPin className="w-4 h-4 text-brand-600 shrink-0" aria-hidden="true" />
@@ -138,6 +152,7 @@ export function MemberDetailPage() {
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               Back to all member institutions
             </Link>
+          </div>
           </div>
         </div>
       </div>

@@ -13,13 +13,14 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../lib/usePageMeta';
+import { siteImages } from '../assets/media';
 import { siteConfig } from '../content/siteConfig';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SectionHeading } from '../components/SectionHeading';
 import { Card } from '../components/Card';
 import { IconCard } from '../components/IconCard';
 import { VolunteerForm } from '../components/VolunteerForm';
-import { WaveDivider } from '../components/WaveDivider';
+import { KitengeDivider } from '../components/KitengeDivider';
 import { PageBackdrop } from '../components/PageBackdrop';
 import { MotionItem, MotionSection, MotionStagger } from '../components/MotionSection';
 
@@ -97,16 +98,16 @@ export function VolunteerPage() {
 
   return (
     <>
-      <section className="relative bg-cream overflow-hidden pt-12 pb-16 md:py-20">
-        <PageBackdrop src="/src/assets/images/home_care_community_1796001023741.jpg" />
+      <section className="relative bg-cream overflow-hidden pt-14 pb-16 md:py-22">
+        <PageBackdrop src={siteImages.familySupportWorkshop} />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Volunteer' }]} />
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-brand-700 mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
               Vetted service · Article 9 child safeguarding
             </p>
-            <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
-              Volunteer with KICCHI-Care in Kisii County
+            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
+              Volunteer with KICCHI-Care in <em className="italic font-normal text-brand-700">Kisii County</em>
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
               Teachers, social workers, counsellors, healthcare professionals, administrators, and skilled community members play a vital role alongside our member Charitable Children’s Institutions in protecting children and supporting safe family reintegration.
@@ -129,10 +130,8 @@ export function VolunteerPage() {
         </div>
       </section>
 
-      <WaveDivider from="cream" to="white" />
-
       {/* Areas of Volunteer Work */}
-      <section className="bg-white py-14 md:py-20">
+      <section className="bg-white py-20 md:py-24 border-t border-brand-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Where your skills help most"
@@ -155,37 +154,35 @@ export function VolunteerPage() {
         </div>
       </section>
 
-      <WaveDivider from="white" to="brand" flip />
+      <KitengeDivider />
 
       {/* Onboarding & Safeguarding Standards */}
-      <section className="bg-brand-50 py-14 md:py-20">
+      <section className="bg-cream py-20 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Safety first"
             title="How volunteer vetting and placement work"
             description="Every volunteer completes background checks and Article 9 safeguarding orientation before engaging with children or families."
-            className="mb-10"
+            className="mb-12"
           />
-          <MotionStagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <MotionStagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {vettingSteps.map((item) => (
               <MotionItem key={item.step} className="h-full">
-                <Card interactive className="p-6 flex flex-col h-full">
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-600 text-white text-xs font-semibold tabular-nums mb-4 transition-transform duration-300 group-hover:scale-105">
+                <div className="border-t-2 border-brand-900/15 pt-5 flex flex-col h-full">
+                  <span className="font-[var(--font-display)] text-3xl font-semibold text-brand-700 tabular-nums mb-3">
                     {item.step}
                   </span>
                   <h3 className="text-lg font-semibold text-ink-900 mb-2">{item.title}</h3>
                   <p className="text-sm text-ink-700 leading-relaxed">{item.description}</p>
-                </Card>
+                </div>
               </MotionItem>
             ))}
           </MotionStagger>
         </div>
       </section>
 
-      <WaveDivider from="brand" to="cream" />
-
       {/* Volunteer Application Form */}
-      <section id="apply" className="bg-cream py-14 md:py-20 scroll-mt-20">
+      <section id="apply" className="bg-white py-20 md:py-24 border-t border-brand-900/10 scroll-mt-20">
         <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-4 space-y-5">

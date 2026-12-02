@@ -5,9 +5,9 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SectionHeading } from '../components/SectionHeading';
 import { DonationPanel } from '../components/DonationPanel';
 import { PartnerForm } from '../components/PartnerForm';
+import { siteImages } from '../assets/media';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
-import { WaveDivider } from '../components/WaveDivider';
 import { PageBackdrop } from '../components/PageBackdrop';
 import { MotionSection } from '../components/MotionSection';
 
@@ -19,14 +19,16 @@ export function GetInvolvedPage() {
 
   return (
     <>
-      <section className="relative bg-cream overflow-hidden pt-12 pb-14 md:py-18">
-        <PageBackdrop src="/src/assets/images/home_care_community_1796001023741.jpg" />
+      <section className="relative bg-cream overflow-hidden pt-14 pb-16 md:py-22">
+        <PageBackdrop src={siteImages.homeCareCommunity} />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Get Involved' }]} />
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-brand-700 mb-2">Stand with children and families</p>
-            <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
-              Ways to support KICCHI-Care in Kisii County
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
+              Stand with children and families
+            </p>
+            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
+              Ways to support KICCHI-Care in <em className="italic font-normal text-brand-700">Kisii County</em>
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
               Whether through financial stewardship, vetted volunteering, institutional partnership, or referring a family in need of support, your involvement helps children grow up safely.
@@ -73,10 +75,8 @@ export function GetInvolvedPage() {
         </MotionSection>
       </section>
 
-      <WaveDivider from="white" to="cream" flip />
-
       {/* Partner */}
-      <section id="partner" className="bg-cream py-14 md:py-20 scroll-mt-20">
+      <section id="partner" className="bg-cream py-16 md:py-24 border-t border-brand-900/10 scroll-mt-20">
         <MotionSection className="max-w-4xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Institutional collaboration"
@@ -90,10 +90,8 @@ export function GetInvolvedPage() {
         </MotionSection>
       </section>
 
-      <WaveDivider from="cream" to="white" />
-
       {/* Refer a child or family */}
-      <section id="refer" className="bg-white py-14 md:py-20 scroll-mt-20">
+      <section id="refer" className="bg-white py-16 md:py-24 border-t border-brand-900/10 scroll-mt-20">
         <MotionSection className="max-w-4xl mx-auto px-4 sm:px-6">
           <Card className="bg-brand-50/70 p-6 md:p-8">
             <div className="flex items-start gap-4">

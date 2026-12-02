@@ -1,4 +1,4 @@
-import type { HandlerResult } from './formHandlers';
+import type { HandlerResult } from './formHandlers.js';
 
 export interface ServerlessRequest {
   method?: string;
@@ -13,6 +13,13 @@ export interface ServerlessResponse {
 }
 
 function parseBody(body: unknown): unknown {
+  if (Buffer.isBuffer(body)) {
+    try {
+      return JSON.parse(body.toString('utf8'));
+    } catch {
+      return {};
+    }
+  }
   if (typeof body === 'string') {
     try {
       return JSON.parse(body);
@@ -27,16 +34,24 @@ export function createVercelPostHandler(
   handler: (body: unknown) => Promise<HandlerResult>
 ) {
   return async function vercelHandler(req: ServerlessRequest, res: ServerlessResponse) {
-    if (req.method === 'OPTIONS') {
-      res.setHeader('Allow', 'POST, OPTIONS');
-      return res.status(204).end();
-    }
-    if (req.method !== 'POST') {
-      res.setHeader('Allow', 'POST');
-      return res.status(405).json({ ok: false, error: 'Method not allowed.' });
-    }
+    try {
+      if (req.method === 'OPTIONS') {
+        res.setHeader('Allow', 'POST, OPTIONS');
+        return res.status(204).end();
+      }
+      if (req.method !== 'POST') {
+        res.setHeader('Allow', 'POST');
+        return res.status(405).json({ ok: false, error: 'Method not allowed.' });
+      }
 
-    const result = await handler(parseBody(req.body));
-    return res.status(result.status).json(result.body);
+      const result = await handler(parseBody(req.body));
+      return res.status(result.status).json(result.body);
+    } catch (err) {
+      console.error('[vercel-handler-error]', err instanceof Error ? err.message : 'Unknown error');
+      return res.status(500).json({
+        ok: false,
+        error: 'We could not process your request right now. Please email info@kicchi.org directly.',
+      });
+    }
   };
 }

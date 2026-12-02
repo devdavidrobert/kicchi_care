@@ -1,4 +1,5 @@
 import { FileBadge2, ShieldCheck, Scale, Users } from 'lucide-react';
+import { siteImages } from '../assets/media';
 import { siteConfig } from '../content/siteConfig';
 import { constitutionalObjectives, governanceOverview } from '../content/leadership';
 import { usePageMeta } from '../lib/usePageMeta';
@@ -17,14 +18,16 @@ export function ResourcesPage() {
 
   return (
     <>
-      <section className="relative bg-cream overflow-hidden pt-12 pb-14 md:py-18">
-        <PageBackdrop src="/src/assets/images/kisii_education_desk_1796001330956.jpg" />
+      <section className="relative bg-cream overflow-hidden pt-14 pb-16 md:py-22">
+        <PageBackdrop src={siteImages.educationDesk} />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Governance & Resources' }]} />
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-brand-700 mb-2">Transparency &amp; registration</p>
-            <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
-              Coalition governance &amp; official registration
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
+              Transparency &amp; registration
+            </p>
+            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
+              Coalition <em className="italic font-normal text-brand-700">governance</em> &amp; official registration
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
               KICCHI-Care operates under the Community Group Registration Act (No. 30 of 2022) with clear accountability, Article 9 child safeguarding rules, and cooperative oversight across Kisii County.

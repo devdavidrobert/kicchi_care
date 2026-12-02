@@ -6,12 +6,13 @@ import {
   familySupportAreas,
   reintegrationFaqs,
 } from '../content/reintegration';
+import { siteImages } from '../assets/media';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SectionHeading } from '../components/SectionHeading';
 import { Timeline } from '../components/Timeline';
 import { Card } from '../components/Card';
 import { Accordion } from '../components/Accordion';
-import { WaveDivider } from '../components/WaveDivider';
+import { KitengeDivider } from '../components/KitengeDivider';
 import { Button } from '../components/Button';
 import { PageBackdrop } from '../components/PageBackdrop';
 import { MotionItem, MotionSection, MotionStagger } from '../components/MotionSection';
@@ -24,16 +25,16 @@ export function ReintegrationPage() {
 
   return (
     <>
-      <section className="relative bg-cream overflow-hidden pt-12 pb-16 md:py-20">
-        <PageBackdrop src="/src/assets/images/kisii_pathway_home_1796001331292.jpg" />
+      <section className="relative bg-cream overflow-hidden pt-14 pb-16 md:py-22">
+        <PageBackdrop src={siteImages.socialWorkerVisit} />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Reintegration & Alternative Care' }]} />
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-brand-700 mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
               Family first · Best interests of the child
             </p>
-            <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
-              Safe reintegration and family-based alternative care
+            <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
+              Safe <em className="italic font-normal text-brand-700">reintegration</em> and family-based alternative care
             </h1>
             <p className="mt-5 text-base md:text-lg text-ink-700 leading-relaxed">
               Every child belongs in a safe, nurturing family. Residential institutional care is used strictly as a temporary last resort while social workers trace family, strengthen households, or coordinate lawful family-based alternatives.
@@ -50,25 +51,23 @@ export function ReintegrationPage() {
         </div>
       </section>
 
-      <WaveDivider from="cream" to="white" />
-
       {/* Detailed 4-step process */}
-      <section className="bg-white py-16 md:py-20">
+      <section className="bg-white py-20 md:py-24 border-t border-brand-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Step-by-step process"
             title="How safe reintegration works"
             description="No child is transitioned without careful preparation, safety checks, and ongoing follow-up."
-            className="mb-10"
+            className="mb-12"
           />
           <Timeline steps={approachSteps} detailed />
         </div>
       </section>
 
-      <WaveDivider from="white" to="brand" flip />
+      <KitengeDivider />
 
       {/* Alternative Care Options */}
-      <section className="bg-brand-50 py-16 md:py-20">
+      <section className="bg-cream py-20 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             eyebrow="Options considered by authorised professionals"
@@ -94,10 +93,8 @@ export function ReintegrationPage() {
         </div>
       </section>
 
-      <WaveDivider from="brand" to="cream" />
-
       {/* For Families & Caregivers */}
-      <section className="bg-cream py-16 md:py-20">
+      <section className="bg-white py-20 md:py-24 border-t border-brand-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
@@ -132,10 +129,8 @@ export function ReintegrationPage() {
         </div>
       </section>
 
-      <WaveDivider from="cream" to="white" flip />
-
       {/* FAQ Accordion */}
-      <section className="bg-white py-16 md:py-20">
+      <section className="bg-cream py-20 md:py-24 border-t border-brand-900/10">
         <MotionSection className="max-w-4xl mx-auto px-4 sm:px-6">
           <SectionHeading
             align="center"

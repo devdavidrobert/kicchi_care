@@ -1,4 +1,5 @@
 import { ShieldCheck, CameraOff, UserCheck, PhoneCall } from 'lucide-react';
+import { siteImages } from '../assets/media';
 import { usePageMeta } from '../lib/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Card } from '../components/Card';
@@ -37,13 +38,15 @@ export function SafeguardingPage() {
 
   return (
     <>
-      <section className="relative bg-cream overflow-hidden pt-12 pb-14 md:py-18">
-        <PageBackdrop src="/src/assets/images/kisii_sanctuary_grove_1796001332414.jpg" />
+      <section className="relative bg-cream overflow-hidden pt-14 pb-16 md:py-22">
+        <PageBackdrop src={siteImages.sanctuaryGrove} />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Safeguarding' }]} />
-          <p className="text-sm font-medium text-brand-700 mb-2">Article 9 of the Constitution</p>
-          <h1 className="text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
-            Child Safeguarding Commitment
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 mb-3">
+            Article 9 of the Constitution
+          </p>
+          <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
+            Child <em className="italic font-normal text-brand-700">Safeguarding</em> Commitment
           </h1>
           <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
             Child safety is foundational to every member institution in KICCHI-Care Reform and Reintegration Kisii. Below is a plain-language summary of Article 9 of our Constitution.
