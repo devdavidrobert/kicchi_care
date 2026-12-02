@@ -12,7 +12,7 @@ export function Card({ children, className, interactive = false }: CardProps) {
     <div
       className={cn(
         'bg-white rounded-2xl border border-brand-900/10 shadow-sm p-6 md:p-7 transition-all duration-300 ease-out',
-        interactive && 'group hover:shadow-lg hover:border-brand-600/25 hover:-translate-y-1',
+        interactive && 'group hover:shadow-md hover:border-brand-600/25',
         className
       )}
     >

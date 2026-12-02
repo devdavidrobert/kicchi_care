@@ -32,7 +32,7 @@ All editable content and placeholder configuration live in `src/content/`:
 
 - `src/content/siteConfig.ts`: Office address, phone, email, registration number, M-Pesa Paybill/Till & bank transfer placeholders, social URLs, core values, partners, and EN/SW translations.
 - `src/content/stats.ts`: Configurable impact numbers (leave `value: null` until verified).
-- `src/content/members.ts`: Registered CCI directory (6 sample placeholders — never publish child residence counts or identifying child data).
+- `src/content/members.ts`: Member institution directory (confirm every profile with the institution before publication; never publish child residence counts or identifying child data).
 - `src/content/leadership.ts`: Executive Committee names/roles and constitutional objectives.
 - `src/content/programmes.ts`: Programme activities and referral/support guidance.
 - `src/content/reintegration.ts`: Care reform approach steps, alternative care options, caregiver support, and FAQs.

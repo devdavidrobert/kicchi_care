@@ -99,7 +99,7 @@ export function VolunteerPage() {
   return (
     <>
       <section className="relative bg-cream overflow-hidden pt-14 pb-16 md:py-22">
-        <PageBackdrop src={siteImages.familySupportWorkshop} />
+        <PageBackdrop src={siteImages.hillsPanorama} />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Volunteer' }]} />
           <div className="max-w-3xl">

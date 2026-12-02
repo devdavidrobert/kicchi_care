@@ -39,6 +39,7 @@ export function PageBackdrop({ src, scrim = 'hero' }: PageBackdropProps) {
           className="absolute inset-0 bg-cream/88 pointer-events-none"
         />
       )}
+      <p className="absolute bottom-3 right-4 z-[1] rounded-full bg-brand-950/45 px-2.5 py-1 text-[0.65rem] text-white/90 pointer-events-none">Illustrative image</p>
     </>
   );
 }

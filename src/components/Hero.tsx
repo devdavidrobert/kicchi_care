@@ -32,6 +32,8 @@ export function Hero() {
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-t from-brand-950/75 via-transparent to-brand-950/35 pointer-events-none"
       />
+      <div aria-hidden="true" className="absolute inset-0 bg-brand-950/35 md:hidden pointer-events-none" />
+      <p className="absolute bottom-3 right-4 z-10 rounded-full bg-brand-950/45 px-2.5 py-1 text-[0.65rem] text-white/85">Illustrative image</p>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="max-w-3xl">

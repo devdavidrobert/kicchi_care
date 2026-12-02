@@ -90,6 +90,7 @@ export function HomePage() {
     { label: t.trustStrip.reporting, detail: 'Accountable governance', icon: Eye },
     { label: t.trustStrip.community, detail: 'Kisii Town · Kisii County', icon: Users },
   ];
+  const publishedStats = coalitionStats.filter((stat) => stat.value !== null);
 
   return (
     <>
@@ -192,26 +193,28 @@ export function HomePage() {
       </section>
 
       {/* 4. Coalition Reach & Impact Count-Up Strip */}
-      <section aria-label="Coalition reach" className="bg-white py-16 md:py-20 border-y border-brand-900/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-brand-900/10">
-            {coalitionStats.map((stat, idx) => (
-              <div
-                key={stat.id}
-                className={`${idx > 0 ? 'lg:pl-8' : ''} ${
-                  idx < coalitionStats.length - 1 ? 'lg:pr-8' : ''
-                }`}
-              >
-                <p className="font-[var(--font-display)] text-[clamp(2.5rem,4vw,3.5rem)] font-semibold text-brand-800 leading-none">
-                  <CountUpNumber value={stat.value} suffix={stat.suffix} />
-                </p>
-                <p className="mt-3 text-sm font-semibold text-ink-900">{stat.label}</p>
-                <p className="mt-1 text-xs text-ink-500 leading-relaxed">{stat.detail}</p>
-              </div>
-            ))}
+      {publishedStats.length > 0 && (
+        <section aria-label="Coalition reach" className="bg-white py-16 md:py-20 border-y border-brand-900/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-brand-900/10">
+              {publishedStats.map((stat, idx) => (
+                <div
+                  key={stat.id}
+                  className={`${idx > 0 ? 'lg:pl-8' : ''} ${
+                    idx < publishedStats.length - 1 ? 'lg:pr-8' : ''
+                  }`}
+                >
+                  <p className="font-[var(--font-display)] text-[clamp(2.5rem,4vw,3.5rem)] font-semibold text-brand-800 leading-none">
+                    <CountUpNumber value={stat.value!} suffix={stat.suffix} />
+                  </p>
+                  <p className="mt-3 text-sm font-semibold text-ink-900">{stat.label}</p>
+                  <p className="mt-1 text-xs text-ink-500 leading-relaxed">{stat.detail}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 5. What We Do — Numbered Editorial List with Hairline Dividers */}
       <section className="bg-cream py-20 md:py-28">

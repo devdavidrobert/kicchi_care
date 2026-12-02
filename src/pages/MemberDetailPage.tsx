@@ -7,6 +7,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
 import { PageBackdrop } from '../components/PageBackdrop';
+import { InstitutionLocationArt } from '../components/InstitutionLocationArt';
 
 export function MemberDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -53,15 +54,7 @@ export function MemberDetailPage() {
         />
 
         <div className="bg-white rounded-2xl border border-brand-900/10 shadow-sm overflow-hidden">
-          <div className="aspect-[21/9] w-full overflow-hidden bg-brand-50">
-            <img
-              src={institution.image}
-              alt={institution.imageAlt}
-              width={1080}
-              height={463}
-              className="w-full h-full object-cover object-center"
-            />
-          </div>
+          <InstitutionLocationArt ward={institution.ward} subCounty={institution.subCounty} detail />
 
           <div className="p-6 md:p-10">
             <div className="text-xs text-ink-500 mb-3">
