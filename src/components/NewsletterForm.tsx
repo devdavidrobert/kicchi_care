@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { newsletterSchema } from '../lib/validators';
+import { postFormJson } from '../lib/formSubmit';
 import { useToast } from '../context/ToastContext';
 import { Button } from './Button';
 
@@ -23,15 +24,7 @@ export function NewsletterForm() {
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(parsed.data),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || 'Unable to subscribe.');
-      }
+      const data = await postFormJson('/api/newsletter', parsed.data);
       setSubscribed(true);
       showToast({ title: 'Subscribed', description: data.message, variant: 'success' });
       setEmail('');

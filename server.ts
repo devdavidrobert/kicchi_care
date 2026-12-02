@@ -11,7 +11,7 @@ import {
   newsletterSchema,
   receiptRequestSchema,
 } from './src/lib/validators';
-import { dispatchEmail } from './src/lib/email';
+import { dispatchEmail, isEmailConfigured } from './src/lib/email';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -53,6 +53,10 @@ async function startServer() {
   const contactTo = process.env.CONTACT_TO_EMAIL || 'info@kicchi.org';
   const safeguardingTo = process.env.SAFEGUARDING_TO_EMAIL || contactTo;
 
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({ ok: true, emailConfigured: isEmailConfigured() });
+  });
+
   app.post('/api/contact', standardLimiter, async (req: Request, res: Response) => {
     const parsed = contactSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -76,13 +80,26 @@ async function startServer() {
           parsed.data.message,
         ].join('\n'),
       });
+      if (!result.delivered) {
+        return res.status(503).json({
+          ok: false,
+          code: 'EMAIL_NOT_CONFIGURED',
+          recipient: contactTo,
+          error: `Online email delivery is not configured on the server yet. Please email us directly at ${contactTo} or use the email app button below.`,
+        });
+      }
       return res.status(200).json({
         ok: true,
         mode: result.mode,
         message: 'Thank you. Your message has been received by the KICCHI-Care office.',
       });
-    } catch {
-      return res.status(500).json({ ok: false, error: 'Unable to process your message right now. Please try again shortly.' });
+    } catch (err) {
+      console.error('[contact-email-error]', err instanceof Error ? err.message : 'Unknown error');
+      return res.status(500).json({
+        ok: false,
+        recipient: contactTo,
+        error: `We could not send your message automatically right now. Please email ${contactTo} directly or try again shortly.`,
+      });
     }
   });
 
@@ -114,13 +131,26 @@ async function startServer() {
           parsed.data.motivation,
         ].join('\n'),
       });
+      if (!result.delivered) {
+        return res.status(503).json({
+          ok: false,
+          code: 'EMAIL_NOT_CONFIGURED',
+          recipient: contactTo,
+          error: `Online email delivery is not configured on the server yet. Please email your application to ${contactTo} or use the email app button below.`,
+        });
+      }
       return res.status(200).json({
         ok: true,
         mode: result.mode,
         message: 'Thank you for applying to volunteer. Our coordinator will follow up regarding vetting and orientation.',
       });
-    } catch {
-      return res.status(500).json({ ok: false, error: 'Unable to submit your application right now.' });
+    } catch (err) {
+      console.error('[volunteer-email-error]', err instanceof Error ? err.message : 'Unknown error');
+      return res.status(500).json({
+        ok: false,
+        recipient: contactTo,
+        error: `Unable to submit your application automatically right now. Please email ${contactTo} directly.`,
+      });
     }
   });
 
@@ -149,13 +179,26 @@ async function startServer() {
           parsed.data.partnershipInterest,
         ].join('\n'),
       });
+      if (!result.delivered) {
+        return res.status(503).json({
+          ok: false,
+          code: 'EMAIL_NOT_CONFIGURED',
+          recipient: contactTo,
+          error: `Online email delivery is not configured on the server yet. Please email ${contactTo} directly or use the email app button below.`,
+        });
+      }
       return res.status(200).json({
         ok: true,
         mode: result.mode,
         message: 'Thank you. Our Executive Committee secretariat will review your partnership inquiry.',
       });
-    } catch {
-      return res.status(500).json({ ok: false, error: 'Unable to submit partnership inquiry right now.' });
+    } catch (err) {
+      console.error('[partner-email-error]', err instanceof Error ? err.message : 'Unknown error');
+      return res.status(500).json({
+        ok: false,
+        recipient: contactTo,
+        error: `Unable to submit partnership inquiry automatically right now. Please email ${contactTo} directly.`,
+      });
     }
   });
 
@@ -184,15 +227,25 @@ async function startServer() {
           parsed.data.whatHappened,
         ].join('\n'),
       });
+      if (!result.delivered) {
+        return res.status(503).json({
+          ok: false,
+          code: 'EMAIL_NOT_CONFIGURED',
+          recipient: safeguardingTo,
+          error: `Online safeguarding email delivery is not configured yet. If a child is in immediate danger, call Childline Kenya on 116 or contact ${safeguardingTo} directly.`,
+        });
+      }
       return res.status(200).json({
         ok: true,
         mode: result.mode,
         message:
           'Your concern has been routed confidentially to the designated safeguarding contact. If a child is in immediate danger, please call emergency services or Childline Kenya on 116.',
       });
-    } catch {
+    } catch (err) {
+      console.error('[safeguarding-email-error]', err instanceof Error ? err.message : 'Unknown error');
       return res.status(500).json({
         ok: false,
+        recipient: safeguardingTo,
         error: 'We could not transmit this report electronically. If urgent, call emergency services or Childline Kenya on 116 immediately.',
       });
     }
@@ -213,12 +266,21 @@ async function startServer() {
         subject: `[KICCHI-Care Newsletter Signup]`,
         text: `New newsletter subscription request: ${parsed.data.email}`,
       });
+      if (!result.delivered) {
+        return res.status(503).json({
+          ok: false,
+          code: 'EMAIL_NOT_CONFIGURED',
+          recipient: contactTo,
+          error: `Newsletter email delivery is not configured yet. Please email ${contactTo} to join our mailing list.`,
+        });
+      }
       return res.status(200).json({
         ok: true,
         mode: result.mode,
         message: 'Thank you for subscribing to KICCHI-Care coalition updates.',
       });
-    } catch {
+    } catch (err) {
+      console.error('[newsletter-email-error]', err instanceof Error ? err.message : 'Unknown error');
       return res.status(500).json({ ok: false, error: 'Unable to subscribe right now. Please try again.' });
     }
   });
@@ -246,13 +308,26 @@ async function startServer() {
           `Reference / M-Pesa Code: ${parsed.data.referenceCode || 'Not provided'}`,
         ].join('\n'),
       });
+      if (!result.delivered) {
+        return res.status(503).json({
+          ok: false,
+          code: 'EMAIL_NOT_CONFIGURED',
+          recipient: contactTo,
+          error: `Online email delivery is not configured yet. Please email your receipt details to ${contactTo} or use the email app button below.`,
+        });
+      }
       return res.status(200).json({
         ok: true,
         mode: result.mode,
         message: 'Thank you. Your receipt request has been forwarded to the coalition Treasurer.',
       });
-    } catch {
-      return res.status(500).json({ ok: false, error: 'Unable to submit receipt request right now.' });
+    } catch (err) {
+      console.error('[receipt-email-error]', err instanceof Error ? err.message : 'Unknown error');
+      return res.status(500).json({
+        ok: false,
+        recipient: contactTo,
+        error: `Unable to submit receipt request automatically right now. Please email ${contactTo} directly.`,
+      });
     }
   });
 

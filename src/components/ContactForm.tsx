@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Mail } from 'lucide-react';
 import { contactSchema } from '../lib/validators';
+import { buildMailtoHref, postFormJson } from '../lib/formSubmit';
+import { siteConfig } from '../content/siteConfig';
 import { useToast } from '../context/ToastContext';
 import { Button } from './Button';
 
@@ -13,12 +15,14 @@ export function ContactForm() {
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setFallbackMailto(null);
 
     const parsed = contactSchema.safeParse({ name, email, phone, subject, message, honeypot });
     if (!parsed.success) {
@@ -28,15 +32,7 @@ export function ContactForm() {
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(parsed.data),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || 'Unable to send your message.');
-      }
+      const data = await postFormJson('/api/contact', parsed.data);
       setSubmitted(true);
       showToast({ title: 'Message sent', description: data.message, variant: 'success' });
       setName('');
@@ -47,6 +43,15 @@ export function ContactForm() {
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Something went wrong.';
       setError(msg);
+      setFallbackMailto(
+        buildMailtoHref(siteConfig.email, `[KICCHI-Care Contact] ${parsed.data.subject}`, [
+          `Name: ${parsed.data.name}`,
+          `Email: ${parsed.data.email}`,
+          `Phone: ${parsed.data.phone || 'Not provided'}`,
+          '',
+          parsed.data.message,
+        ])
+      );
       showToast({ title: 'Message not sent', description: msg, variant: 'error' });
     } finally {
       setSubmitting(false);
@@ -163,9 +168,18 @@ export function ContactForm() {
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-danger font-medium">
-          {error}
-        </p>
+        <div role="alert" className="rounded-xl bg-clay-100 border border-danger/25 p-3.5 space-y-2">
+          <p className="text-sm text-danger font-medium">{error}</p>
+          {fallbackMailto && (
+            <a
+              href={fallbackMailto}
+              className="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 hover:underline underline-offset-4"
+            >
+              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Send this message via your email app ({siteConfig.email})</span>
+            </a>
+          )}
+        </div>
       )}
 
       <Button type="submit" variant="primary" disabled={submitting}>

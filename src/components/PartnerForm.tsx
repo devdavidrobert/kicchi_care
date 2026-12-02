@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Mail } from 'lucide-react';
 import { partnerSchema } from '../lib/validators';
+import { buildMailtoHref, postFormJson } from '../lib/formSubmit';
+import { siteConfig } from '../content/siteConfig';
 import { useToast } from '../context/ToastContext';
 import { Button } from './Button';
 
@@ -16,12 +18,14 @@ export function PartnerForm() {
   const [partnershipInterest, setPartnershipInterest] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setFallbackMailto(null);
 
     const parsed = partnerSchema.safeParse({
       organisationName,
@@ -40,15 +44,7 @@ export function PartnerForm() {
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/partner', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(parsed.data),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || 'Unable to submit partnership inquiry.');
-      }
+      const data = await postFormJson('/api/partner', parsed.data);
       setSubmitted(true);
       showToast({ title: 'Partnership inquiry sent', description: data.message, variant: 'success' });
       setOrganisationName('');
@@ -59,6 +55,22 @@ export function PartnerForm() {
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Submission failed.';
       setError(msg);
+      setFallbackMailto(
+        buildMailtoHref(
+          siteConfig.email,
+          `[KICCHI-Care Partnership] ${parsed.data.organisationName}`,
+          [
+            `Organisation: ${parsed.data.organisationName}`,
+            `Type: ${parsed.data.organisationType}`,
+            `Contact Person: ${parsed.data.contactPerson}`,
+            `Email: ${parsed.data.email}`,
+            `Phone: ${parsed.data.phone}`,
+            '',
+            `Partnership Interest:`,
+            parsed.data.partnershipInterest,
+          ]
+        )
+      );
       showToast({ title: 'Could not send inquiry', description: msg, variant: 'error' });
     } finally {
       setSubmitting(false);
@@ -202,9 +214,18 @@ export function PartnerForm() {
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-danger font-medium">
-          {error}
-        </p>
+        <div role="alert" className="rounded-xl bg-clay-100 border border-danger/25 p-3.5 space-y-2">
+          <p className="text-sm text-danger font-medium">{error}</p>
+          {fallbackMailto && (
+            <a
+              href={fallbackMailto}
+              className="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 hover:underline underline-offset-4"
+            >
+              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Send partnership inquiry via your email app ({siteConfig.email})</span>
+            </a>
+          )}
+        </div>
       )}
 
       <Button type="submit" variant="primary" disabled={submitting}>

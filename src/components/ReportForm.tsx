@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Lock } from 'lucide-react';
+import { CheckCircle2, Lock, Mail } from 'lucide-react';
 import { reportSchema } from '../lib/validators';
+import { buildMailtoHref, postFormJson } from '../lib/formSubmit';
+import { siteConfig } from '../content/siteConfig';
 import { useToast } from '../context/ToastContext';
 import { Button } from './Button';
 
@@ -16,12 +18,14 @@ export function ReportForm() {
   const [reporterContact, setReporterContact] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setFallbackMailto(null);
 
     const parsed = reportSchema.safeParse({
       whatHappened,
@@ -40,15 +44,7 @@ export function ReportForm() {
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/report', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(parsed.data),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || 'Unable to submit your report.');
-      }
+      const data = await postFormJson('/api/report', parsed.data);
       setSubmitted(true);
       showToast({
         title: 'Concern submitted confidentially',
@@ -62,6 +58,21 @@ export function ReportForm() {
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Submission error.';
       setError(msg);
+      setFallbackMailto(
+        buildMailtoHref(
+          siteConfig.safeguardingEmail,
+          `[URGENT SAFEGUARDING REPORT] ${parsed.data.urgency} — ${parsed.data.location}`,
+          [
+            `Urgency: ${parsed.data.urgency}`,
+            `Location / Sub-County: ${parsed.data.location}`,
+            `Reporter Name: ${parsed.data.isAnonymous ? 'Anonymous' : parsed.data.reporterName || 'Not provided'}`,
+            `Reporter Contact: ${parsed.data.isAnonymous ? 'Anonymous' : parsed.data.reporterContact || 'Not provided'}`,
+            '',
+            `Details:`,
+            parsed.data.whatHappened,
+          ]
+        )
+      );
       showToast({ title: 'Could not transmit report', description: msg, variant: 'error' });
     } finally {
       setSubmitting(false);
@@ -216,9 +227,18 @@ export function ReportForm() {
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-danger font-medium">
-          {error}
-        </p>
+        <div role="alert" className="rounded-xl bg-clay-100 border border-danger/25 p-3.5 space-y-2">
+          <p className="text-sm text-danger font-medium">{error}</p>
+          {fallbackMailto && (
+            <a
+              href={fallbackMailto}
+              className="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 hover:underline underline-offset-4"
+            >
+              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Send report via your email app ({siteConfig.safeguardingEmail})</span>
+            </a>
+          )}
+        </div>
       )}
 
       <Button type="submit" variant="primary" size="lg" disabled={submitting}>

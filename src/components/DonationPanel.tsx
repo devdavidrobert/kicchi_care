@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Info, Smartphone, Landmark } from 'lucide-react';
+import { CheckCircle2, Info, Smartphone, Landmark, Mail } from 'lucide-react';
 import { siteConfig } from '../content/siteConfig';
 import { receiptRequestSchema } from '../lib/validators';
+import { buildMailtoHref, postFormJson } from '../lib/formSubmit';
 import { useToast } from '../context/ToastContext';
 import { Button } from './Button';
 
@@ -15,6 +16,7 @@ export function DonationPanel() {
   const [referenceCode, setReferenceCode] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -23,6 +25,7 @@ export function DonationPanel() {
   async function handleReceiptSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setFallbackMailto(null);
 
     const parsed = receiptRequestSchema.safeParse({
       donorName,
@@ -41,15 +44,7 @@ export function DonationPanel() {
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/receipt-request', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(parsed.data),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || 'Unable to submit receipt request.');
-      }
+      const data = await postFormJson('/api/receipt-request', parsed.data);
       setSubmitted(true);
       showToast({
         title: 'Receipt request sent',
@@ -63,6 +58,20 @@ export function DonationPanel() {
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Submission failed.';
       setError(msg);
+      setFallbackMailto(
+        buildMailtoHref(
+          siteConfig.email,
+          `[KICCHI-Care Donation Receipt Request] ${parsed.data.donorName}`,
+          [
+            `Donor Name: ${parsed.data.donorName}`,
+            `Email: ${parsed.data.email}`,
+            `Frequency: ${parsed.data.frequency}`,
+            `Channel: ${parsed.data.channel}`,
+            `Amount (KES): ${parsed.data.amountKes}`,
+            `Reference / M-Pesa Code: ${parsed.data.referenceCode || 'Not provided'}`,
+          ]
+        )
+      );
       showToast({ title: 'Could not send request', description: msg, variant: 'error' });
     } finally {
       setSubmitting(false);
@@ -276,9 +285,18 @@ export function DonationPanel() {
             </div>
 
             {error && (
-              <p role="alert" className="text-sm text-danger font-medium">
-                {error}
-              </p>
+              <div role="alert" className="rounded-xl bg-clay-100 border border-danger/25 p-3.5 space-y-2">
+                <p className="text-sm text-danger font-medium">{error}</p>
+                {fallbackMailto && (
+                  <a
+                    href={fallbackMailto}
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 hover:underline underline-offset-4"
+                  >
+                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Send receipt request via your email app ({siteConfig.email})</span>
+                  </a>
+                )}
+              </div>
             )}
 
             <Button type="submit" variant="primary" disabled={submitting}>
