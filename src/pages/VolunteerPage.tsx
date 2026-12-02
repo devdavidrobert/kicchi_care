@@ -107,7 +107,7 @@ export function VolunteerPage() {
               Vetted service · Article 9 child safeguarding
             </p>
             <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
-              Volunteer with KICCHI-Care in <em className="italic font-normal text-brand-700">Kisii County</em>
+              Volunteer with KICCHI-Care in Kisii County
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
               Teachers, social workers, counsellors, healthcare professionals, administrators, and skilled community members play a vital role alongside our member Charitable Children’s Institutions in protecting children and supporting safe family reintegration.

@@ -41,7 +41,7 @@ export function TeamCard({ member }: { member: LeadershipMember }) {
             {member.role}
           </p>
           <h3 className="text-xl font-semibold text-ink-900 leading-snug">{member.name}</h3>
-          <p className="text-xs text-ink-500 mt-1">{member.affiliation}</p>
+          <p className="text-[13px] text-ink-600 mt-1">{member.affiliation}</p>
         </div>
       </div>
       <p className="text-sm text-ink-700 leading-relaxed flex-1 pt-3 border-t border-brand-900/10">

@@ -59,7 +59,7 @@ export function PrivacyPage() {
             </p>
           </div>
 
-          <Card className="bg-sun-100/70 border-sun-500/30 p-4 text-xs text-ink-900">
+          <Card className="bg-sun-100/70 border-sun-500/30 p-4 text-[13px] text-ink-900">
             Pre-launch notice: Have this policy reviewed by qualified Kenyan legal counsel before publishing live.
           </Card>
         </div>

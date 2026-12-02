@@ -1,36 +1,32 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { responsiveSrcSets } from '../assets/media';
 
 interface PageBackdropProps {
   src: string;
-  scrim?: 'hero' | 'soft';
+  scrim?: 'standard' | 'soft';
 }
 
-export function PageBackdrop({ src, scrim = 'hero' }: PageBackdropProps) {
-  const prefersReduced = useReducedMotion();
-
+export function PageBackdrop({ src, scrim = 'standard' }: PageBackdropProps) {
   return (
     <>
-      <motion.img
+      <img
         src={src}
+        srcSet={responsiveSrcSets[src]}
+        sizes="100vw"
         alt=""
         aria-hidden="true"
-        width={1600}
-        height={900}
-        referrerPolicy="no-referrer"
-        initial={prefersReduced ? false : { scale: 1.04, opacity: 0.85 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none will-change-transform"
+        width={1376}
+        height={768}
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
       />
-      {scrim === 'hero' ? (
+      {scrim === 'standard' ? (
         <>
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-cream via-cream/88 to-cream/32 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-r from-cream via-cream/95 to-cream/78 pointer-events-none"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-cream/70 via-transparent to-cream/30 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-b from-cream/40 via-transparent to-cream pointer-events-none"
           />
         </>
       ) : (
@@ -39,7 +35,9 @@ export function PageBackdrop({ src, scrim = 'hero' }: PageBackdropProps) {
           className="absolute inset-0 bg-cream/88 pointer-events-none"
         />
       )}
-      <p className="absolute bottom-3 right-4 z-[1] rounded-full bg-brand-950/45 px-2.5 py-1 text-[0.65rem] text-white/90 pointer-events-none">Illustrative image</p>
+      <p className="absolute bottom-3 right-4 z-[1] rounded-full bg-brand-950/65 px-2.5 py-1 text-[11px] font-medium text-white/90 pointer-events-none">
+        Illustrative image
+      </p>
     </>
   );
 }

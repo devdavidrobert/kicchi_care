@@ -4,6 +4,7 @@ import { ChevronDown, Menu } from 'lucide-react';
 import { siteConfig } from '../content/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { Button } from './Button';
+import { BrandLogo } from './BrandLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { MobileMenu } from './MobileMenu';
 
@@ -94,38 +95,9 @@ export function Header() {
             scrolled ? 'h-14 md:h-[60px]' : 'h-16 md:h-[72px]'
           }`}
         >
-          {/* Zone 1: Bespoke Sanctuary Arch Emblem + Wordmark */}
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group"
-          >
-            <svg
-              viewBox="0 0 40 40"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className={`shrink-0 transition-all duration-300 ${
-                scrolled ? 'w-7 h-7' : 'w-8 h-8 md:w-9 md:h-9'
-              }`}
-              aria-hidden="true"
-            >
-              <rect width="40" height="40" rx="11" fill="#0b3d34" />
-              <path
-                d="M11 26.5C11 19.6 15 15 20 15C25 15 29 19.6 29 26.5"
-                stroke="#effaf7"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-              <path
-                d="M15.2 27.5C15.8 22.8 17.7 20.2 20 20.2C22.3 20.2 24.2 22.8 24.8 27.5"
-                stroke="#46b89c"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              <circle cx="20" cy="11.2" r="2.7" fill="#f6b93b" />
-            </svg>
-            <span className="font-[var(--font-display)] text-lg md:text-xl font-semibold text-ink-900 tracking-tight group-hover:text-brand-700 transition-colors">
-              {siteConfig.shortName}
-            </span>
+          {/* Zone 1: Unified Brand Lockup */}
+          <Link to="/" className="group inline-flex items-center">
+            <BrandLogo tone="light" compact={scrolled} />
           </Link>
 
           {/* Zone 2: Grouped 5-link Navigation (visible from lg: 1024px+ laptops) */}

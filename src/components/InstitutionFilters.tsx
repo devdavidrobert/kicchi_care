@@ -32,7 +32,7 @@ export function InstitutionFilters({
     <div className="bg-white rounded-2xl border border-brand-900/10 shadow-sm p-5 md:p-6">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
-          <label htmlFor="member-search" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="member-search" className="block text-[13px] font-semibold text-ink-700 mb-1.5">
             Search by name or ward
           </label>
           <div className="relative">
@@ -49,7 +49,7 @@ export function InstitutionFilters({
         </div>
 
         <div>
-          <label htmlFor="filter-subcounty" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="filter-subcounty" className="block text-[13px] font-semibold text-ink-700 mb-1.5">
             Sub-county
           </label>
           <select
@@ -68,7 +68,7 @@ export function InstitutionFilters({
         </div>
 
         <div>
-          <label htmlFor="filter-service" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="filter-service" className="block text-[13px] font-semibold text-ink-700 mb-1.5">
             Service offered
           </label>
           <select
@@ -87,7 +87,7 @@ export function InstitutionFilters({
         </div>
 
         <div>
-          <label htmlFor="filter-age" className="block text-xs font-semibold text-ink-700 mb-1.5">
+          <label htmlFor="filter-age" className="block text-[13px] font-semibold text-ink-700 mb-1.5">
             Age group supported
           </label>
           <select
@@ -106,7 +106,7 @@ export function InstitutionFilters({
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-brand-900/10 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-500">
+      <div className="mt-4 pt-3 border-t border-brand-900/10 flex flex-wrap items-center justify-between gap-3 text-[13px] text-ink-600">
         <p className="tabular-nums">
           Showing <span className="font-semibold text-ink-900">{totalResults}</span> member{' '}
           {totalResults === 1 ? 'institution' : 'institutions'}

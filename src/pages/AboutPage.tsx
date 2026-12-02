@@ -115,7 +115,7 @@ export function AboutPage() {
                   <p className="text-xs font-semibold text-ink-900">
                     Connect with Bishop Robert
                   </p>
-                  <p className="text-xs text-ink-500 leading-relaxed">
+                  <p className="text-[13px] text-ink-600 leading-relaxed">
                     Interested in learning more about Bishop Robert’s work or connecting with KICCHI-Care Reform and Reintegration CBO?
                   </p>
                   <div className="pt-1 space-y-2">
@@ -148,7 +148,7 @@ export function AboutPage() {
                     Official CBO Registration
                   </h3>
                 </div>
-                <p className="text-xs text-ink-500 leading-relaxed mb-4">
+                <p className="text-[13px] text-ink-600 leading-relaxed mb-4">
                   {siteConfig.registrationDetails.certificateType} · {siteConfig.registrationDetails.act}
                 </p>
                 <dl className="space-y-2 text-xs">
@@ -270,7 +270,7 @@ export function AboutPage() {
                   <p className="text-xs font-semibold text-ink-900">
                     Connect with Benter
                   </p>
-                  <p className="text-xs text-ink-500 leading-relaxed">
+                  <p className="text-[13px] text-ink-600 leading-relaxed">
                     Interested in learning more about Benter’s work or connecting with KICCHI-Care Reform and Reintegration CBO?
                   </p>
                   <div className="pt-1 space-y-2">
@@ -380,7 +380,7 @@ export function AboutPage() {
                   <p className="text-xs font-semibold text-ink-900">
                     Connect with Mary Samuel
                   </p>
-                  <p className="text-xs text-ink-500 leading-relaxed">
+                  <p className="text-[13px] text-ink-600 leading-relaxed">
                     Interested in learning more about Mary’s work or connecting with KICCHI-Care Reform and Reintegration CBO?
                   </p>
                   <div className="pt-1 space-y-2">

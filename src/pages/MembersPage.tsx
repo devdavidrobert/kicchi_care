@@ -55,7 +55,7 @@ export function MembersPage() {
               Coalition directory · Kisii County
             </p>
             <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
-              Registered member institutions across <em className="italic font-normal text-brand-700">Kisii County</em>
+              Registered member institutions across Kisii County
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
               Filter by sub-county, care service, or age group to connect with participating Charitable Children’s Institutions.

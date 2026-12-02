@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { siteConfig } from '../content/siteConfig';
+import { BrandLogo } from './BrandLogo';
 import { KitengePatternOverlay } from './illustrations/EditorialIllustrations';
 
 export function Footer() {
@@ -16,16 +17,13 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
           {/* Mission Column */}
           <div className="lg:col-span-1">
-            <p className="font-[var(--font-display)] text-xl font-semibold text-white">
-              {siteConfig.shortName}
-            </p>
-            <p className="mt-1 text-xs text-sun-400 font-medium">
-              {siteConfig.organizationName}
-            </p>
+            <Link to="/" className="inline-flex items-center">
+              <BrandLogo tone="dark" showSubtitle />
+            </Link>
             <p className="mt-4 text-sm text-brand-50/90 leading-relaxed">
               {siteConfig.mission}
             </p>
-            <p className="mt-4 text-xs text-brand-100/80">
+            <p className="mt-4 text-[13px] text-brand-100/85">
               A community-based, non-profit initiative.
             </p>
           </div>
@@ -91,7 +89,7 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-            <p className="mt-5 text-xs text-brand-100/80 leading-relaxed">
+            <p className="mt-5 text-[13px] text-brand-100/85 leading-relaxed">
               Immediate danger? Call emergency services or Childline Kenya on{' '}
               <span className="font-semibold text-white">{siteConfig.childlineNumber}</span>.
             </p>
@@ -121,7 +119,7 @@ export function Footer() {
                   </a>
                   <a
                     href={`mailto:${siteConfig.secondaryEmail}`}
-                    className="block text-xs text-brand-100/80 hover:text-sun-400 transition-colors break-all"
+                    className="block text-[13px] text-brand-100/85 hover:text-sun-400 transition-colors break-all"
                   >
                     {siteConfig.secondaryEmail}
                   </a>
@@ -131,7 +129,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-brand-100/80">
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-brand-100/85">
           <p>
             © {year} {siteConfig.organizationName}. All rights reserved.
           </p>

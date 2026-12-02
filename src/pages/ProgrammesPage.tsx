@@ -43,7 +43,7 @@ export function ProgrammesPage() {
               Coalition programmes
             </p>
             <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
-              Coordinated care, family support, and <em className="italic font-normal text-brand-700">reintegration</em> services
+              Coordinated care, family support, and reintegration services
             </h1>
             <p className="mt-5 text-base md:text-lg text-ink-700 leading-relaxed max-w-2xl">
               Each activity below reflects our commitment to keeping children safe, strengthening families, and working transparently with statutory authorities in Kisii County.

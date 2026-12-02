@@ -57,7 +57,7 @@ export function MemberDetailPage() {
           <InstitutionLocationArt ward={institution.ward} subCounty={institution.subCounty} detail />
 
           <div className="p-6 md:p-10">
-            <div className="text-xs text-ink-500 mb-3">
+            <div className="text-[13px] text-ink-600 mb-3">
               <span className="font-semibold uppercase tracking-[0.12em] text-brand-700">
                 {institution.registrationStatus}
               </span>

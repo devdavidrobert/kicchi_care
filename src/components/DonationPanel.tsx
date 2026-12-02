@@ -1,18 +1,38 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Info, Smartphone, Landmark, Mail } from 'lucide-react';
+import { CheckCircle2, Info, Smartphone, Landmark, Mail, Copy, Check } from 'lucide-react';
 import { siteConfig } from '../content/siteConfig';
 import { receiptRequestSchema } from '../lib/validators';
 import { buildMailtoHref, postFormJson } from '../lib/formSubmit';
 import { useToast } from '../context/ToastContext';
 import { Button } from './Button';
 
+const PRESET_AMOUNTS = [
+  {
+    amount: '500',
+    label: 'KES 500',
+    outcome: 'Exercise books and basic school stationery supplies',
+  },
+  {
+    amount: '1000',
+    label: 'KES 1,000',
+    outcome: 'Social-worker family tracing phone & local travel coordination',
+  },
+  {
+    amount: '2500',
+    label: 'KES 2,500',
+    outcome: 'Caregiver parenting workshop & reintegration home visit',
+  },
+] as const;
+
 export function DonationPanel() {
   const { showToast } = useToast();
   const [frequency, setFrequency] = useState<'one-off' | 'monthly'>('one-off');
+  const [selectedPreset, setSelectedPreset] = useState<string>('1000');
+  const [copiedField, setCopiedField] = useState<string | null>(null);
   const [donorName, setDonorName] = useState('');
   const [email, setEmail] = useState('');
   const [channel, setChannel] = useState<'M-Pesa' | 'Bank Transfer'>('M-Pesa');
-  const [amountKes, setAmountKes] = useState('');
+  const [amountKes, setAmountKes] = useState('1000');
   const [referenceCode, setReferenceCode] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -21,6 +41,34 @@ export function DonationPanel() {
   const [submitted, setSubmitted] = useState(false);
 
   const { donationConfig } = siteConfig;
+
+  async function handleCopy(label: string, value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedField(label);
+      showToast({ title: `${label} copied`, description: value, variant: 'success' });
+      window.setTimeout(() => {
+        setCopiedField((cur) => (cur === label ? null : cur));
+      }, 2200);
+    } catch {
+      showToast({
+        title: `Copy ${label}`,
+        description: `Please enter ${value} in your banking or M-Pesa app.`,
+        variant: 'info',
+      });
+    }
+  }
+
+  function handleSelectPreset(presetAmount: string) {
+    setSelectedPreset(presetAmount);
+    if (presetAmount === 'custom') {
+      setAmountKes('');
+      const el = document.getElementById('receipt-amount');
+      if (el) el.focus();
+    } else {
+      setAmountKes(presetAmount);
+    }
+  }
 
   async function handleReceiptSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -47,13 +95,12 @@ export function DonationPanel() {
       const data = await postFormJson('/api/receipt-request', parsed.data);
       setSubmitted(true);
       showToast({
-        title: 'Receipt request sent',
+        title: frequency === 'monthly' ? 'Monthly pledge & receipt recorded' : 'Receipt request sent',
         description: data.message,
         variant: 'success',
       });
       setDonorName('');
       setEmail('');
-      setAmountKes('');
       setReferenceCode('');
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Submission failed.';
@@ -78,13 +125,17 @@ export function DonationPanel() {
     }
   }
 
+  const activeOutcome =
+    PRESET_AMOUNTS.find((p) => p.amount === selectedPreset)?.outcome ||
+    'Flexible support allocated by the coalition treasury toward schooling and family reintegration.';
+
   return (
     <div className="bg-white rounded-2xl border border-brand-900/10 shadow-sm p-6 md:p-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-brand-900/10">
         <div>
           <h3 className="text-2xl font-semibold text-ink-900">Support KICCHI-Care</h3>
           <p className="text-sm text-ink-700 mt-1">
-            Lawful resource mobilisation supporting family strengthening, schooling, and reintegration follow-up.
+            Direct stewardship funding family strengthening, schooling continuity, and safe reintegration follow-up.
           </p>
         </div>
 
@@ -121,20 +172,70 @@ export function DonationPanel() {
         </div>
       </div>
 
-      {/* Verification notice */}
+      {/* Suggested Contribution Focus */}
+      <div className="mt-6">
+        <p className="text-[13px] font-semibold text-ink-900 mb-3">
+          Choose a suggested contribution focus ({frequency === 'monthly' ? 'monthly pledge' : 'one-off gift'})
+        </p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {PRESET_AMOUNTS.map((preset) => {
+            const active = selectedPreset === preset.amount;
+            return (
+              <button
+                key={preset.amount}
+                type="button"
+                onClick={() => handleSelectPreset(preset.amount)}
+                aria-pressed={active}
+                className={`rounded-xl border px-4 py-3 text-left transition-all cursor-pointer ${
+                  active
+                    ? 'border-brand-700 bg-brand-50 text-brand-900 ring-1 ring-brand-700/30'
+                    : 'border-brand-900/15 bg-cream/50 text-ink-900 hover:border-brand-600/40'
+                }`}
+              >
+                <span className="block font-[var(--font-display)] text-lg font-semibold tabular-nums">
+                  {preset.label}
+                </span>
+                <span className="mt-0.5 block text-[12px] text-ink-600 leading-snug line-clamp-2">
+                  {preset.outcome}
+                </span>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => handleSelectPreset('custom')}
+            aria-pressed={selectedPreset === 'custom'}
+            className={`rounded-xl border px-4 py-3 text-left transition-all cursor-pointer ${
+              selectedPreset === 'custom'
+                ? 'border-brand-700 bg-brand-50 text-brand-900 ring-1 ring-brand-700/30'
+                : 'border-brand-900/15 bg-cream/50 text-ink-900 hover:border-brand-600/40'
+            }`}
+          >
+            <span className="block font-[var(--font-display)] text-lg font-semibold">Custom</span>
+            <span className="mt-0.5 block text-[12px] text-ink-600 leading-snug">
+              Any amount toward care &amp; education
+            </span>
+          </button>
+        </div>
+        <p className="mt-3 text-[13px] text-brand-800 font-medium">
+          Selected focus: <span className="font-normal text-ink-700">{activeOutcome}</span>
+        </p>
+      </div>
+
+      {/* Donor assurance notice */}
       <div className="mt-6 rounded-xl bg-sun-100 border border-sun-500/30 p-4 flex items-start gap-3 text-sm text-ink-900">
         <Info className="w-5 h-5 text-sun-600 shrink-0 mt-0.5" aria-hidden="true" />
         <div>
           <p className="font-semibold">{donationConfig.note}</p>
-          <p className="text-ink-700 mt-0.5">
+          <p className="text-ink-700 mt-1">
             {frequency === 'monthly'
-              ? 'For recurring monthly support, please configure a standing order with your bank or M-Pesa using Paybill 522522 and Account 1357654036.'
-              : 'Direct M-Pesa Paybill (522522) and KCB Bank Kisii Branch transfers go straight to the KICCHI-CARE REFORM account.'}
+              ? 'To sustain ongoing reintegration follow-up each month, submit your monthly pledge in the form below alongside your first transfer reference—our Treasurer will issue a standing-order schedule reference and monthly receipts.'
+              : 'Send via M-Pesa Paybill (522522) or KCB Bank Kisii Branch below, then record your transfer code in the form to receive an official coalition receipt.'}
           </p>
         </div>
       </div>
 
-      {/* M-Pesa & Bank transfer blocks */}
+      {/* M-Pesa & Bank transfer blocks with one-click Copy buttons */}
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="rounded-2xl bg-cream border border-brand-900/10 p-5">
           <div className="flex items-center gap-2.5 mb-4">
@@ -143,17 +244,57 @@ export function DonationPanel() {
             </div>
             <h4 className="text-lg font-semibold text-ink-900">M-Pesa Paybill (KCB)</h4>
           </div>
-          <dl className="space-y-2.5 text-sm">
-            <div className="flex justify-between gap-2 pb-2 border-b border-brand-900/10">
-              <dt className="text-ink-500">Paybill Number</dt>
-              <dd className="font-semibold text-ink-900 tabular-nums">{donationConfig.mpesaPaybill}</dd>
+          <dl className="space-y-3 text-sm">
+            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-brand-900/10">
+              <dt className="text-ink-600">Paybill Number</dt>
+              <dd className="flex items-center gap-2 font-semibold text-ink-900 tabular-nums">
+                <span>{donationConfig.mpesaPaybill}</span>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('Paybill Number', donationConfig.mpesaPaybill)}
+                  aria-label="Copy Paybill number"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-brand-900/15 text-[12px] font-medium text-brand-800 hover:bg-brand-50 cursor-pointer"
+                >
+                  {copiedField === 'Paybill Number' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-brand-600" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </dd>
             </div>
-            <div className="flex justify-between gap-2 pb-2 border-b border-brand-900/10">
-              <dt className="text-ink-500">Account Number</dt>
-              <dd className="font-semibold text-ink-900 tabular-nums">{donationConfig.mpesaAccount}</dd>
+            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-brand-900/10">
+              <dt className="text-ink-600">Account Number</dt>
+              <dd className="flex items-center gap-2 font-semibold text-ink-900 tabular-nums">
+                <span>{donationConfig.mpesaAccount}</span>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('M-Pesa Account', donationConfig.mpesaAccount)}
+                  aria-label="Copy M-Pesa Account number"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-brand-900/15 text-[12px] font-medium text-brand-800 hover:bg-brand-50 cursor-pointer"
+                >
+                  {copiedField === 'M-Pesa Account' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-brand-600" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </dd>
             </div>
-            <div className="flex justify-between gap-2">
-              <dt className="text-ink-500">Account Name</dt>
+            <div className="flex justify-between gap-2 pt-0.5">
+              <dt className="text-ink-600">Account Name</dt>
               <dd className="font-semibold text-ink-900">{donationConfig.accountName}</dd>
             </div>
           </dl>
@@ -166,28 +307,52 @@ export function DonationPanel() {
             </div>
             <h4 className="text-lg font-semibold text-ink-900">Bank Transfer</h4>
           </div>
-          <dl className="space-y-2.5 text-sm">
-            <div className="flex justify-between gap-2 pb-2 border-b border-brand-900/10">
-              <dt className="text-ink-500">Bank &amp; Branch</dt>
+          <dl className="space-y-3 text-sm">
+            <div className="flex justify-between gap-2 pb-2.5 border-b border-brand-900/10">
+              <dt className="text-ink-600">Bank &amp; Branch</dt>
               <dd className="font-semibold text-ink-900 text-right">
                 {donationConfig.bankName} · {donationConfig.bankBranch}
               </dd>
             </div>
-            <div className="flex justify-between gap-2 pb-2 border-b border-brand-900/10">
-              <dt className="text-ink-500">Account Title</dt>
+            <div className="flex justify-between gap-2 pb-2.5 border-b border-brand-900/10">
+              <dt className="text-ink-600">Account Title</dt>
               <dd className="font-semibold text-ink-900 text-right">{donationConfig.accountName}</dd>
             </div>
-            <div className="flex justify-between gap-2">
-              <dt className="text-ink-500">Account Number</dt>
-              <dd className="font-semibold text-ink-900 tabular-nums">{donationConfig.accountNumber}</dd>
+            <div className="flex items-center justify-between gap-2 pt-0.5">
+              <dt className="text-ink-600">Account Number</dt>
+              <dd className="flex items-center gap-2 font-semibold text-ink-900 tabular-nums">
+                <span>{donationConfig.accountNumber}</span>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('Bank Account Number', donationConfig.accountNumber)}
+                  aria-label="Copy Bank Account number"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-brand-900/15 text-[12px] font-medium text-brand-800 hover:bg-brand-50 cursor-pointer"
+                >
+                  {copiedField === 'Bank Account Number' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-brand-600" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </dd>
             </div>
           </dl>
         </div>
       </div>
 
-      {/* Request a receipt form */}
+      {/* Request a receipt / pledge confirmation form */}
       <div className="mt-8 pt-6 border-t border-brand-900/10">
-        <h4 className="text-lg font-semibold text-ink-900">Request an official receipt</h4>
+        <h4 className="text-lg font-semibold text-ink-900">
+          {frequency === 'monthly'
+            ? 'Register monthly support & request receipt'
+            : 'Request an official receipt'}
+        </h4>
         <p className="text-sm text-ink-700 mt-1">
           After making a contribution, share your transfer reference so our Treasurer can issue an acknowledgement receipt.
         </p>
@@ -216,7 +381,7 @@ export function DonationPanel() {
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="receipt-name" className="block text-xs font-semibold text-ink-700 mb-1.5">
+                <label htmlFor="receipt-name" className="block text-[13px] font-semibold text-ink-700 mb-1.5">
                   Full name or organisation
                 </label>
                 <input
@@ -229,7 +394,7 @@ export function DonationPanel() {
                 />
               </div>
               <div>
-                <label htmlFor="receipt-email" className="block text-xs font-semibold text-ink-700 mb-1.5">
+                <label htmlFor="receipt-email" className="block text-[13px] font-semibold text-ink-700 mb-1.5">
                   Email for receipt
                 </label>
                 <input
@@ -242,7 +407,7 @@ export function DonationPanel() {
                 />
               </div>
               <div>
-                <label htmlFor="receipt-channel" className="block text-xs font-semibold text-ink-700 mb-1.5">
+                <label htmlFor="receipt-channel" className="block text-[13px] font-semibold text-ink-700 mb-1.5">
                   Payment channel
                 </label>
                 <select
@@ -256,7 +421,7 @@ export function DonationPanel() {
                 </select>
               </div>
               <div>
-                <label htmlFor="receipt-amount" className="block text-xs font-semibold text-ink-700 mb-1.5">
+                <label htmlFor="receipt-amount" className="block text-[13px] font-semibold text-ink-700 mb-1.5">
                   Contribution amount (KES)
                 </label>
                 <input
@@ -265,14 +430,18 @@ export function DonationPanel() {
                   required
                   placeholder="e.g. 2,500"
                   value={amountKes}
-                  onChange={(e) => setAmountKes(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px]"
+                  onChange={(e) => {
+                    setAmountKes(e.target.value);
+                    const match = PRESET_AMOUNTS.find((p) => p.amount === e.target.value.trim());
+                    setSelectedPreset(match ? match.amount : 'custom');
+                  }}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-brand-900/15 bg-cream/40 text-sm text-ink-900 min-h-[44px] tabular-nums"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="receipt-ref" className="block text-xs font-semibold text-ink-700 mb-1.5">
+              <label htmlFor="receipt-ref" className="block text-[13px] font-semibold text-ink-700 mb-1.5">
                 Transaction reference / M-Pesa code (optional)
               </label>
               <input
@@ -290,7 +459,7 @@ export function DonationPanel() {
                 {fallbackMailto && (
                   <a
                     href={fallbackMailto}
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 hover:underline underline-offset-4"
+                    className="inline-flex items-center gap-2 text-[13px] font-semibold text-brand-700 hover:underline underline-offset-4"
                   >
                     <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Send receipt request via your email app ({siteConfig.email})</span>
@@ -300,7 +469,11 @@ export function DonationPanel() {
             )}
 
             <Button type="submit" variant="primary" disabled={submitting}>
-              {submitting ? 'Sending request…' : 'Request a receipt'}
+              {submitting
+                ? 'Sending request…'
+                : frequency === 'monthly'
+                  ? 'Submit monthly pledge & receipt'
+                  : 'Request a receipt'}
             </Button>
           </form>
         )}

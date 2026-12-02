@@ -26,7 +26,7 @@ export function IconCard({
           {icon}
         </div>
         {indexLabel && (
-          <span className="text-xs font-medium text-ink-500 tabular-nums transition-colors group-hover:text-brand-700">
+          <span className="text-[13px] font-medium text-ink-600 tabular-nums transition-colors group-hover:text-brand-700">
             {indexLabel}
           </span>
         )}

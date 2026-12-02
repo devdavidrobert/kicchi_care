@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { siteImages } from '../assets/media';
+import { responsiveSrcSets, siteImages } from '../assets/media';
+import { siteConfig } from '../content/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { Button } from './Button';
 
@@ -14,11 +15,12 @@ export function Hero() {
       {/* Crisp full-bleed Kisii highlands backdrop with dark-emerald contrast scrim */}
       <motion.img
         src={siteImages.heroBackdrop}
+        srcSet={responsiveSrcSets[siteImages.heroBackdrop]}
+        sizes="100vw"
         alt="Golden hour sunlight across the lush green hills of Kisii County, Kenya"
-        width={1600}
-        height={900}
+        width={1376}
+        height={768}
         fetchPriority="high"
-        referrerPolicy="no-referrer"
         initial={prefersReduced ? false : { scale: 1.06, opacity: 0.85 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.4, ease: HERO_EASE }}
@@ -33,7 +35,9 @@ export function Hero() {
         className="absolute inset-0 bg-gradient-to-t from-brand-950/75 via-transparent to-brand-950/35 pointer-events-none"
       />
       <div aria-hidden="true" className="absolute inset-0 bg-brand-950/35 md:hidden pointer-events-none" />
-      <p className="absolute bottom-3 right-4 z-10 rounded-full bg-brand-950/45 px-2.5 py-1 text-[0.65rem] text-white/85">Illustrative image</p>
+      <p className="absolute bottom-3 right-4 z-10 rounded-full bg-brand-950/65 px-2.5 py-1 text-[11px] font-medium text-white/90">
+        Illustrative image
+      </p>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="max-w-3xl">
@@ -58,7 +62,7 @@ export function Hero() {
             initial={prefersReduced ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.14, ease: HERO_EASE }}
-            className="mt-6 text-base md:text-lg text-brand-50/90 leading-relaxed max-w-xl"
+            className="mt-6 text-base md:text-lg text-brand-50/95 leading-relaxed max-w-xl"
           >
             {t.hero.subtext}
           </motion.p>
@@ -80,6 +84,14 @@ export function Hero() {
               {t.hero.secondaryCta}
             </Button>
           </motion.div>
+          <motion.p
+            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.3, ease: HERO_EASE }}
+            className="mt-5 text-[13px] text-brand-100/90"
+          >
+            Registered CBO {siteConfig.registrationDetails.registrationNo} · {siteConfig.registrationDetails.act}
+          </motion.p>
         </div>
       </div>
     </section>

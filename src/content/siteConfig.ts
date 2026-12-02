@@ -28,7 +28,7 @@ export const siteConfig = {
   },
   childlineNumber: '116',
   donationConfig: {
-    note: 'Official KCB Bank and M-Pesa Paybill details configured. Always verify the recipient name displays as KICCHI-CARE REFORM before confirming.',
+    note: 'Direct M-Pesa Paybill and KCB Bank Kisii Branch transfers go straight into KICCHI-Care’s official CBO treasury account. Confirm the recipient name displays as KICCHI-CARE REFORM before completing your gift.',
     mpesaPaybill: '522522',
     mpesaAccount: '1357654036',
     mpesaTill: 'Use Paybill 522522 · Acct 1357654036',
@@ -38,6 +38,82 @@ export const siteConfig = {
     accountNumber: '1357654036',
     currencyNote: 'Kenyan Shillings (KES) via M-Pesa Paybill 522522 or direct KCB Bank transfer.',
   },
+  giftAllocations: [
+    {
+      title: 'Education & school continuity',
+      summary: 'Exercise books, uniforms, exam registration support, and school fee referrals so children remain in class across transitions.',
+      programmeLink: '/programmes',
+    },
+    {
+      title: 'Family tracing & home visits',
+      summary: 'Social-worker transport, relative mediation, and scheduled post-reintegration household follow-up visits across all nine sub-counties.',
+      programmeLink: '/reintegration',
+    },
+    {
+      title: 'Caregiver strengthening & training',
+      summary: 'Parenting circles, livelihood mentorship, and trauma-informed workshops for birth parents, kinship guardians, and foster carers.',
+      programmeLink: '/programmes',
+    },
+    {
+      title: 'Safe temporary care essentials',
+      summary: 'Nutritious meals, bedding, and primary health referrals while emergency cases await lawful family placement.',
+      programmeLink: '/safeguarding',
+    },
+  ],
+  statutoryAndCommunityPartners: [
+    {
+      name: 'Directorate of Children Services (DCS)',
+      role: 'Statutory oversight & case placement approvals',
+      abbr: 'DCS · Kisii',
+    },
+    {
+      name: 'Kisii County Social Services',
+      role: 'Community Group Registration & CBO compliance',
+      abbr: 'Kisii County',
+    },
+    {
+      name: 'Sub-County Children’s Officers',
+      role: 'Joint tracing, mediation & home assessments',
+      abbr: 'Sub-County Offices',
+    },
+    {
+      name: 'Local Primary & Secondary Schools',
+      role: 'Academic retention & reintegration continuity',
+      abbr: 'Partner Schools',
+    },
+    {
+      name: 'Faith & Parish Community Networks',
+      role: 'Grassroots family support & foster awareness',
+      abbr: 'Parish Networks',
+    },
+    {
+      name: 'Community Health Promoters',
+      role: 'Household wellness referrals & early intervention',
+      abbr: 'CHP · Kisii',
+    },
+  ],
+  donorAndReferrerFaqs: [
+    {
+      question: 'How does KICCHI-Care ensure financial transparency and issue official receipts?',
+      answer:
+        'All monetary gifts are received directly into the registered KCB Bank Kisii Branch treasury account (KICCHI-CARE REFORM, Reg. No. DSD/45/267/02/261519) governed by the Executive Committee and Annual General Meeting. Submit your M-Pesa or bank reference on the Donation page to receive a signed acknowledgement from our Treasurer.',
+    },
+    {
+      question: 'Why do member profiles omit resident child counts or child photographs?',
+      answer:
+        'Article 9 of our Constitution strictly prohibits publishing resident child counts, school names, or identifiable child photographs. Protecting a child’s privacy and dignity takes precedence over fundraising optics; any community photography requires written guardian consent, child assent, and EXIF stripping.',
+    },
+    {
+      question: 'Who can refer a vulnerable child or struggling household for support?',
+      answer:
+        'Teachers, pastors, chiefs, neighbours, relatives, or social workers may submit a confidential referral through our Contact page or reach a member institution directly. Every placement decision is coordinated jointly with the Sub-County Children’s Office under Kenya’s Children Act.',
+    },
+    {
+      question: 'How do monthly supporters sustain ongoing reintegration follow-up?',
+      answer:
+        'Scheduled monthly giving enables social workers to plan follow-up visits six and twelve months after reunification. Record a monthly pledge in the receipt form below, and our Treasurer will provide your monthly schedule reference for M-Pesa or KCB standing orders.',
+    },
+  ],
   mission:
     'To support the care, protection, reform, reintegration and wellbeing of vulnerable children through community-led services, family support and partnerships.',
   vision:

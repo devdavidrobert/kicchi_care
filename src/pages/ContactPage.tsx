@@ -25,7 +25,7 @@ export function ContactPage() {
               Kisii Central office
             </p>
             <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
-              Contact <em className="italic font-normal text-brand-700">KICCHI-Care</em>
+              Contact KICCHI-Care
             </h1>
             <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
               Reach out with general questions, referrals, media or donor inquiries, or partnership proposals. If a child is in immediate danger, please call emergency services or Childline Kenya on 116.
@@ -47,7 +47,7 @@ export function ContactPage() {
             <Card className="bg-cream p-6 space-y-4">
               <div>
                 <h2 className="text-xl font-semibold text-ink-900">Office &amp; Chairperson contact</h2>
-                <p className="mt-1 text-xs text-ink-500 leading-relaxed">
+                <p className="mt-1 text-[13px] text-ink-600 leading-relaxed">
                   Connect with KICCHI-Care Reform and Reintegration CBO or reach Co-Founder &amp; Chairperson Bishop Robert Nyamwange directly below.
                 </p>
               </div>
@@ -89,7 +89,7 @@ export function ContactPage() {
               </ul>
 
               <div className="pt-4 border-t border-brand-900/10">
-                <p className="text-xs text-ink-700">
+                <p className="text-[13px] text-ink-700">
                   <span className="font-semibold text-ink-900">CBO Reg. No.:</span>{' '}
                   {siteConfig.registrationDetails.registrationNo} ({siteConfig.registrationDetails.dateOfRegistration})
                 </p>
@@ -98,7 +98,7 @@ export function ContactPage() {
 
             <div className="rounded-2xl border border-brand-900/10 bg-brand-50 p-3">
               <KisiiCountyMapSvg className="w-full h-auto" />
-              <p className="mt-2 text-xs text-ink-500 text-center">
+              <p className="mt-2 text-[13px] text-ink-600 text-center">
                 Kisii Town · Kisii Central, Kisii County
               </p>
             </div>

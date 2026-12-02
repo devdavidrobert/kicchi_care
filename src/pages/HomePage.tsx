@@ -4,19 +4,17 @@ import {
   FileCheck2,
   Eye,
   Users,
-  HeartHandshake,
   Home as HomeIcon,
   SearchCheck,
   ClipboardCheck,
   GraduationCap,
   Megaphone,
   ArrowRight,
-  HandHeart,
-  Handshake,
+  Building2,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { usePageMeta } from '../lib/usePageMeta';
-import { siteImages } from '../assets/media';
+import { responsiveSrcSets, siteImages } from '../assets/media';
 import { siteConfig } from '../content/siteConfig';
 import { coalitionStats } from '../content/stats';
 import { approachSteps } from '../content/reintegration';
@@ -25,6 +23,7 @@ import { Hero } from '../components/Hero';
 import { KitengeDivider } from '../components/KitengeDivider';
 import { CountUpNumber } from '../components/CountUpNumber';
 import { SectionHeading } from '../components/SectionHeading';
+import { Accordion } from '../components/Accordion';
 import { Button } from '../components/Button';
 import { Timeline } from '../components/Timeline';
 import { InstitutionCard } from '../components/InstitutionCard';
@@ -118,7 +117,7 @@ export function HomePage() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-ink-900 leading-snug">{item.label}</p>
-                    <p className="text-xs text-ink-500 mt-0.5 truncate">{item.detail}</p>
+                    <p className="text-[13px] text-ink-600 mt-0.5 truncate">{item.detail}</p>
                   </div>
                 </MotionItem>
               );
@@ -127,46 +126,26 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. Who We Are + Editorial Documentary Feature + Fraunces Pull-Quote */}
+      {/* 3. Who We Are + Fraunces Pull-Quote */}
       <section className="bg-cream pt-16 pb-20 md:pt-24 md:pb-28">
         <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6">
-              <SectionHeading
-                eyebrow="Community-based, non-profit coalition"
-                title={t.sections.whoWeAre}
-                description={siteConfig.coalitionSummary}
-              />
-              <p className="mt-5 text-base text-ink-700 leading-relaxed max-w-xl">
-                Co-founded by Kisii County Charitable Children’s Institutions (CCIs) Managers and registered under the Community Group Registration Act ({siteConfig.registrationDetails.registrationNo}), KICCHI-Care brings member institutions, statutory Children’s Services, families, schools, and local partners across Kisii County together so every child can grow, learn, and thrive.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Button to="/about" variant="primary">
-                  About the coalition
-                </Button>
-                <Button to="/safeguarding" variant="ghost">
-                  Read our safeguarding commitment
-                </Button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <figure className="space-y-3">
-                <div className="overflow-hidden rounded-2xl border border-brand-900/10 shadow-md bg-white">
-                  <img
-                    src={siteImages.communityMeeting}
-                    alt="Kenyan social workers and community elders reviewing child protection plans around a table in Kisii County"
-                    width={1080}
-                    height={810}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="w-full aspect-[4/3] object-cover object-center"
-                  />
-                </div>
-                <figcaption className="text-xs text-ink-500 italic">
-                  Joint case coordination between member CCI managers, social workers, and community leaders in Kisii County.
-                </figcaption>
-              </figure>
+          <div className="max-w-3xl mx-auto text-center">
+            <SectionHeading
+              align="center"
+              eyebrow="Community-based, non-profit coalition"
+              title={t.sections.whoWeAre}
+              description={siteConfig.coalitionSummary}
+            />
+            <p className="mt-5 text-base md:text-lg text-ink-700 leading-relaxed">
+              Co-founded by Kisii County Charitable Children’s Institutions (CCIs) Managers and registered under the Community Group Registration Act ({siteConfig.registrationDetails.registrationNo}), KICCHI-Care brings member institutions, statutory Children’s Services, families, schools, and local partners across Kisii County together so every child can grow, learn, and thrive.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <Button to="/about" variant="primary">
+                About the coalition
+              </Button>
+              <Button to="/safeguarding" variant="ghost">
+                Read our safeguarding commitment
+              </Button>
             </div>
           </div>
 
@@ -192,29 +171,84 @@ export function HomePage() {
         </MotionSection>
       </section>
 
-      {/* 4. Coalition Reach & Impact Count-Up Strip */}
-      {publishedStats.length > 0 && (
-        <section aria-label="Coalition reach" className="bg-white py-16 md:py-20 border-y border-brand-900/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-brand-900/10">
-              {publishedStats.map((stat, idx) => (
+      {/* 4. Deep Emerald Full-Width Coalition Reach & Where Your Gift Goes Band */}
+      <section aria-label="Coalition reach and resource stewardship" className="bg-brand-950 text-white py-20 md:py-24">
+        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
+          {publishedStats.length > 0 && (
+            <div className="pb-14 md:pb-16 border-b border-white/15">
+              <SectionHeading
+                tone="dark"
+                eyebrow="Verified coalition reach"
+                title={t.sections.impact}
+                description="Figures backed by our published directory and registered CBO governance records. Resident child counts are withheld under Article 9 safeguarding policy."
+                className="mb-10"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-white/15">
+                {publishedStats.map((stat, idx) => (
+                  <div
+                    key={stat.id}
+                    className={`${idx > 0 ? 'lg:pl-8' : ''} ${
+                      idx < publishedStats.length - 1 ? 'lg:pr-8' : ''
+                    }`}
+                  >
+                    <p className="font-[var(--font-display)] text-[clamp(2.5rem,4vw,3.5rem)] font-semibold text-sun-400 leading-none">
+                      <CountUpNumber value={stat.value!} suffix={stat.suffix} />
+                    </p>
+                    <p className="mt-3 text-base font-semibold text-white">{stat.label}</p>
+                    <p className="mt-1.5 text-[13px] text-brand-100/85 leading-relaxed">{stat.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Where your gift goes */}
+          <div className="pt-14 md:pt-16">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sun-400 mb-3">
+                  Transparent stewardship · KCB Treasury
+                </p>
+                <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold text-white leading-[1.15]">
+                  Where your gift goes
+                </h2>
+                <p className="mt-3 text-base text-brand-100/90 max-w-2xl leading-relaxed">
+                  Every contribution deposited via M-Pesa Paybill 522522 or KCB Bank Kisii Branch funds four core programme priorities overseen by the Executive Committee.
+                </p>
+              </div>
+              <Button to="/get-involved#donate" variant="donate" className="self-start md:self-auto shrink-0">
+                Support coalition care
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {siteConfig.giftAllocations.map((allocation, idx) => (
                 <div
-                  key={stat.id}
-                  className={`${idx > 0 ? 'lg:pl-8' : ''} ${
-                    idx < publishedStats.length - 1 ? 'lg:pr-8' : ''
-                  }`}
+                  key={allocation.title}
+                  className="rounded-2xl bg-brand-900/75 border border-white/12 p-6 flex flex-col"
                 >
-                  <p className="font-[var(--font-display)] text-[clamp(2.5rem,4vw,3.5rem)] font-semibold text-brand-800 leading-none">
-                    <CountUpNumber value={stat.value!} suffix={stat.suffix} />
+                  <span className="font-[var(--font-display)] text-2xl font-semibold text-sun-400 tabular-nums mb-3">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="text-lg font-semibold text-white leading-snug mb-2">
+                    {allocation.title}
+                  </h3>
+                  <p className="text-[14px] text-brand-100/90 leading-relaxed flex-1">
+                    {allocation.summary}
                   </p>
-                  <p className="mt-3 text-sm font-semibold text-ink-900">{stat.label}</p>
-                  <p className="mt-1 text-xs text-ink-500 leading-relaxed">{stat.detail}</p>
+                  <Link
+                    to={allocation.programmeLink}
+                    className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-sun-400 hover:underline underline-offset-4"
+                  >
+                    <span>See programme details</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
               ))}
             </div>
           </div>
-        </section>
-      )}
+        </MotionSection>
+      </section>
 
       {/* 5. What We Do — Numbered Editorial List with Hairline Dividers */}
       <section className="bg-cream py-20 md:py-28">
@@ -258,21 +292,25 @@ export function HomePage() {
         </MotionSection>
       </section>
 
-      {/* 6. Crisp Full-Bleed Documentary Section Break */}
+      {/* 6. Full-Bleed Section Break (Clearly labeled illustrative image) */}
       <section aria-label="Community stewardship across Kisii highlands" className="relative h-[340px] md:h-[440px] overflow-hidden bg-brand-900">
         <img
           src={siteImages.caregiversGarden}
-          alt="Caregivers and community volunteers tending green vegetable beds in the Kisii County highlands"
-          width={1600}
-          height={900}
+          srcSet={responsiveSrcSets[siteImages.caregiversGarden]}
+          sizes="100vw"
+          alt="Illustrative view of caregivers and community members tending green garden beds in Kisii County"
+          width={1376}
+          height={768}
           loading="lazy"
-          referrerPolicy="no-referrer"
           className="w-full h-full object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-brand-950/25 to-transparent pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-t from-brand-950/88 via-brand-950/30 to-transparent pointer-events-none"
         />
+        <span className="absolute top-4 right-4 z-10 rounded-full bg-brand-950/75 px-2.5 py-1 text-[11px] font-medium text-white">
+          Illustrative image
+        </span>
         <div className="absolute inset-x-0 bottom-0 z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-8 md:pb-12">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sun-400 mb-2">
             Community stewardship · Kisii County
@@ -285,7 +323,7 @@ export function HomePage() {
 
       <KitengeDivider />
 
-      {/* 7. Our Approach (Editorial 4-step columns) */}
+      {/* 7. Our Approach (Editorial 4-step columns — italic accent retained intentionally here) */}
       <section className="bg-white py-20 md:py-28">
         <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
@@ -303,7 +341,7 @@ export function HomePage() {
         </MotionSection>
       </section>
 
-      {/* 8. Member Institutions — Image-Led Cards */}
+      {/* 8. Member Institutions Directory Preview */}
       <section className="bg-cream py-20 md:py-28 border-t border-brand-900/10">
         <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -331,62 +369,59 @@ export function HomePage() {
         </MotionSection>
       </section>
 
-      {/* 9. Get Involved Band */}
+      {/* 9. Statutory & Community Partners + Donor / Referrer FAQ */}
       <section className="bg-white py-20 md:py-28 border-t border-brand-900/10">
-        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6">
-          <SectionHeading
-            align="center"
-            eyebrow="Join the coalition’s work"
-            title={t.sections.getInvolved}
-            description="Every contribution, vetted volunteer hour, and institutional partnership strengthens family-based care across Kisii."
-            className="mb-14"
-          />
-          <MotionStagger className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <MotionItem className="h-full">
-              <div className="group border-t-2 border-sun-500 pt-6 flex flex-col h-full">
-                <div className="w-11 h-11 rounded-xl bg-sun-100 text-sun-600 flex items-center justify-center mb-4">
-                  <HandHeart className="w-5 h-5" aria-hidden="true" />
+        <MotionSection className="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
+          <div>
+            <SectionHeading
+              eyebrow="Statutory alignment & grassroots collaboration"
+              title={t.sections.partners}
+              description="KICCHI-Care operates alongside Kisii County statutory offices, local schools, churches, and health volunteers—never in isolation."
+              className="mb-10"
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {siteConfig.statutoryAndCommunityPartners.map((partner) => (
+                <div
+                  key={partner.name}
+                  className="rounded-2xl bg-cream border border-brand-900/10 p-5 flex items-start gap-4"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-brand-900 text-sun-400 flex items-center justify-center shrink-0">
+                    <Building2 className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">
+                      {partner.abbr}
+                    </p>
+                    <h3 className="text-base font-semibold text-ink-900 mt-0.5 leading-snug">
+                      {partner.name}
+                    </h3>
+                    <p className="text-[13px] text-ink-600 mt-1 leading-relaxed">{partner.role}</p>
+                  </div>
                 </div>
-                <h3 className="text-2xl font-semibold text-ink-900 mb-2.5">Donate</h3>
-                <p className="text-sm md:text-base text-ink-700 leading-relaxed flex-1 mb-6">
-                  Support school supplies, caregiver workshops, and safe family reintegration follow-up.
-                </p>
-                <Button to="/get-involved#donate" variant="donate" className="self-start">
-                  Give to KICCHI-Care
-                </Button>
-              </div>
-            </MotionItem>
+              ))}
+            </div>
+          </div>
 
-            <MotionItem className="h-full">
-              <div className="group border-t-2 border-brand-600 pt-6 flex flex-col h-full">
-                <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center mb-4">
-                  <HeartHandshake className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <h3 className="text-2xl font-semibold text-ink-900 mb-2.5">Volunteer</h3>
-                <p className="text-sm md:text-base text-ink-700 leading-relaxed flex-1 mb-6">
-                  Offer vetted professional, mentoring, educational, or administrative support.
-                </p>
-                <Button to="/volunteer" variant="primary" className="self-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-14 border-t border-brand-900/10">
+            <div className="lg:col-span-5">
+              <SectionHeading
+                eyebrow="Accountability & referrals"
+                title="Questions from donors and referrers"
+                description="Clear answers on treasury controls, child privacy rules, monthly stewardship, and how to refer a family in need."
+              />
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button to="/volunteer" variant="primary">
                   Apply to volunteer
                 </Button>
-              </div>
-            </MotionItem>
-
-            <MotionItem className="h-full">
-              <div className="group border-t-2 border-brand-900/30 pt-6 flex flex-col h-full">
-                <div className="w-11 h-11 rounded-xl bg-cream border border-brand-900/10 text-ink-900 flex items-center justify-center mb-4">
-                  <Handshake className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <h3 className="text-2xl font-semibold text-ink-900 mb-2.5">Partner with us</h3>
-                <p className="text-sm md:text-base text-ink-700 leading-relaxed flex-1 mb-6">
-                  Churches, schools, NGOs, and businesses collaborating for child safety in Kisii.
-                </p>
-                <Button to="/get-involved#partner" variant="secondary" className="self-start">
-                  Explore partnerships
+                <Button to="/resources" variant="secondary">
+                  Governance &amp; registration
                 </Button>
               </div>
-            </MotionItem>
-          </MotionStagger>
+            </div>
+            <div className="lg:col-span-7">
+              <Accordion items={siteConfig.donorAndReferrerFaqs} />
+            </div>
+          </div>
         </MotionSection>
       </section>
 

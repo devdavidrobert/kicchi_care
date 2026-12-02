@@ -34,7 +34,7 @@ export function ReintegrationPage() {
               Family first · Best interests of the child
             </p>
             <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
-              Safe <em className="italic font-normal text-brand-700">reintegration</em> and family-based alternative care
+              Safe reintegration and family-based alternative care
             </h1>
             <p className="mt-5 text-base md:text-lg text-ink-700 leading-relaxed">
               Every child belongs in a safe, nurturing family. Residential institutional care is used strictly as a temporary last resort while social workers trace family, strengthen households, or coordinate lawful family-based alternatives.

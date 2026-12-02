@@ -46,7 +46,7 @@ export function SafeguardingPage() {
             Article 9 of the Constitution
           </p>
           <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-semibold text-ink-900 leading-[1.08]">
-            Child <em className="italic font-normal text-brand-700">Safeguarding</em> Commitment
+            Child Safeguarding Commitment
           </h1>
           <p className="mt-4 text-base md:text-lg text-ink-700 leading-relaxed">
             Child safety is foundational to every member institution in KICCHI-Care Reform and Reintegration Kisii. Below is a plain-language summary of Article 9 of our Constitution.
