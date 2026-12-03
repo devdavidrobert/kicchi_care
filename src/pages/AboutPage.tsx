@@ -368,6 +368,13 @@ export function AboutPage() {
             roles={richardAndHylineBiography.roles}
             qualificationsHeading="Background & Qualifications"
             qualifications={richardAndHylineBiography.disciplines}
+            contact={{
+              heading: 'Connect with Richard Mogendi',
+              description:
+                'Contact Richard Mogendi at Faithful Children’s Home in Gucha Sub-County.',
+              phone: richardAndHylineBiography.contact.phone,
+              emails: [richardAndHylineBiography.contact.email],
+            }}
           />
         </div>
       </section>
