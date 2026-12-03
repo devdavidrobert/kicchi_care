@@ -34,7 +34,7 @@ export function InstitutionCard({ institution }: { institution: Institution }) {
         <p className="mt-1 sm:mt-1.5 inline-flex items-center gap-1.5 text-xs sm:text-sm text-ink-600">
           <MapPin className="w-3.5 h-3.5 text-brand-600 shrink-0" aria-hidden="true" />
           <span>
-            {institution.ward}, {institution.subCounty}
+            {institution.ward ? `${institution.ward}, ` : ''}{institution.subCounty}
           </span>
         </p>
 

@@ -1,7 +1,7 @@
 import { MapPin } from 'lucide-react';
 
 interface InstitutionLocationArtProps {
-  ward: string;
+  ward?: string;
   subCounty: string;
   detail?: boolean;
 }
@@ -16,7 +16,7 @@ export function InstitutionLocationArt({
       className={`relative isolate flex w-full items-center justify-center overflow-hidden bg-sand-100 ${
         detail ? 'aspect-[21/9]' : 'aspect-[16/10]'
       }`}
-      aria-label={`Location marker for ${ward}, ${subCounty}, Kisii County`}
+      aria-label={`Location marker for ${ward ? `${ward}, ` : ''}${subCounty}, Kisii County`}
       role="img"
     >
       <div
@@ -49,7 +49,7 @@ export function InstitutionLocationArt({
             Kisii County · Kenya
           </span>
           <span className="mt-1 block text-sm font-medium text-ink-700">
-            {ward} · {subCounty}
+            {ward ? `${ward} · ` : ''}{subCounty}
           </span>
         </span>
       </div>

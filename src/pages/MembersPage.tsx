@@ -26,7 +26,7 @@ export function MembersPage() {
       const matchesQuery =
         !q ||
         inst.name.toLowerCase().includes(q) ||
-        inst.ward.toLowerCase().includes(q) ||
+        inst.ward?.toLowerCase().includes(q) ||
         inst.subCounty.toLowerCase().includes(q) ||
         inst.summary.toLowerCase().includes(q);
       const matchesSubCounty = !subCounty || inst.subCounty === subCounty;

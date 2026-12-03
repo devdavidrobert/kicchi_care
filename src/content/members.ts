@@ -7,7 +7,7 @@ export interface Institution {
   slug: string;
   name: string;
   subCounty: string;
-  ward: string;
+  ward?: string;
   registrationStatus: string;
   registrationNumber: string;
   ageGroups: string[];
@@ -94,8 +94,7 @@ export const memberInstitutions: Institution[] = [
   {
     slug: 'faithful-children-home',
     name: 'Faithful Children’s Home',
-    subCounty: 'Kisii County',
-    ward: 'Kisii County',
+    subCounty: 'Gucha',
     registrationStatus: 'Registered',
     registrationNumber: 'Registered Member CCI',
     ageGroups: ['Early Years (0–5)', 'Primary (6–13)', 'Adolescents (14–17)'],
@@ -112,8 +111,8 @@ export const memberInstitutions: Institution[] = [
       'Established in 2005 by Pastor Richard Mogendi (serving in pastoral ministry since 2002) and co-led with his wife Hyline Mogendi (theologian, administrator, and social scientist), Faithful Children’s Home is one of the co-founding institutions of KICCHI CARE established by Kisii County Charitable Children’s Institutions Managers to provide safe, loving residential care and family reintegration support.',
     referralInstructions:
       'Referrals and safeguarding inquiries are coordinated through Faithful Children Home leadership, the Sub-County Children’s Office, or the coalition office. Visits require prior safeguarding approval.',
-    contactPhone: '+254 728 032 433',
-    contactEmail: 'info@kicchi.org',
+    contactPhone: '0710 984 450',
+    contactEmail: 'faithful.centre@yahoo.com',
   },
 ];
 

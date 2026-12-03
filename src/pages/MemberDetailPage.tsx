@@ -16,7 +16,7 @@ export function MemberDetailPage() {
   usePageMeta(
     institution ? institution.name : 'Institution Not Found',
     institution
-      ? `${institution.name} in ${institution.ward}, ${institution.subCounty}. ${institution.summary}`
+      ? `${institution.name} in ${institution.ward ? `${institution.ward}, ` : ''}${institution.subCounty}. ${institution.summary}`
       : 'Member institution profile could not be found.'
   );
 
@@ -74,7 +74,7 @@ export function MemberDetailPage() {
             <p className="mt-2 sm:mt-3 inline-flex items-center gap-2 text-sm md:text-base text-ink-700">
               <MapPin className="w-4 h-4 text-brand-600 shrink-0" aria-hidden="true" />
               <span>
-                {institution.ward} Ward, {institution.subCounty} Sub-County, Kisii County
+                {institution.ward ? `${institution.ward} Ward, ` : ''}{institution.subCounty} Sub-County, Kisii County
               </span>
             </p>
 
